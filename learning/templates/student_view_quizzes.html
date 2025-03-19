@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quizzes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f1faee;
+            color: #4a6317;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #4a6317;
+        }
+
+        .quiz-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .quiz-item {
+            background: white;
+            margin-bottom: 15px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .quiz-item strong {
+            font-size: 1.2rem;
+            color:  #6e9422;
+        }
+
+        .quiz-item span {
+            color: #4a6317;
+            font-size: 0.9rem;
+        }
+
+        .quiz-item button {
+            background-color:  #6e9422;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .quiz-item button:hover {
+            background-color: #4a6317;
+        }
+
+        .no-quizzes {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #e63946;
+            margin-top: 20px;
+        }
+
+        .dashboard-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            text-decoration: none;
+            color: white;
+            background-color: #1d3557;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+
+        .dashboard-btn:hover {
+            background-color: #6e9422;
+        }
+    </style>
+</head>
+<body>
+    <a href="{% url 'student_dashboard' %}" class="dashboard-btn">Back to Dashboard</a>
+    <h1>Quizzes</h1>
+
+    {% if quizzes %}
+    <ul class="quiz-list">
+        {% for quiz in quizzes %}
+        <li class="quiz-item">
+            <div>
+                <strong>{{ quiz.quiz_name }}</strong>
+                <span>(Due: {{ quiz.due_date }})</span>
+            </div>
+            <a href="{% url 'student_attempt_quiz' quiz_id=quiz.quiz_id %}">
+                <button type="submit">Start</button>
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <div class="no-quizzes">
+        No quizzes available at the moment. Check back later!
+    </div>
+    {% endif %}
+</body>
+</html>

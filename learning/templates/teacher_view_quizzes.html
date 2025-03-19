@@ -1,0 +1,19 @@
+<h1>Assigned quizzes</h1>
+{% if quizzes %}
+    <ul>
+        {% for quiz in quizzes %}
+            <li>
+                <ul style="list-style-type: none;">
+                    <strong>{{ quiz.quiz_name }}</strong> (Due: {{ quiz.due_date }})<br>
+                    <a href="{% url 'teacher_view_quiz_progress' quiz_id=quiz.quiz_id %}">
+                    View Progress
+                    </a>
+                </ul>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>You have not created any quizzes yet.</p>
+{% endif %}
+
+

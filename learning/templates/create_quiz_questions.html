@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <title>Add Quiz Questions</title>
+   <script>
+       function updateSubtopics() {
+           const topic = document.getElementById("topicSelect").value;
+           const subtopicDiv = document.getElementById("subtopics");
+
+           const subtopicsData =
+                {
+              "Rounding": [
+                {
+                  "name": "RoundTo10",
+                  "subtopic_description": "Round numbers to the nearest 10",
+                  "year": 4
+                },
+                {
+                  "name": "RoundTo100",
+                  "subtopic_description": "Round numbers to the nearest 100",
+                  "year": 4
+                },
+                {
+                  "name": "Round1dpToWhole",
+                  "subtopic_description": "Round decimals (1dp) to whole numbers",
+                  "year": 5
+                },
+                {
+                  "name": "RoundToAny",
+                  "subtopic_description": "Round numbers to any place",
+                  "year": 5
+                },
+                {
+                  "name": "Round2dpToWhole",
+                  "subtopic_description": "Round decimals (2dp) to whole numbers",
+                  "year": 5
+                },
+                {
+                  "name": "Round2dpTo1dp",
+                  "subtopic_description": "Round decimals (2dp) to 1dp",
+                  "year": 5
+                }
+              ],
+              "Roman Numerals": [
+                {
+                  "name": "ReadRomanTo12",
+                  "subtopic_description": "Read Roman numerals to 12",
+                  "year": 4
+                },
+                {
+                  "name": "ReadRomanTo100",
+                  "subtopic_description": "Read Roman numerals to 100",
+                  "year": 4
+                },
+                {
+                  "name": "ReadRomanTo1000",
+                  "subtopic_description": "Read Roman numerals to 1000",
+                  "year": 5
+                },
+                {
+                  "name": "ReadRomanYears",
+                  "subtopic_description": "Recognise years in Roman numerals",
+                  "year": 5
+                }
+              ],
+              "Addition and Subtraction": [
+                {
+                  "name": "BondsTo20Add",
+                  "subtopic_description": "Addition bonds to 20",
+                  "year": 1
+                },
+                {
+                  "name": "BondsTo20Sub",
+                  "subtopic_description": "Subtraction bonds to 20",
+                  "year": 1
+                },
+                {
+                  "name": "Add2DigitAnd1",
+                  "subtopic_description": "Add a 2-digit number and a 1-digit number",
+                  "year": 2
+                },
+                {
+                  "name": "Sub2DigitAnd1",
+                  "subtopic_description": "Subtract a 2-digit number and a 1-digit number",
+                  "year": 2
+                },
+                {
+                  "name": "Add2DigitAnd10",
+                  "subtopic_description": "Add a 2-digit number and 10",
+                  "year": 2
+                },
+                {
+                  "name": "Sub2DigitAnd10",
+                  "subtopic_description": "Subtract 10 from a 2-digit number",
+                  "year": 2
+                },
+                {
+                  "name": "Add2Digits",
+                  "subtopic_description": "Add two 2-digit numbers",
+                  "year": 2
+                },
+                {
+                  "name": "Sub2Digits",
+                  "subtopic_description": "Subtract two 2-digit numbers",
+                  "year": 2
+                },
+                {
+                  "name": "Add31Digits",
+                  "subtopic_description": "Add a 3 1-digit numbers",
+                  "year": 2
+                },
+                {
+                  "name": "Add3DigitAnd1",
+                  "subtopic_description": "Add a 3-digit number and a 1-digit number",
+                  "year": 3
+                },
+                {
+                  "name": "Sub3DigitAnd1",
+                  "subtopic_description": "Subtract a 3-digit number and a 1-digit number",
+                  "year": 3
+                },
+                {
+                  "name": "Add3DigitAnd10",
+                  "subtopic_description": "Add a 3-digit number and 10",
+                  "year": 3
+                },
+                {
+                  "name": "Sub3DigitAnd10",
+                  "subtopic_description": "Subtract 10 from a 3-digit number",
+                  "year": 3
+                },
+                {
+                  "name": "Add3Digits",
+                  "subtopic_description": "Add 3-digit numbers",
+                  "year": 3
+                },
+                {
+                  "name": "Sub3Digits",
+                  "subtopic_description": "Subtract 3-digit numbers",
+                  "year": 3
+                },
+                {
+                  "name": "Add4Digits",
+                  "subtopic_description": "Add numbers up to 4 digits",
+                  "year": 4
+                },
+                {
+                  "name": "Sub4Digits",
+                  "subtopic_description": "Subtract numbers up to 4 digits",
+                  "year": 4
+                },
+                {
+                  "name": "Add5Digits",
+                  "subtopic_description": "Add numbers greater than 4 digits",
+                  "year": 5
+                },
+                {
+                  "name": "Sub5Digits",
+                  "subtopic_description": "Subtract numbers greater than 4 digits",
+                  "year": 5
+                },
+                {
+                  "name": "AddDecimals",
+                  "subtopic_description": "Add decimal numbers",
+                  "year": 6
+                },
+                {
+                  "name": "SubDecimals",
+                  "subtopic_description": "Subtract decimal numbers",
+                  "year": 6
+                }
+              ],
+              "Multiplication and Division": [
+                {
+                  "name": "DoublesTo10",
+                  "subtopic_description": "Find doubles up to 10",
+                  "year": 1
+                },
+                {
+                  "name": "HalvesTo20",
+                  "subtopic_description": "Find halves from 20",
+                  "year": 1
+                },
+                {
+                  "name": "MultiplesOf10",
+                  "subtopic_description": "Find multiples of 10",
+                  "year": 2
+                },
+                {
+                  "name": "DivisionsOf10",
+                  "subtopic_description": "Divide numbers by 10",
+                  "year": 2
+                },
+                {
+                  "name": "MultiplesOf2",
+                  "subtopic_description": "Find multiples of 2",
+                  "year": 2
+                },
+                {
+                  "name": "DivisionsOf2",
+                  "subtopic_description": "Divide numbers by 2",
+                  "year": 2
+                },
+                {
+                  "name": "MultiplesOf5",
+                  "subtopic_description": "Find multiples of 5",
+                  "year": 2
+                },
+                {
+                  "name": "DivisionsOf5",
+                  "subtopic_description": "Divide numbers by 5",
+                  "year": 2
+                },
+                {
+                  "name": "MultiplesOf3",
+                  "subtopic_description": "Find multiples of 3",
+                  "year": 3
+                },
+                {
+                  "name": "DivisionsOf3",
+                  "subtopic_description": "Divide numbers by 3",
+                  "year": 3
+                },
+                {
+                  "name": "MultiplesOf4",
+                  "subtopic_description": "Find multiples of 4",
+                  "year": 3
+                },
+                {
+                  "name": "DivisionsOf4",
+                  "subtopic_description": "Divide numbers by 4",
+                  "year": 3
+                },
+                {
+                  "name": "MultiplesOf8",
+                  "subtopic_description": "Find multiples of 8",
+                  "year": 3
+                },
+                {
+                  "name": "DivisionsOf8",
+                  "subtopic_description": "Divide numbers by 8",
+                  "year": 3
+                },
+                {
+                  "name": "MultiplesOf6",
+                  "subtopic_description": "Find multiples of 6",
+                  "year": 4
+                },
+                {
+                  "name": "DivisionsOf6",
+                  "subtopic_description": "Divide numbers by 6",
+                  "year": 4
+                },
+                {
+                  "name": "MultiplesOf7",
+                  "subtopic_description": "Find multiples of 7",
+                  "year": 4
+                },
+                {
+                  "name": "DivisionsOf7",
+                  "subtopic_description": "Divide numbers by 7",
+                  "year": 4
+                },
+                {
+                  "name": "MultiplesOf9",
+                  "subtopic_description": "Find multiples of 9",
+                  "year": 4
+                },
+                {
+                  "name": "DivisionsOf9",
+                  "subtopic_description": "Divide numbers by 9",
+                  "year": 4
+                },
+                {
+                  "name": "MultiplesOf11",
+                  "subtopic_description": "Find multiples of 11",
+                  "year": 4
+                },
+                {
+                  "name": "DivisionsOf11",
+                  "subtopic_description": "Divide numbers by 11",
+                  "year": 4
+                },
+                {
+                  "name": "MultiplesOf12",
+                  "subtopic_description": "Find multiples of 12",
+                  "year": 4
+                },
+                {
+                  "name": "DivisionsOf12",
+                  "subtopic_description": "Divide numbers by 12",
+                  "year": 4
+                },
+                {
+                  "name": "Multiply10&100",
+                  "subtopic_description": "Multiply numbers by 10 and 100",
+                  "year": 4
+                },
+                {
+                  "name": "Divide10&100",
+                  "subtopic_description": "Divide numbers by 10 and 100",
+                  "year": 4
+                },
+                {
+                  "name": "Multiply2Digit1Digit",
+                  "subtopic_description": "Multiply a 2-digit number by a 1-digit number",
+                  "year": 4
+                },
+                {
+                  "name": "Multiply3Digit1Digit",
+                  "subtopic_description": "Multiply a 3-digit number by a 1-digit number",
+                  "year": 4
+                },
+                {
+                  "name": "Multiply4Digit12Digit",
+                  "subtopic_description": "Multiply a 4-digit numbers by a 1- or 2-digit number",
+                  "year": 5
+                },
+                {
+                  "name": "Divide4Digits",
+                  "subtopic_description": "Divide numbers up to 4 digits",
+                  "year": 5
+                },
+                {
+                  "name": "DecimalMultiplication10",
+                  "subtopic_description": "Multiply decimals by 10",
+                  "year": 5
+                },
+                {
+                  "name": "DecimalDivision10",
+                  "subtopic_description": "Divide decimals by 10",
+                  "year": 5
+                },
+                {
+                  "name": "Squares",
+                  "subtopic_description": "Square numbers",
+                  "year": 5
+                },
+                {
+                  "name": "Cubes",
+                  "subtopic_description": "Cube numbers",
+                  "year": 5
+                },
+                {
+                  "name": "DecimalMultiplication",
+                  "subtopic_description": "Multiply decimals",
+                  "year": 6
+                },
+                {
+                  "name": "DecimalDivision",
+                  "subtopic_description": "Divide decimals",
+                  "year": 6
+                }
+              ],
+              "Fractions, Decimals and Percentages": [
+                {
+                  "name": "FractionOfNumber",
+                  "subtopic_description": "Find a fraction of a number",
+                  "year": 2
+                },
+                {
+                  "name": "AddFractionSameDenominatorWithin1",
+                  "subtopic_description": "Add fractions with the same denominator (within 1)",
+                  "year": 3
+                },
+                {
+                  "name": "AddFractionSameDenominator",
+                  "subtopic_description": "Add fractions with the same denominator",
+                  "year": 4
+                },
+                {
+                  "name": "SubFractionSameDenominator",
+                  "subtopic_description": "Subtract fractions with the same denominator",
+                  "year": 4
+                },
+                {
+                  "name": "MixedToImproper",
+                  "subtopic_description": "Convert mixed numbers to improper fractions",
+                  "year": 5
+                },
+                {
+                  "name": "AddFractionsMultipleDenominator",
+                  "subtopic_description": "Add fractions with different denominators",
+                  "year": 5
+                },
+                {
+                  "name": "SubFractionsMultipleDenominator",
+                  "subtopic_description": "Subtract fractions with different denominators",
+                  "year": 5
+                },
+                {
+                  "name": "Percentage2Fraction",
+                  "subtopic_description": "Convert percentages to fractions",
+                  "year": 5
+                },
+                {
+                  "name": "Percentage2Decimal",
+                  "subtopic_description": "Convert percentages to decimals",
+                  "year": 5
+                },
+                {
+                  "name": "SimplifyFractions",
+                  "subtopic_description": "Simplify fractions",
+                  "year": 6
+                },
+                {
+                  "name": "AddFractionDifferentDenominator",
+                  "subtopic_description": "Add fractions with different denominators",
+                  "year": 6
+                },
+                {
+                  "name": "SubFractionDifferentDenominator",
+                  "subtopic_description": "Subtract fractions with different denominators",
+                  "year": 6
+                },
+                {
+                  "name": "MultiplyFractions",
+                  "subtopic_description": "Multiply fractions",
+                  "year": 6
+                },
+                {
+                  "name": "DivideFractions",
+                  "subtopic_description": "Divide fractions",
+                  "year": 6
+                },
+                {
+                  "name": "PercentageOfNumber",
+                  "subtopic_description": "Find a percentage of a number",
+                  "year": 6
+                }
+              ]
+            }
+            // Example data: subtopics with associated year groups
+
+            subtopicDiv.innerHTML = ""; // Clear previous subtopics
+
+           if (topic in subtopicsData) {
+               subtopicsData[topic].forEach(subtopic => {
+                   const checkbox = document.createElement("input");
+                   checkbox.type = "checkbox";
+                   checkbox.name = "subtopics";
+                   checkbox.value = subtopic.name;
+                   checkbox.dataset.year = subtopic.year; // Store year group in a data attribute
+
+                   const label = document.createElement("label");
+                   label.textContent = `${subtopic.subtopic_description} (Year ${subtopic.year})`;
+                   label.prepend(checkbox);
+
+                   subtopicDiv.appendChild(label);
+                   subtopicDiv.appendChild(document.createElement("br"));
+               });
+
+               // Show the year group buttons once subtopics are displayed
+               document.getElementById("yearFilters").style.display = "block";
+           } else {
+               document.getElementById("yearFilters").style.display = "none";
+           }
+       }
+
+       function filterByYear(year) {
+           const checkboxes = document.querySelectorAll("#subtopics input[type='checkbox']");
+           checkboxes.forEach(checkbox => {
+               if (parseInt(checkbox.dataset.year) === year) {
+                   checkbox.checked = true; // Check all subtopics for the selected year group
+               }
+           });
+       }
+   </script>
+</head>
+<body>
+   <h1>Add Quiz Questions</h1>
+   <a href="{% url 'create_quiz_questions' quiz_id=quiz_id %}">Add Questions</a>
+
+   <form method="POST" action="{% url 'create_quiz_questions' quiz_id=quiz_id %}" name="quiz_questions_form">
+       {% csrf_token %}
+       <h3>Choose a Topic:</h3>
+       <select id="topicSelect" onchange="updateSubtopics()">
+           <option value="" disabled selected>Select a topic</option>
+           <option value="Rounding">Rounding</option>
+           <option value="Roman Numerals">Roman Numerals</option>
+           <option value="Addition and Subtraction">Addition and Subtraction</option>
+           <option value="Multiplication and Division">Multiplication and Division</option>
+           <option value="Fractions, Decimals and Percentages">Fractions, Decimals and Percentages</option>
+       </select>
+
+       <div id="yearFilters" style="display: none; margin-top: 20px;">
+           <h3>Filter Subtopics by Year:</h3>
+           <button type="button" onclick="filterByYear(1)">Year 1</button>
+           <button type="button" onclick="filterByYear(2)">Year 2</button>
+           <button type="button" onclick="filterByYear(3)">Year 3</button>
+           <button type="button" onclick="filterByYear(4)">Year 4</button>
+           <button type="button" onclick="filterByYear(5)">Year 5</button>
+           <button type="button" onclick="filterByYear(6)">Year 6</button>
+       </div>
+
+       <h3>Subtopics:</h3>
+       <div id="subtopics">
+           <!-- Subtopics will be dynamically added here -->
+       </div>
+
+       <h3>Number of Questions:</h3>
+       <input type="number" name="number_of_questions" min="1" placeholder="Enter number of questions" required>
+
+       <button type="submit" name="action" value="continue">Add More Questions</button>
+       <button type="submit" name="action" value="quit">Finish Making Quiz</button>
+   </form>
+</body>
+</html>
+
+

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+</head>
+<body>
+    <h1>Login</h1>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        {% if error %}
+            <p style="color: #4b4bd4;">{{ error }}</p>
+        {% endif %}
+        <button type="submit">Login</button>
+    </form>
+</body>
+</html>

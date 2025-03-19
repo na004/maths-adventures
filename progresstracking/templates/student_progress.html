@@ -1,0 +1,8 @@
+<h1>Student Progress</h1>
+
+{{ chart|safe }}
+
+{% for topic_name in topic_names %}
+    <a href="{% url 'show_subtopic_progress' topic_name %}">Topic: {{ topic_name}}</a>
+{% endfor %}
+

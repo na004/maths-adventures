@@ -1,0 +1,17 @@
+
+  <h2>Question</h2>
+  <p>{{ question.question }}</p>
+  
+  <form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="question_id" value="{{ question.id }}">
+    <input type="text" name="answer" placeholder="Your answer" required>
+    <button type="submit">Submit Answer</button>
+  </form>
+  
+  {% if feedback %}
+    <div class="feedback">
+      <p>{{ feedback }}</p>
+    </div>
+  {% endif %}
+

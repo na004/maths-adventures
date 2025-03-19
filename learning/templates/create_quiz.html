@@ -1,0 +1,7 @@
+<h2>Create Quiz </h2>
+
+<form method="POST" action="{% url 'create_quiz' %}">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Submit</button>
+</form>

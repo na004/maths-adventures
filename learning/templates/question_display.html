@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Question</title>
+    <style>
+        body {
+            background: #f1faee;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .question-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 500px;
+        }
+
+        h2 {
+            font-family: 'Poppins', sans-serif;
+            color: #4a6317;
+        }
+
+        .question-text {
+            font-size: 16px;
+            color: #6e9422;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #6e9422;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #4a6317;
+        }
+    </style>
+</head>
+<body>
+
+<div class="question-container">
+
+    <form method="POST" action="{% url 'answer_question' attempt_id=question_attempt_id %}">
+        <h2>{{ question }}</h2>
+        {% csrf_token %}
+        <input type="text" name="answer" placeholder="Your Answer" required />
+        <button type="submit">Submit Answer</button>
+    </form>
+</div>
+
+</body>
+</html>

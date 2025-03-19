@@ -1,0 +1,13 @@
+
+<head>
+    <title>Topics</title>
+</head>
+<body>
+    <h1>Topics</h1>
+    <ul>
+        {% for topic in topics %}
+            <li><a href="{% url 'questions_by_topic' topic.id %}">{{ topic.name }}</a></li>
+        {% endfor %}
+    </ul>
+</body>
+

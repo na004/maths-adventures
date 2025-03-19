@@ -1,0 +1,9 @@
+<h2>Feedback</h2>
+<p>{{ feedback }}</p>
+<p>Your Question: {{ question }}</p>
+
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit" name="continue">Continue</button>
+    <button type="submit" name="quit">Quit</button>
+</form>

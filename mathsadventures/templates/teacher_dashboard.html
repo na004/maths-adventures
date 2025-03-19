@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Teacher Dashboard</title>
+</head>
+<body>
+    <h1>{{ message }}</h1>
+    <p>See what your students are doing.</p>
+    <div>
+        <h3>Choose what to do:</h3>
+        <ul style="list-style-type: none;">
+            <li><a href="{% url 'create_quiz' %}">Create a quiz</a></li>
+            <li><a href="{% url 'teacher_view_quizzes' %}">View quizzes</a></li>
+            <p>Some more stuff</p>
+        </ul>
+    </div>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="58ec2b9d-74a6-439d-9199-0e47a8c6ab1f" name="Changes" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="DjangoConsoleOptions" custom-start-script="import sys; print('Python %s on %s' % (sys.version, sys.platform))&#10;import django; print('Django %s' % django.get_version())&#10;sys.path.extend([WORKING_DIR_AND_PYTHON_PATHS])&#10;if 'setup' in dir(django): django.setup()&#10;import django_manage_shell; django_manage_shell.run(PROJECT_ROOT)">
+    <option name="myCustomStartScript" value="import sys; print('Python %s on %s' % (sys.version, sys.platform))&#10;import django; print('Django %s' % django.get_version())&#10;sys.path.extend([WORKING_DIR_AND_PYTHON_PATHS])&#10;if 'setup' in dir(django): django.setup()&#10;import django_manage_shell; django_manage_shell.run(PROJECT_ROOT)" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+        <option value="HTML File" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;na004&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/na004/mathsadventures.git&quot;,
+    &quot;accountId&quot;: &quot;6410a415-4464-473a-8511-91a9c53bb485&quot;
+  }
+}</component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 1
+}</component>
+  <component name="ProjectId" id="2quT5yKL2Tkc83dHoNZPAKNz0dc" />
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
+    &quot;Django Server.mathsadventures.executor&quot;: &quot;Run&quot;,
+    &quot;JavaScript Debug.password_reset.html.executor&quot;: &quot;Coverage&quot;,
+    &quot;RunOnceActivity.OpenDjangoStructureViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.pycharm.django.structure.promotion.once.per.project&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;django.template.preview.state&quot;: &quot;SHOW_EDITOR_AND_PREVIEW&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/nzaza/Downloads/mathsadventures-main/mymathsadvent/users/templates&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\nzaza\Downloads\mathsadventures-main\mymathsadvent\users\templates" />
+      <recent name="C:\Users\nzaza\mydjangoprojects\mathsadventures\learning\templates" />
+      <recent name="C:\Users\nzaza\mydjangoprojects\mathsadventures\users" />
+      <recent name="C:\Users\nzaza\mydjangoprojects\mathsadventures\templates" />
+      <recent name="C:\Users\nzaza\mydjangoprojects\mathsadventures\learning" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\nzaza\mydjangoprojects\mathsadventures\progresstracking\templates" />
+      <recent name="C:\Users\nzaza\mydjangoprojects\mathsadventures\topicquestions" />
+      <recent name="C:\Users\nzaza\mydjangoprojects\mathsadventures\progresstracking" />
+      <recent name="C:\Users\nzaza\mydjangoprojects\mathsadventures\static\images" />
+    </key>
+  </component>
+  <component name="RunManager" selected="Django Server.mathsadventures">
+    <configuration name="password_reset.html" type="JavascriptDebugType" temporary="true" nameIsGenerated="true" uri="http://localhost:63342/mymathsadvent/users/templates/password_reset.html" useBuiltInWebServerPort="true">
+      <method v="2" />
+    </configuration>
+    <configuration name="mathsadventures" type="Python.DjangoServer" factoryName="Django server">
+      <module name="mathsadventures" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+        <env name="DJANGO_SETTINGS_MODULE" value="mathsadventures.settings" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="launchJavascriptDebuger" value="false" />
+      <option name="port" value="8000" />
+      <option name="host" value="localhost" />
+      <option name="additionalOptions" value="" />
+      <option name="browserUrl" value="" />
+      <option name="runTestServer" value="false" />
+      <option name="runNoReload" value="false" />
+      <option name="useCustomRunCommand" value="false" />
+      <option name="customRunCommand" value="" />
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="JavaScript Debug.password_reset.html" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-5c90d61e3bab-JavaScript-PY-242.23339.19" />
+        <option value="bundled-python-sdk-0029f7779945-399fe30bd8c1-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-242.23339.19" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="58ec2b9d-74a6-439d-9199-0e47a8c6ab1f" name="Changes" comment="" />
+      <created>1735511280638</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1735511280638</updated>
+      <workItem from="1735511337629" duration="5983000" />
+      <workItem from="1735582292297" duration="15844000" />
+      <workItem from="1735674193166" duration="9163000" />
+      <workItem from="1735725227816" duration="30908000" />
+      <workItem from="1735922998124" duration="19000" />
+      <workItem from="1735972378306" duration="29000" />
+      <workItem from="1735976412239" duration="23785000" />
+      <workItem from="1736059644336" duration="18285000" />
+      <workItem from="1736188795074" duration="11178000" />
+      <workItem from="1736205253113" duration="2000" />
+      <workItem from="1736243385412" duration="3226000" />
+      <workItem from="1736280947181" duration="26000" />
+      <workItem from="1736281293908" duration="11956000" />
+      <workItem from="1736322147938" duration="1483000" />
+      <workItem from="1736334211777" duration="1172000" />
+      <workItem from="1736344027253" duration="3468000" />
+      <workItem from="1736355074579" duration="226000" />
+      <workItem from="1736356866084" duration="631000" />
+      <workItem from="1736358408533" duration="596000" />
+      <workItem from="1736453874010" duration="672000" />
+      <workItem from="1736498907766" duration="3300000" />
+      <workItem from="1736672884893" duration="6296000" />
+      <workItem from="1736792949729" duration="5098000" />
+      <workItem from="1736848288779" duration="3121000" />
+      <workItem from="1736879321251" duration="1941000" />
+      <workItem from="1736948842437" duration="3371000" />
+      <workItem from="1737103661720" duration="2557000" />
+      <workItem from="1737106572516" duration="452000" />
+      <workItem from="1737410038372" duration="2000" />
+      <workItem from="1737410115819" duration="478000" />
+      <workItem from="1737488428373" duration="621000" />
+      <workItem from="1737569103272" duration="151000" />
+      <workItem from="1739116745583" duration="38000" />
+      <workItem from="1739210272158" duration="9440000" />
+      <workItem from="1739267304486" duration="13000" />
+      <workItem from="1739310048778" duration="4150000" />
+      <workItem from="1739367973867" duration="19000" />
+      <workItem from="1739824022345" duration="7562000" />
+      <workItem from="1739991863434" duration="81000" />
+      <workItem from="1740170790399" duration="25000" />
+      <workItem from="1741632009576" duration="4744000" />
+      <workItem from="1741647930214" duration="3293000" />
+      <workItem from="1741727158235" duration="57000" />
+      <workItem from="1741727233112" duration="3533000" />
+      <workItem from="1741873656485" duration="3307000" />
+      <workItem from="1741954083418" duration="989000" />
+      <workItem from="1742049466803" duration="6310000" />
+      <workItem from="1742122327593" duration="7581000" />
+      <workItem from="1742209744295" duration="3247000" />
+      <workItem from="1742229907844" duration="5004000" />
+      <workItem from="1742317971948" duration="2796000" />
+      <workItem from="1742360309522" duration="360000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>

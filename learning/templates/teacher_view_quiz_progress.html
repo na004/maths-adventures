@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Progress</title>
+</head>
+<body>
+    <h1>Quiz Progress for {{ quiz.quiz_name }}</h1>
+    <p>Total Questions: {{ total_questions }}</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Student</th>
+                <th>Completed Questions</th>
+                <th>Correct Questions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for progress in student_progress %}
+            <tr>
+                <td>{{ progress.student }}</td>
+                <td>{{ progress.completed_questions }}</td>
+                <td>{{ progress.correct_answers }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

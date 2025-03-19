@@ -1,0 +1,930 @@
+[
+    {
+        "model": "learning.subtopic",
+        "pk": "OtherSubtopic",
+        "fields": {
+            "subtopic_name":"OtherSubtopic",
+            "subtopic_description": "Teacher-made subtopic",
+            "topic_name": "OtherTopic",
+            "rank":0 ,
+            "year_group": 0
+        }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "RoundTo10",
+        "fields": {
+            "subtopic_name":"RoundTo10",
+            "subtopic_description": "Round numbers to the nearest 10",
+            "topic_name": "Rounding",
+            "rank":1 ,
+            "year_group": 4
+        }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "RoundTo100",
+        "fields": {
+            "subtopic_name":"RoundTo100",
+            "subtopic_description": "Round numbers to the nearest 100",
+            "topic_name": "Rounding",
+            "rank":2 ,
+            "year_group": 4
+        }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk":"Round1dpToWhole",
+        "fields": {
+            "subtopic_name":"Round1dpToWhole",
+            "subtopic_description": "Round decimals (1dp) to whole numbers",
+            "topic_name": "Rounding",
+            "rank":1,
+            "year_group": 5
+        }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk":"RoundToAny",
+        "fields": {
+            "subtopic_name":"RoundToAny",
+            "subtopic_description": "Round numbers to any place",
+            "topic_name": "Rounding",
+            "rank":2 ,
+            "year_group": 5
+        }
+    },
+
+    {
+        "model": "learning.subtopic",
+        "pk": "Round2dpToWhole",
+        "fields": {
+            "subtopic_name":"Round2dpToWhole",
+            "subtopic_description": "Round decimals (2dp) to whole numbers",
+            "topic_name": "Rounding",
+            "rank": 3,
+            "year_group": 5
+        }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "Round2dpTo1dp",
+        "fields": {
+            "subtopic_name":"Round2dpTo1dp",
+            "subtopic_description": "Round decimals (2dp) to 1dp",
+            "topic_name": "Rounding",
+            "rank": 4,
+            "year_group": 5
+        }
+    },
+
+
+    {
+        "model": "learning.subtopic",
+        "pk": "ReadRomanTo12",
+        "fields": {
+            "subtopic_name":"ReadRomanTo12",
+            "subtopic_description": "Read Roman numerals to 12",
+            "topic_name": "Roman Numerals",
+            "rank": 1,
+            "year_group": 4
+        }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "ReadRomanTo100",
+        "fields": {
+            "subtopic_name":"ReadRomanTo100",
+            "subtopic_description": "Read Roman numerals to 100",
+            "topic_name": "Roman Numerals",
+            "rank": 2,
+            "year_group": 4
+        }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "ReadRomanTo1000",
+        "fields": {
+            "subtopic_name":"ReadRomanTo1000",
+            "subtopic_description": "Read Roman numerals to 1000",
+            "topic_name": "Roman Numerals",
+            "rank": 1,
+            "year_group": 5
+        }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "ReadRomanYears",
+        "fields": {
+            "subtopic_name":"ReadRomanYears",
+            "subtopic_description": "Recognise years in Roman numerals",
+            "topic_name": "Roman Numerals",
+            "rank": 2,
+            "year_group": 5
+        }
+    },
+
+
+    {
+        "model": "learning.subtopic",
+        "pk": "BondsTo20Add",
+        "fields": {
+            "subtopic_name":"BondsTo20Add",
+            "subtopic_description": "Addition bonds to 20",
+            "topic_name": "Addition and Subtraction",
+            "rank": 1,
+            "year_group": 1
+        }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "BondsTo20Sub",
+        "fields": {
+            "subtopic_name":"BondsTo20Sub",
+            "subtopic_description": "Subtraction bonds to 20",
+            "topic_name": "Addition and Subtraction",
+            "rank": 2,
+            "year_group": 1
+        }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "Add2DigitAnd1",
+        "fields": {
+            "subtopic_name":"Add2DigitAnd1",
+            "subtopic_description": "Add a 2-digit number and a 1-digit number",
+            "topic_name": "Addition and Subtraction",
+            "rank": 1,
+            "year_group": 2
+        }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "Sub2DigitAnd1",
+        "fields": {
+            "subtopic_name":"Sub2DigitAnd1",
+            "subtopic_description": "Subtract a 2-digit number and a 1-digit number",
+            "topic_name": "Addition and Subtraction",
+            "rank": 2,
+            "year_group": 2
+        }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "Add2DigitAnd10",
+        "fields": {
+            "subtopic_name":"Add2DigitAnd10",
+            "subtopic_description": "Add a 2-digit number and 10",
+            "topic_name": "Addition and Subtraction",
+            "rank": 3,
+            "year_group": 2
+        }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "Sub2DigitAnd10",
+        "fields": {
+            "subtopic_name":"Sub2DigitAnd10",
+            "subtopic_description": "Subtract 10 from a 2-digit number",
+            "topic_name": "Addition and Subtraction",
+            "rank": 4,
+            "year_group": 2
+        }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "Add2Digits",
+        "fields": {
+            "subtopic_name":"Add2Digits",
+            "subtopic_description": "Add two 2-digit numbers",
+            "topic_name": "Addition and Subtraction",
+            "rank": 5,
+            "year_group": 2
+        }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "Sub2Digits",
+        "fields": {
+            "subtopic_name":"Sub2Digits",
+            "subtopic_description": "Subtract two 2-digit numbers",
+            "topic_name": "Addition and Subtraction",
+            "rank": 6,
+            "year_group": 2
+        }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "Add31Digits",
+        "fields": {
+            "subtopic_name":"Add31Digits",
+            "subtopic_description": "Add a 3 1-digit numbers",
+            "topic_name": "Addition and Subtraction",
+            "rank": 7,
+            "year_group": 2
+        }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "Add3DigitAnd1",
+        "fields": {
+            "subtopic_name":"Add3DigitAnd1",
+            "subtopic_description": "Add a 3-digit number and a 1-digit number",
+            "topic_name": "Addition and Subtraction",
+            "rank": 1,
+            "year_group": 3
+        }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "Sub3DigitAnd1",
+        "fields": {
+            "subtopic_name":"Sub3DigitAnd1",
+            "subtopic_description": "Subtract a 3-digit number and a 1-digit number",
+            "topic_name": "Addition and Subtraction",
+            "rank": 2,
+            "year_group": 3
+        }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "Add3DigitAnd10",
+        "fields": {
+            "subtopic_name":"Add3DigitAnd10",
+            "subtopic_description": "Add a 3-digit number and 10",
+            "topic_name": "Addition and Subtraction",
+            "rank": 3,
+            "year_group": 3
+        }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "Sub3DigitAnd10",
+        "fields": {
+            "subtopic_name":"Sub3DigitAnd10",
+            "subtopic_description": "Subtract 10 from a 3-digit number",
+            "topic_name": "Addition and Subtraction",
+            "rank": 4,
+            "year_group": 3
+        }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "Add3Digits",
+        "fields": {
+            "subtopic_name":"Add3Digits",
+            "subtopic_description": "Add 3-digit numbers",
+            "topic_name": "Addition and Subtraction",
+            "rank": 5,
+            "year_group": 3
+        }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "Sub3Digits",
+        "fields": {
+            "subtopic_name":"Sub3Digits",
+            "subtopic_description": "Subtract 3-digit numbers",
+            "topic_name": "Addition and Subtraction",
+            "rank": 6,
+            "year_group": 3
+        }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "Add4Digits",
+        "fields": {
+            "subtopic_name":"Add4Digits",
+            "subtopic_description": "Add numbers up to 4 digits",
+            "topic_name": "Addition and Subtraction",
+            "rank": 1,
+            "year_group": 4
+        }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "Sub4Digits",
+        "fields": {
+            "subtopic_name":"Sub4Digits",
+            "subtopic_description": "Subtract numbers up to 4 digits",
+            "topic_name": "Addition and Subtraction",
+            "rank": 2,
+            "year_group": 4
+        }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "Add5Digits",
+        "fields": {
+            "subtopic_name":"Add5Digits",
+            "subtopic_description": "Add numbers greater than 4 digits",
+            "topic_name": "Addition and Subtraction",
+            "rank": 1,
+            "year_group": 5
+        }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "Sub5Digits",
+        "fields": {
+            "subtopic_name":"Sub5Digits",
+            "subtopic_description": "Subtract numbers greater than 4 digits",
+            "topic_name": "Addition and Subtraction",
+            "rank": 2,
+            "year_group": 5
+        }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "AddDecimals",
+        "fields": {
+            "subtopic_name":"AddDecimals",
+            "subtopic_description": "Add decimal numbers",
+            "topic_name": "Addition and Subtraction",
+            "rank": 1,
+            "year_group": 6
+        }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "SubDecimals",
+        "fields": {
+            "subtopic_name":"SubDecimals",
+            "subtopic_description": "Subtract decimal numbers",
+            "topic_name": "Addition and Subtraction",
+            "rank": 2,
+            "year_group": 6
+        }
+    },
+
+
+
+
+    {
+        "model": "learning.subtopic",
+        "pk": "DoublesTo10",
+        "fields": {
+            "subtopic_name":"DoublesTo10",
+            "subtopic_description": "Find doubles up to 10",
+            "topic_name": "Multiplication and Division",
+            "rank": 1,
+            "year_group": 1
+          }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "HalvesTo20",
+        "fields": {
+            "subtopic_name":"HalvesTo20",
+            "subtopic_description": "Find halves from 20",
+            "topic_name": "Multiplication and Division",
+            "rank": 2,
+            "year_group": 1
+          }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "MultiplesOf10",
+        "fields": {
+            "subtopic_name":"MultiplesOf10",
+            "subtopic_description": "Find multiples of 10",
+            "topic_name": "Multiplication and Division",
+            "rank": 1,
+            "year_group": 2
+          }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "DivisionsOf10",
+        "fields": {
+            "subtopic_name":"DivisionsOf10",
+            "subtopic_description": "Divide numbers by 10",
+            "topic_name": "Multiplication and Division",
+            "rank": 2,
+            "year_group": 2
+          }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "MultiplesOf2",
+        "fields": {
+            "subtopic_name":"MultiplesOf2",
+            "subtopic_description": "Find multiples of 2",
+            "topic_name": "Multiplication and Division",
+            "rank": 3,
+            "year_group": 2
+          }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "DivisionsOf2",
+        "fields": {
+            "subtopic_name":"DivisionsOf2",
+            "subtopic_description": "Divide numbers by 2",
+            "topic_name": "Multiplication and Division",
+            "rank": 4,
+            "year_group": 2
+          }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "MultiplesOf5",
+        "fields": {
+            "subtopic_name":"MultiplesOf5",
+            "subtopic_description": "Find multiples of 5",
+            "topic_name": "Multiplication and Division",
+            "rank": 5,
+            "year_group": 2
+          }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "DivisionsOf5",
+        "fields": {
+            "subtopic_name":"DivisionsOf5",
+            "subtopic_description": "Divide numbers by 5",
+            "topic_name": "Multiplication and Division",
+            "rank": 6,
+            "year_group": 2
+          }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "MultiplesOf3",
+        "fields": {
+            "subtopic_name":"MultiplesOf3",
+            "subtopic_description": "Find multiples of 3",
+            "topic_name": "Multiplication and Division",
+            "rank": 1,
+            "year_group": 3
+          }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "DivisionsOf3",
+        "fields": {
+            "subtopic_name":"DivisionsOf3",
+            "subtopic_description": "Divide numbers by 3",
+            "topic_name": "Multiplication and Division",
+            "rank": 2,
+            "year_group": 3
+          }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "MultiplesOf4",
+        "fields": {
+            "subtopic_name":"MultiplesOf4",
+            "subtopic_description": "Find multiples of 4",
+            "topic_name": "Multiplication and Division",
+            "rank": 3,
+            "year_group": 3
+          }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "DivisionsOf4",
+        "fields": {
+            "subtopic_name":"DivisionsOf4",
+            "subtopic_description": "Divide numbers by 4",
+            "topic_name": "Multiplication and Division",
+            "rank": 4,
+            "year_group": 3
+          }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "MultiplesOf8",
+        "fields": {
+            "subtopic_name":"MultiplesOf8",
+            "subtopic_description": "Find multiples of 8",
+            "topic_name": "Multiplication and Division",
+            "rank": 5,
+            "year_group": 3
+          }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "DivisionsOf8",
+        "fields": {
+            "subtopic_name":"DivisionsOf8",
+            "subtopic_description": "Divide numbers by 8",
+            "topic_name": "Multiplication and Division",
+            "rank": 6,
+            "year_group": 3
+          }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "MultiplesOf6",
+        "fields": {
+            "subtopic_name":"MultiplesOf6",
+            "subtopic_description": "Find multiples of 6",
+            "topic_name": "Multiplication and Division",
+            "rank": 1,
+            "year_group": 4
+          }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "DivisionsOf6",
+        "fields": {
+            "subtopic_name":"DivisionsOf6",
+            "subtopic_description": "Divide numbers by 6",
+            "topic_name": "Multiplication and Division",
+            "rank": 2,
+            "year_group": 4
+          }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "MultiplesOf7",
+        "fields": {
+            "subtopic_name":"MultiplesOf7",
+            "subtopic_description": "Find multiples of 7",
+            "topic_name": "Multiplication and Division",
+            "rank": 3,
+            "year_group": 4
+          }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "DivisionsOf7",
+        "fields": {
+            "subtopic_name":"DivisionsOf7",
+            "subtopic_description": "Divide numbers by 7",
+            "topic_name": "Multiplication and Division",
+            "rank": 4,
+            "year_group": 4
+          }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "MultiplesOf9",
+        "fields": {
+            "subtopic_name":"MultiplesOf9",
+            "subtopic_description": "Find multiples of 9",
+            "topic_name": "Multiplication and Division",
+            "rank": 5,
+            "year_group": 4
+          }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "DivisionsOf9",
+        "fields": {
+            "subtopic_name":"DivisionsOf9",
+            "subtopic_description": "Divide numbers by 9",
+            "topic_name": "Multiplication and Division",
+            "rank": 6,
+            "year_group": 4
+            }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "MultiplesOf11",
+        "fields": {
+            "subtopic_name":"MultiplesOf11",
+            "subtopic_description": "Find multiples of 11",
+            "topic_name": "Multiplication and Division",
+            "rank": 7,
+            "year_group": 4
+            }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "DivisionsOf11",
+        "fields": {
+            "subtopic_name":"DivisionsOf11",
+            "subtopic_description": "Divide numbers by 11",
+            "topic_name": "Multiplication and Division",
+            "rank": 8,
+            "year_group": 4
+            }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "MultiplesOf12",
+        "fields": {
+            "subtopic_name":"MultiplesOf12",
+            "subtopic_description": "Find multiples of 12",
+            "topic_name": "Multiplication and Division",
+            "rank": 9,
+            "year_group": 4
+            }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "DivisionsOf12",
+        "fields": {
+            "subtopic_name":"DivisionsOf12",
+            "subtopic_description": "Divide numbers by 12",
+            "topic_name": "Multiplication and Division",
+            "rank": 10,
+            "year_group": 4
+            }
+    },
+     {
+        "model": "learning.subtopic",
+        "pk": "Multiply10&100",
+        "fields": {
+            "subtopic_name":"Multiply10&100",
+            "subtopic_description": "Multiply numbers by 10 and 100",
+            "topic_name": "Multiplication and Division",
+            "rank": 11,
+            "year_group": 4
+            }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "Divide10&100",
+        "fields": {
+            "subtopic_name":"Divide10&100",
+            "subtopic_description": "Divide numbers by 10 and 100",
+            "topic_name": "Multiplication and Division",
+            "rank": 12,
+            "year_group": 4
+            }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "Multiply2Digit1Digit",
+        "fields": {
+            "subtopic_name":"Multiply2Digit1Digit",
+            "subtopic_description": "Multiply a 2-digit number by a 1-digit number",
+            "topic_name": "Multiplication and Division",
+            "rank": 13,
+            "year_group": 4
+            }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "Multiply3Digit1Digit",
+        "fields": {
+            "subtopic_name":"Multiply3Digit1Digit",
+            "subtopic_description": "Multiply a 3-digit number by a 1-digit number",
+            "topic_name": "Multiplication and Division",
+            "rank": 14,
+            "year_group": 4
+            }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "Multiply4Digit12Digit",
+        "fields": {
+            "subtopic_name":"Multiply4Digit12Digit",
+            "subtopic_description": "Multiply a 4-digit numbers by a 1- or 2-digit number",
+            "topic_name": "Multiplication and Division",
+            "rank": 1,
+            "year_group": 5
+            }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "Divide4Digits",
+        "fields": {
+            "subtopic_name":"Divide4Digits",
+            "subtopic_description": "Divide numbers up to 4 digits",
+            "topic_name": "Multiplication and Division",
+            "rank": 2,
+            "year_group": 5
+            }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "DecimalMultiplication10",
+        "fields": {
+            "subtopic_name":"DecimalMultiplication10",
+            "subtopic_description": "Multiply decimals by 10",
+            "topic_name": "Multiplication and Division",
+            "rank": 3,
+            "year_group": 5
+            }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "DecimalDivision10",
+        "fields": {
+            "subtopic_name":"DecimalDivision10",
+            "subtopic_description": "Divide decimals by 10",
+            "topic_name": "Multiplication and Division",
+            "rank": 4,
+            "year_group": 5
+            }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "Squares",
+        "fields": {
+            "subtopic_name":"Squares",
+            "subtopic_description": "Square numbers",
+            "topic_name": "Multiplication and Division",
+            "rank": 5,
+            "year_group": 5
+            }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "Cubes",
+        "fields": {
+            "subtopic_name":"Cubes",
+            "subtopic_description": "Cube numbers",
+            "topic_name": "Multiplication and Division",
+            "rank": 6,
+            "year_group": 5
+            }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "DecimalMultiplication",
+        "fields": {
+            "subtopic_name":"DecimalMultiplication",
+            "subtopic_description": "Multiply decimals",
+            "topic_name": "Multiplication and Division",
+            "rank": 1,
+            "year_group": 6
+            }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "DecimalDivision",
+        "fields": {
+            "subtopic_name":"DecimalDivision",
+            "subtopic_description": "Divide decimals",
+            "topic_name": "Multiplication and Division",
+            "rank": 2,
+            "year_group": 6
+            }
+    },
+
+
+
+
+    {
+        "model": "learning.subtopic",
+        "pk": "FractionOfNumber",
+        "fields": {
+            "subtopic_name":"FractionOfNumber",
+            "subtopic_description": "Find a fraction of a number",
+            "topic_name": "Fractions, Decimals and Percentages",
+            "rank": 1,
+            "year_group": 2
+            }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "AddFractionSameDenominatorWithin1",
+        "fields": {
+            "subtopic_name":"AddFractionSameDenominatorWithin1",
+            "subtopic_description": "Add fractions with the same denominator (within 1)",
+            "topic_name": "Fractions, Decimals and Percentages",
+            "rank": 1,
+            "year_group": 3
+            }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "AddFractionSameDenominator",
+        "fields": {
+            "subtopic_name":"AddFractionSameDenominator",
+            "subtopic_description": "Add fractions with the same denominator",
+            "topic_name": "Fractions, Decimals and Percentages",
+            "rank": 1,
+            "year_group": 4
+            }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "SubFractionSameDenominator",
+        "fields": {
+            "subtopic_name": "SubFractionSameDenominator",
+            "subtopic_description": "Subtract fractions with the same denominator",
+            "topic_name": "Fractions, Decimals and Percentages",
+            "rank": 2,
+            "year_group": 4
+            }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "MixedToImproper",
+        "fields": {
+            "subtopic_name":"MixedToImproper",
+            "subtopic_description": "Convert mixed numbers to improper fractions",
+            "topic_name": "Fractions, Decimals and Percentages",
+            "rank": 1,
+            "year_group": 5
+            }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "AddFractionsMultipleDenominator",
+        "fields": {
+            "subtopic_name":"AddFractionsMultipleDenominator",
+            "subtopic_description": "Add fractions with different denominators",
+            "topic_name": "Fractions, Decimals and Percentages",
+            "rank": 2,
+            "year_group": 5
+            }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "SubFractionsMultipleDenominator",
+        "fields": {
+            "subtopic_name":"SubFractionsMultipleDenominator",
+            "subtopic_description": "Subtract fractions with different denominators",
+            "topic_name": "Fractions, Decimals and Percentages",
+            "rank": 3,
+            "year_group": 5
+            }
+    },
+{
+        "model": "learning.subtopic",
+        "pk": "Percentage2Fraction",
+        "fields": {
+            "subtopic_name":"Percentage2Fraction",
+            "subtopic_description": "Convert percentages to fractions",
+            "topic_name": "Fractions, Decimals and Percentages",
+            "rank": 4,
+            "year_group": 5
+            }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "Percentage2Decimal",
+        "fields": {
+            "subtopic_name": "Percentage2Decimal",
+            "subtopic_description": "Convert percentages to decimals",
+            "topic_name": "Fractions, Decimals and Percentages",
+            "rank": 5,
+            "year_group": 5
+            }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "SimplifyFractions",
+        "fields": {
+            "subtopic_name": "SimplifyFractions",
+            "subtopic_description": "Simplify fractions",
+            "topic_name": "Fractions, Decimals and Percentages",
+            "rank": 1,
+            "year_group": 6
+            }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "AddFractionDifferentDenominator",
+        "fields": {
+            "subtopic_name":"AddFractionDifferentDenominator",
+            "subtopic_description": "Add fractions with different denominators",
+            "topic_name": "Fractions, Decimals and Percentages",
+            "rank": 2,
+            "year_group": 6
+            }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "SubFractionDifferentDenominator",
+        "fields": {
+            "subtopic_name": "SubFractionDifferentDenominator",
+            "subtopic_description": "Subtract fractions with different denominators",
+            "topic_name": "Fractions, Decimals and Percentages",
+            "rank": 3,
+            "year_group": 6
+            }
+    },
+{
+        "model": "learning.subtopic",
+        "pk": "MultiplyFractions",
+        "fields": {
+            "subtopic_name": "MultiplyFractions",
+            "subtopic_description": "Multiply fractions",
+            "topic_name": "Fractions, Decimals and Percentages",
+            "rank": 4,
+            "year_group": 6
+            }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "DivideFractions",
+        "fields": {
+            "subtopic_name":  "DivideFractions",
+            "subtopic_description": "Divide fractions",
+            "topic_name": "Fractions, Decimals and Percentages",
+            "rank": 5,
+            "year_group": 6
+            }
+    },
+    {
+        "model": "learning.subtopic",
+        "pk": "PercentageOfNumber",
+        "fields": {
+            "subtopic_name":  "PercentageOfNumber",
+            "subtopic_description": "Find a percentage of a number",
+            "topic_name": "Fractions, Decimals and Percentages",
+            "rank": 7,
+            "year_group": 6
+            }
+    }
+]
+
+
