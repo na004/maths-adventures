@@ -30,12 +30,10 @@ student_dashboard(request):
 def student_dashboard(request):
     return render(request, 'student_dashboard.html', {'message': 'Welcome to the Student Dashboard'})
 
-
+def school_admin_dashboard(request):
+    return render(request, 'school_admin_dashboard.html', {'message': 'Welcome to the School Admin Dashboard'})
 def teacher_dashboard(request):
     return render(request, 'teacher_dashboard.html', {'message': 'Welcome to the Teacher Dashboard'})
-
-def school_admin_dashboard(request):
-    return render(request, 'school_admin_dashboard.html', {'message': 'Welcome to the Admin Dashboard'})
 
 def parent_dashboard(request):
     return render(request, 'parent_dashboard.html', {'message': 'Welcome to the Parent Dashboard'})
@@ -49,10 +47,12 @@ def redirect_after_login(request):
         return redirect('student_dashboard')  # URL name for student dashboard
     elif request.user.groups.filter(name='Teachers').exists():
         return redirect('teacher_dashboard')  # URL name for teacher dashboard
+    elif request.user.groups.filter(name='Parents').exists():
+        return redirect('parent_dashboard')
+    elif request.user.groups.filter(name='SchoolAdmins').exists():
+        return redirect('school_admin_dashboard')
     else:
         return redirect('home')  # Fallback redirect if no group matches
-
-
 
 def custom_logout(request):
     logout(request)

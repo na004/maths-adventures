@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Admin Login</title>
 </head>
 <body>
     <h2>Admin Login</h2>
@@ -12,7 +11,12 @@
             <input type="password" name="password" placeholder="Password" required>
             <button type="submit">Login</button>
         </form>
-    <a href="{% url 'password_reset' %}"><i>Forgot Password?</i></a>
+    {% for message in messages %}
+        <p id="messages">{{ message }}</p>
+    {% endfor %}
+
+    <a href="{% url 'reset_password' %}"><i>Forgot Password?</i></a>
+    <a href="{% url 'register' %}"><i>Register your school</i></a>
 </body>
 </html>
 

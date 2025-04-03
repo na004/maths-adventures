@@ -1,7 +1,9 @@
-<h3>Register School Admin</h3>
+<h2>Register Page</h2>
 <form method="POST" action="">
     {% csrf_token %}
-    {{form.as_p}}
-
+    <h3>School</h3>
+    {{school_form.as_p}}
+    <h3>School Admin</h3>
+    {{school_admin_form.as_p}}
     <button type="submit">Create school admin account</button>
 </form>

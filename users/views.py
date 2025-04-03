@@ -18,11 +18,10 @@ from django.views.generic import CreateView
 from django.views.generic.base import View
 
 from . import forms
-from .forms import UploadForm, CreateSchoolAdminForm, CreateSchoolForm
+from .forms import  CreateSchoolAdminForm, CreateSchoolForm
 
 from csv import DictReader
 from io import TextIOWrapper
-from .forms import UploadForm, TeacherForm
 
 
 from django.template.loader import get_template
@@ -32,6 +31,8 @@ from .models import SchoolAdmin, School
 from django.urls import reverse_lazy
 from django.contrib.auth.views import PasswordResetView
 from django.contrib.messages.views import SuccessMessageMixin
+
+from django.contrib import messages
 
 def choose_role(request):
     return render(request, "choose_role.html")
@@ -77,63 +78,24 @@ def custom_login(request, role):
         form = AuthenticationForm()
     return render(request, f'{role}_login.html', {'form': form})
 
-def create_student(username, password, year_group, school_class, teacher_id, school_id):
-    student = Student.objects.create(
-        username=username,
-        year_group=year_group,
-        school_class=school_class,
-        teacher_id=teacher_id,
-        school_id=school_id
-    )
-    student.set_password(password)  # Hash the password
-    student.save()
-    return student
-
-class UploadView(View):
-    def get(self, request, *args, **kwargs):
-        return render(request, "upload.html", {"form": UploadForm()})
-'''
-    def post(self, request, *args, **kwargs):
-        ##products_file = request.FILES["products_file"]
-        ##rows = TextIOWrapper(products_file, encoding="utf-8", newline="")
-        for row in DictReader(rows):
-            form = TeacherForm(row)
-            form.save()
-        return render(request, "upload.html", {"form": UploadForm()})
-'''
-
-#csv file - teachers -> email, first_name, last_name (username=email) -> reset password
-#classes -> name, teacher
-# students -> first_name, last_name, class, year_group
-
-
-#parents+teachers+school_admin
-class ResetPasswordView(SuccessMessageMixin, PasswordResetView):
-    template_name = 'password_reset.html'
-    email_template_name = 'password_reset_email.html'
-    subject_template_name = 'password_reset_subject'
-    success_message = "We've emailed you instructions for setting your password, " \
-                      "if an account exists with the email you entered. You should receive them shortly." \
-                      " If you don't receive an email, " \
-                      "please make sure you've entered the address you registered with, and check your spam folder."
-    success_url = reverse_lazy('choose_role')
-
 def register_page(request):
-    form = CreateSchoolAdminForm()
+    school_admin_form = CreateSchoolAdminForm()
+    school_form = CreateSchoolForm()
     if request.method == 'POST':
-        form = CreateSchoolAdminForm(request.POST)
-        if form.is_valid():
-            user = form.save()
-            return redirect('choose_role')
+        school_admin_form = CreateSchoolAdminForm(request.POST)
+        school_form = CreateSchoolForm(request.POST)
+        if school_form.is_valid() and school_admin_form.is_valid():
+            school = school_form.save()
+            school_id = school.school_id
+            school_admin = school_admin_form.save(commit=False)
+            school_admin.school_id = school_id
+            school_admin.school = school
+            # no errors during registration, however no school_id is being saved to school_admin
+            #school_admin.school_id = school causes error
+            school_admin.save()
 
-    context = {'form': form}
+            messages.success(request, f"Account created for {school_admin.username} with school {school.school_name}")
+
+            return redirect('school_admin_login')
+    context = {'school_admin_form': school_admin_form, 'school_form': school_form}
     return render (request, 'register.html', context)
-
-def register_school_page(request):
-    form = CreateSchoolForm()
-    if request.method == 'POST':
-        form = CreateSchoolForm(request.POST)
-        if form.is_valid():
-            return redirect('register')
-    context = {'form': form}
-    return render(request, 'register_school.html', context)

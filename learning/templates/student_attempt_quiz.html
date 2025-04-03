@@ -91,11 +91,11 @@
     </style>
 </head>
 <body>
-    <a href="{% url 'student_dashboard' %}" class="back-btn">Back to Dashboard</a>
-    <h1>Attempt Quiz</h1>
-    <ul class="quiz-list">
+<a href="{% url 'student_dashboard' %}" class="back-btn">Back to Dashboard</a>
+<h1>Attempt Quiz</h1>
+<ul class="quiz-list">
 
-        {% for question in questions %}
+    {% for question in questions %}
         <li>
             <strong>{{ question.filled_question }}</strong>
             {% if question.attempted %}
@@ -106,7 +106,7 @@
                 <button type="button">{{ question.attempted|yesno:"Retry,Start" }}</button>
             </a>
         </li>
-        {% endfor %}
-    </ul>
+    {% endfor %}
+</ul>
 </body>
 </html>

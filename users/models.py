@@ -31,12 +31,11 @@ class Student(CustomUser):
         ("6", "Year 6"),
     ]
 
-    student_id = models.AutoField(primary_key=True)
+    student_id = models.IntegerField(primary_key=True)
     year_group = models.CharField(max_length=1, choices=YEAR_GROUP_CHOICES)
     total_points = models.IntegerField(default=0)
     net_points = models.IntegerField(default=0)
     school_class = models.ForeignKey('SchoolClass', on_delete=models.CASCADE)
-    teacher_id = models.ForeignKey('Teacher', on_delete=models.CASCADE)
     school_id = models.ForeignKey('School', on_delete=models.CASCADE, null=True)
 
     class Meta:
@@ -50,13 +49,22 @@ class Teacher(CustomUser):
     class Meta:
         verbose_name = 'Teacher'
 
+
 class Parent(CustomUser):
     #role = "parent"
     parent_id = models.IntegerField(primary_key=True)
-    student_id = models.ForeignKey('Student', on_delete=models.CASCADE)
 
     class Meta:
         verbose_name = 'Parent'
+
+class ParentStudent(models.Model):
+    parent_id = models.ForeignKey('Parent', on_delete=models.CASCADE)
+    student_id = models.ForeignKey('Student', on_delete=models.CASCADE)
+
+    class Meta:
+        verbose_name = 'Parent Student'
+        unique_together = ('parent_id', 'student_id')
+
 
 class SchoolAdmin(CustomUser):
     #role = "school_admin"
@@ -68,13 +76,13 @@ class SchoolAdmin(CustomUser):
 
 class Admin(CustomUser):
     #role = "admin"
-    admin_id = models.IntegerField(primary_key=True)
+    admin_id = models.AutoField(primary_key=True)
 
     class Meta:
         verbose_name = 'Admin'
 
 class SchoolClass(models.Model):
-    school_class_id = models.AutoField(primary_key=True, default = 1)
+    school_class_id = models.IntegerField(primary_key=True, default = 1)
     class_name = models.CharField(max_length=30)
     teacher_id = models.ForeignKey('Teacher', on_delete=models.CASCADE)
     school_id = models.ForeignKey('School', on_delete=models.CASCADE, null = True)
@@ -86,7 +94,7 @@ class SchoolClass(models.Model):
         verbose_name = 'School Class'
 
 class School(models.Model):
-    school_id = models.AutoField(primary_key=True)
+    school_id = models.IntegerField(primary_key=True)
     school_name = models.CharField(max_length=30)
     school_postcode = models.CharField(max_length=30)
 
