@@ -50,10 +50,10 @@ class StudentAdmin(UserAdmin):
     model = Student
     list_display = ['username', 'year_group']
     add_fieldsets = UserAdmin.add_fieldsets + (
-        ('Student information', {'fields':  ('year_group', 'school_class', 'teacher_id', 'school_id')}),
+        ('Student information', {'fields':  ('year_group', 'school_class', 'school_id')}),
     )
     fieldsets = UserAdmin.fieldsets + (
-        ('Student information', {'fields':  ('year_group', 'school_class', 'teacher_id', 'school_id')}),
+        ('Student information', {'fields':  ('year_group', 'school_class', 'school_id')}),
     )
     verbose_name = 'Student'
 
@@ -67,12 +67,12 @@ class StudentAdmin(UserAdmin):
 
 class TeacherAdmin(UserAdmin):
     model = Teacher
-    list_display = ['username', 'teacher_id']
+    list_display = ['username']
     add_fieldsets = UserAdmin.add_fieldsets + (
-        ('Teacher information', {'fields': ('teacher_id', 'school_id')}),
+        ('Teacher information', {'fields': ( 'school_id',)}),
     )
     fieldsets = UserAdmin.fieldsets + (
-        ('Teacher information', {'fields': ('teacher_id', 'school_id')}),
+        ('Teacher information', {'fields': ('school_id',)}),
     )
     verbose_name = 'Teacher'
 
@@ -84,13 +84,14 @@ class TeacherAdmin(UserAdmin):
 
 class ParentAdmin(UserAdmin):
     model = Parent
-    list_display = ['username', 'parent_id']
-    add_fieldsets = UserAdmin.add_fieldsets + (
-        ('Parent information', {'fields': ('parent_id', 'student_id')}),
-    )
-    fieldsets = UserAdmin.fieldsets + (
-        ('Parent information', {'fields': ('parent_id', 'student_id')}),
-    )
+    list_display = ['username']
+
+    add_fieldsets = UserAdmin.add_fieldsets #+ (
+        #('Parent information', {'fields': ('parent_id',)}),
+    #)
+    fieldsets = UserAdmin.fieldsets #+ (
+        #('Parent information', {'fields': ('parent_id',)}),
+    #)
     verbose_name = 'Parent'
 
     def save_model(self, request, obj, form, change):
@@ -100,12 +101,12 @@ class ParentAdmin(UserAdmin):
 
 class SchoolAdminAdmin(UserAdmin):
     model = SchoolAdmin
-    list_display = ['username', 'school_admin_id']
+    list_display = ['username']
     add_fieldsets = UserAdmin.add_fieldsets + (
-        ('School Admin information', {'fields': ('school_admin_id', 'school_id')}),
+        ('School Admin information', {'fields': ('school_id',)}),
     )
     fieldsets = UserAdmin.fieldsets + (
-        ('School Admin information', {'fields': ('school_admin_id', 'school_id')}),
+        ('School Admin information', {'fields': ('school_id',)}),
     )
     verbose_name = 'School Admin'
 

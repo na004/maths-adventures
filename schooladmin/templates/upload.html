@@ -16,3 +16,11 @@
 </ul>
 {% endif %}
 <p>Hello!</p>
+
+{% if request.GET.success %}
+    <p>File uploaded successfully!</p>
+{% endif %}
+
+{% if request.GET.error %}
+    <p>Error: {{ request.GET.error }}</p>
+{% endif %}

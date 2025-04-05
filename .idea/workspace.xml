@@ -55,6 +55,7 @@
     &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
     &quot;Django Server.mathsadventures.executor&quot;: &quot;Run&quot;,
     &quot;JavaScript Debug.password_reset.html.executor&quot;: &quot;Coverage&quot;,
+    &quot;Python.random.executor&quot;: &quot;Run&quot;,
     &quot;RunOnceActivity.OpenDjangoStructureViewOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.pycharm.django.structure.promotion.once.per.project&quot;: &quot;true&quot;,
@@ -62,7 +63,7 @@
     &quot;django.template.preview.state&quot;: &quot;SHOW_EDITOR_AND_PREVIEW&quot;,
     &quot;git-widget-placeholder&quot;: &quot;main&quot;,
     &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/nzaza/HTML&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/nzaza/Downloads/mathsadventures-main/mymathsadvent/schooladmin/templates&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.standard&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
@@ -76,11 +77,11 @@
 }</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\nzaza\Downloads\mathsadventures-main\mymathsadvent\schooladmin\templates" />
       <recent name="C:\Users\nzaza\Downloads\mathsadventures-main\mymathsadvent\users\templates" />
       <recent name="C:\Users\nzaza\mydjangoprojects\mathsadventures\learning\templates" />
       <recent name="C:\Users\nzaza\mydjangoprojects\mathsadventures\users" />
       <recent name="C:\Users\nzaza\mydjangoprojects\mathsadventures\templates" />
-      <recent name="C:\Users\nzaza\mydjangoprojects\mathsadventures\learning" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\nzaza\Downloads\mathsadventures-main\mymathsadvent\schooladmin\templates" />
@@ -205,7 +206,14 @@
       <workItem from="1743439396900" duration="1982000" />
       <workItem from="1743524104725" duration="10680000" />
       <workItem from="1743608952540" duration="7860000" />
-      <workItem from="1743617455396" duration="6341000" />
+      <workItem from="1743617455396" duration="11296000" />
+      <workItem from="1743748037138" duration="2412000" />
+      <workItem from="1743751113431" duration="629000" />
+      <workItem from="1743751757866" duration="700000" />
+      <workItem from="1743752923270" duration="667000" />
+      <workItem from="1743839355566" duration="6939000" />
+      <workItem from="1743851089863" duration="14000" />
+      <workItem from="1743851133232" duration="2385000" />
     </task>
     <servers />
   </component>
@@ -222,5 +230,8 @@
         </entry>
       </map>
     </option>
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/mymathsadvent$random.coverage" NAME="random Coverage Results" MODIFIED="1743751640793" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
 </project>

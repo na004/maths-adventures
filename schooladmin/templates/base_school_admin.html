@@ -1,0 +1,36 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Admin Dashboard{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/school_admin.css' %}">
+</head>
+<body>
+    <div class="admin-wrapper">
+        <div class="sidebar">
+            <h2>Admin Menu</h2>
+            <ul>
+                <p>Dashboard</p>
+                <p>Students</p>
+                <p>Teachers</p>
+                <p>Classes</p>
+                <p>Parents</p>
+                <p>Settings</p>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <div class="topbar">
+                <h1>{% block page_title %}School Admin Dashboard{% endblock %}</h1>
+                <a href="{% url 'logout' %}" class="logout-button">Logout</a>
+            </div>
+
+            <div class="page-content">
+                {% block content %}{% endblock %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

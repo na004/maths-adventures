@@ -31,7 +31,7 @@ def student_dashboard(request):
     return render(request, 'student_dashboard.html', {'message': 'Welcome to the Student Dashboard'})
 
 def school_admin_dashboard(request):
-    return render(request, 'school_admin_dashboard.html', {'message': 'Welcome to the School Admin Dashboard'})
+    return render(request, 'school_admin_dashboard2.html', {'message': 'Welcome to the School Admin Dashboard'})
 def teacher_dashboard(request):
     return render(request, 'teacher_dashboard.html', {'message': 'Welcome to the Teacher Dashboard'})
 

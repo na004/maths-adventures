@@ -88,10 +88,7 @@ def register_page(request):
             school = school_form.save()
             school_id = school.school_id
             school_admin = school_admin_form.save(commit=False)
-            school_admin.school_id = school_id
-            school_admin.school = school
-            # no errors during registration, however no school_id is being saved to school_admin
-            #school_admin.school_id = school causes error
+            school_admin.school_id = school
             school_admin.save()
 
             messages.success(request, f"Account created for {school_admin.username} with school {school.school_name}")
