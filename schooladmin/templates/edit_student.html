@@ -1,0 +1,68 @@
+{% extends 'base_school_admin.html' %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block page_title %}School Admin Dashboard{% endblock %}
+
+{% block content %}
+    <h2>Edit Student</h2>
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <label for="id_first_name">First Name:</label>
+      {{ form.first_name }}
+        <br><br>
+      <label for="id_last_name">Last Name:</label>
+      {{ form.last_name }}
+        <br><br>
+      <label for="id_username">Username:</label>
+      {{ form.username }}
+        <br><br>
+      <label for="id_year_group">Year Group:</label>
+      {{ form.year_group }}
+        <br><br>
+      <label for="id_school_class">Class Name:</label>
+      {{ form.school_class }}
+        <br><br>
+      <button type="submit">Save Changes</button>
+    </form>
+
+    {% if student %}
+    <div class="reset-student-password-wrapper">
+        <a href="{% url 'reset_student_password' student.student_id %}" class="reset_student_password">Reset Password</a>
+    </div>
+    {% endif %}
+
+    {% if edit_student %}
+
+        <h3>Parents</h3>
+        <div>
+        {% for relation in parent_student_relations %}
+            <div>
+                {{ relation.parent_id.email }} {{ relation.parent_id.first_name }} {{ relation.parent_id.last_name }}
+                <form method="POST" action="{% url 'delete_student_parent' student.student_id relation.id %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit">Remove Parent</button>
+                </form>
+            </div>
+        {% empty %}
+            <p>No parents linked to this student.</p>
+        {% endfor %}
+        </div>
+
+        <h3>Add Parent(s) by Email</h3>
+        <form method="POST">
+            {% csrf_token %}
+            <label for="parent_email_1">Parent Email 1:</label>
+            <input type="email" name="parent_email_1" id="parent_email_1">
+            <br><br>
+            <label for="parent_email_2">Parent Email 2:</label>
+            <input type="email" name="parent_email_2" id="parent_email_2">
+            <br><br>
+            <button type="submit">Add Parent(s)</button>
+        </form>
+
+    {% endif %}
+
+{% endblock %}

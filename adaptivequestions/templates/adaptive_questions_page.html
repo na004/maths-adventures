@@ -1,0 +1,6 @@
+{% if start_button %}
+    <h2>Ready to start your questions for today?</h2>
+    <form method="get" action="{% url 'attempt_adaptive_question' %}">
+        <button type="submit">Start</button>
+    </form>
+{% endif %}

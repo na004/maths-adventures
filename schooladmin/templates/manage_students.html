@@ -1,10 +1,63 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
+{% extends 'base_school_admin.html' %}
 
-</body>
-</html>
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block page_title %}School Admin Dashboard{% endblock %}
+
+{% block content %}
+    <div class="admin-dashboard">
+        <h1>Manage Students</h1>
+        <p>View and manage all of your school's students in one place.</p>
+
+        <div class="upload-container">
+            <h2>Bulk Upload Students</h2>
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                <label for="csv_file">Select CSV File:</label>
+                <input type="file" name="csv_file" id="csv_file" required>
+                <button type="submit">Upload</button>
+            </form>
+        </div>
+
+        <div class="add-student-wrapper">
+            <a href="{% url 'add_student' %}" class="add_student_button"> + Add Student</a>
+        </div>
+
+        <div class="students-container">
+            <h2>Students</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>Username</th>
+                        <th>Class</th>
+                        <th>Year Group</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                        <tr>
+                            <td>
+                                <a href="{% url 'edit_student' student.student_id %}">Edit</a>
+                                <a href="{% url 'delete_student' student.student_id %}">Delete</a>
+                            </td>
+                            <td>{{ student.first_name }}</td>
+                            <td>{{ student.last_name }}</td>
+                            <td>{{ student.username }}</td>
+                            <td>{{ student.school_class.class_name }}</td>
+                            <td>{{ student.year_group }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="4">No students found.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+
+    </div>
+{% endblock %}

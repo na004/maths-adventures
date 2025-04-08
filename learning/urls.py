@@ -36,10 +36,22 @@ urlpatterns = [
     path('student/quizzes/<int:quiz_id>/feedback/', quiz_views.student_quiz_feedback, name='student_quiz_feedback'),
 
     # Adaptive Learning    path('generate_question/', generate_question, n
-    path('categorise_subtopics/', adaptive_views.get_subtopics_review, name='categorise_subtopics'),
-    path('attempt_adaptive_questions/', adaptive_views.attempt_adaptive_questions, name='attempt_adaptive_questions'),
+    #path('attempt_adaptive_questions/', adaptive_views.attempt_adaptive_questions, name='attempt_adaptive_questions'),
+    #path('adaptive_answer_question/<int:attempt_id>/', adaptive_views.adaptive_answer_question, name='adaptive_answer_question'),
+    #path('adaptive_feedback/', adaptive_views.adaptive_feedback, name='adaptive_feedback'),
+
+
+
+    path('adaptive_questions_page/', adaptive_views.adaptive_questions_page, name='adaptive_questions_page'),
+    path('adaptive_questions_feedback/', adaptive_views.adaptive_questions_feedback, name='adaptive_questions_feedback'),
+    path('adaptive_questions_feedback/<int:attempt_id>/', adaptive_views.adaptive_questions_feedback, name='adaptive_questions_feedback'),
     path('adaptive_answer_question/<int:attempt_id>/', adaptive_views.adaptive_answer_question, name='adaptive_answer_question'),
-    path('adaptive_feedback/', adaptive_views.adaptive_feedback, name='adaptive_feedback'),
+    path('attempt_adaptive_question', adaptive_views.attempt_adaptive_question, name='attempt_adaptive_question'),
+
+
+
 
     path('student-dashboard/', maths_views.student_dashboard, name='student_dashboard')
 ]
+
+

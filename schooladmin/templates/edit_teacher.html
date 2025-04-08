@@ -1,0 +1,59 @@
+{% extends 'base_school_admin.html' %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block page_title %}School Admin Dashboard{% endblock %}
+
+{% block content %}
+
+    <h2>Edit Teacher</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label for="id_first_name">First Name:</label>
+        {{ form.first_name }}
+        <br><br>
+        <label for="id_last_name">Last Name:</label>
+        {{ form.last_name }}
+        <br><br>
+        <label for="id_email">Email:</label>
+        {{ form.email }}
+        <br><br>
+
+        <button type="submit">Save Changes</button>
+    </form>
+
+    <h3>Classes</h3>
+    <div>
+        {% for relation in teacher_class_relations %}
+            <div>
+                {{ relation.school_class_id.class_name }}
+                <p>Class Teacher ID: {{ relation.class_teacher_id }}</p>
+                <form method="POST" action="{% url 'delete_teacher_class' teacher.teacher_id relation.class_teacher_id %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit">Remove Class</button>
+                </form>
+            </div>
+        {% empty %}
+            <p>No classes assigned to this teacher.</p>
+        {% endfor %}
+    </div>
+
+
+    <h3>Add Class</h3>
+    <form method="POST">
+        {% csrf_token %}
+        <label for="class_id">Select Class:</label>
+        <select name="class_id" id="class_id" required>
+            {% for school_class in available_classes %}
+                <option value="{{ school_class.school_class_id }}">{{ school_class.class_name }}</option>
+            {% empty %}
+                <option disabled>No unlinked classes available.</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Link Class</button>
+    </form>
+
+
+{% endblock %}

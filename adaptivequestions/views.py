@@ -1,211 +1,225 @@
 
 from learning.forms import AnswerForm
-from learning.models import Subtopic, QuestionAttempt, StudentSubtopicProgress, \
-    get_subtopics_to_review
+from learning.models import Subtopic, QuestionAttempt, StudentSubtopicProgress, StudentDailyQueue
 from django.shortcuts import render, redirect, get_object_or_404
 from time import time
 from topicquestions.generate_questions import QuestionManager
 from datetime import date, datetime
 from users.models import Student
 import random
+import json
 
+import heapq
+from django.utils import timezone
 
-def get_subtopics_review(request):
-    last_categorised_date = request.session.get('last_categorised_date', None)
-    my_date = date.today()
-    today_date = my_date.isoformat()
+def calculate_daily_limit(student_id):
+    year_group = int(student_id.year_group)
+    if 1 <= year_group <= 3:
+        return 15
+    elif 4 <= year_group <= 6:
+        return 25
 
-    if last_categorised_date != today_date:
-        student = get_object_or_404(Student, id=request.user.id)
-        to_review = get_subtopics_to_review(student)
-
-        unique_subtopics = []
-        for subtopic in to_review:
-            if len(unique_subtopics) >= 10:
-                break
-            if subtopic["subtopic_name"] not in unique_subtopics:
-                unique_subtopics.append(str(subtopic["subtopic_name"]))
-
-        subtopics_to_review = unique_subtopics * 3
-
-        random.shuffle(subtopics_to_review)
-
-        print(f"Shuffled Subtopics to review (30 total): {subtopics_to_review}")
-
-        request.session['subtopics_to_review'] = subtopics_to_review
-        request.session['subtopics_to_return'] = subtopics_to_review
-        request.session['current_subtopic_index'] = 0
-
-        request.session['last_categorised_date'] = today_date
-
-    return redirect('attempt_adaptive_questions')
-
-def attempt_adaptive_questions(request):
-    subtopics_to_review = request.session.get('subtopics_to_review', [])
-    print(f"Subtopics to review: {subtopics_to_review}")
-    current_index = request.session.get('current_subtopic_index', 0)
-
-    if not subtopics_to_review:
-        print("line 608")
-        return redirect('student_dashboard')
-
-    current_subtopic = subtopics_to_review[current_index]
-
-    student = request.user
+def check_subtopics_progress_exists(student_id):
     try:
-        subtopic = get_object_or_404(Subtopic, subtopic_name=current_subtopic)
-    except:
-        print("line 612")
-        return redirect('student_dashboard')
+        StudentSubtopicProgress.objects.filter(student_id=student_id)
+        return True
+    except StudentSubtopicProgress.DoesNotExist:
+        return False
 
-    question_manager = QuestionManager(current_subtopic)
+def create_subtopic_progress(student_id):
+    print("6")
+    subtopics = Subtopic.objects.exclude(subtopic_name="OtherSubtopic")
+    for subtopic in subtopics:
+        print("7")
+        student_progress = StudentSubtopicProgress.objects.create(
+            student_id=student_id,
+            subtopic_name=subtopic,
+            total_attempts=0,
+            correct_attempts=0,
+            last_reviewed=None,
+            streak=0
+        )
+        student_progress.save()
+
+def create_daily_queue(student_id):
+    subtopics = StudentSubtopicProgress.objects.filter(student_id=student_id).exclude(
+        subtopic_name__subtopic_name="OtherSubtopic")
+
+    if not subtopics.exists():
+        print("Creating subtopic progress for the student")
+        create_subtopic_progress(student_id)
+        subtopics = StudentSubtopicProgress.objects.filter(student_id=student_id).exclude(
+            subtopic_name__subtopic_name="OtherSubtopic")
+
+    print(subtopics)
+    print("3")
+    subtopics_queue = []
+    for subtopic in subtopics:
+        print("4")
+        priority_score = subtopic.calculate_priority_score()
+        print(f"Subtopic: {subtopic.subtopic_name}, Priority Score: {priority_score}")
+        subtopic_name = subtopic.subtopic_name.subtopic_name
+        heapq.heappush(subtopics_queue, (priority_score, subtopic_name))
+
+    daily_limit = calculate_daily_limit(student_id)
+    top_subtopics = heapq.nlargest(daily_limit, subtopics_queue, key=lambda x: x[0])
+
+    daily_queue = [subtopic for _, subtopic in top_subtopics]
+    print("5")
+
+    return daily_queue
+
+def adaptive_questions_page(request):
+    student = request.user
+    username = student.username
+    student_id = Student.objects.get(username=username)
+
+    try:
+        print("Student daily queue found")
+        student_daily_queue = StudentDailyQueue.objects.get(student_id=student_id)
+    except StudentDailyQueue.DoesNotExist:
+        print("Creating new student daily queue")
+        student_daily_queue = StudentDailyQueue.objects.create(
+            student_id=student_id,
+            daily_queue=json.dumps([]),  # Initialize as an empty JSON array
+            last_queued=None  # Ensure last_queued is set correctly
+        )
+        student_daily_queue.save()
+
+    # Check if the queue is ready for today
+    if student_daily_queue.last_queued is None or student_daily_queue.last_queued.date() < date.today():
+        print("Creating new daily queue")
+        student_daily_queue.last_queued = timezone.now()
+
+        # Generate the daily queue (a list of subtopics or questions)
+        daily_queue = create_daily_queue(student_id)
+        student_daily_queue.daily_queue = json.dumps(daily_queue)  # Serialize the list to JSON
+        student_daily_queue.save()
+    else:
+        print("Using existing daily queue")
+        daily_queue = json.loads(student_daily_queue.daily_queue)  # Deserialize the JSON data into a Python object
+
+    # If no questions are left for the day, show the "finished" page
+    print(daily_queue)
+    if len(daily_queue) == 0:
+        print("No questions left for today")
+        return render(request, 'adaptive_questions_finished.html')
+    else:
+        print("Questions available for today")
+        # Otherwise, display the start button
+        return render(request, 'adaptive_questions_page.html', {'start_button': True})
+def adaptive_questions_finished(request):
+    return render(request, 'adaptive_questions_finished.html')
+
+def attempt_adaptive_question(request):
+    student = request.user
+    username = student.username
+    student_id = Student.objects.get(username=username)
+
+    # Get the student's daily queue
+    student_daily_queue = StudentDailyQueue.objects.get(student_id=student_id)
+    daily_queue = student_daily_queue.get_daily_queue()
+
+    # If there are no questions left, redirect to the finished page
+    if len(daily_queue) == 0:
+        return redirect('adaptive_questions_finished')
+
+    # Get the next subtopic to question the student on
+    subtopic_name = daily_queue[0]
+    subtopic = Subtopic.objects.get(subtopic_name=subtopic_name)
+
+    # Get a question from the QuestionManager
+    question_manager = QuestionManager(subtopic_name)
     filled_question, correct_answer = question_manager.get_question()
+    form = AnswerForm()
 
+    # Save the question attempt in the database
     question_attempt = QuestionAttempt.objects.create(
         student_id=student,
         subtopic_name=subtopic,
         filled_question=filled_question,
-        correct_answer=correct_answer,
-        question_type='Adaptive'
+        correct_answer=correct_answer
     )
     question_attempt.save()
 
-    start_time = time()
-    request.session['start_time'] = start_time
-
-    subtopics_to_review.pop(0)
-    request.session['subtopics_to_review'] = subtopics_to_review
+    # Update the queue by removing the completed question
+    daily_queue = daily_queue[1:]
+    student_daily_queue.set_daily_queue(daily_queue)
 
     return render(request, 'adaptive_question_display.html', {
         'question': filled_question,
         'question_attempt_id': question_attempt.attempt_id,
-        'form': AnswerForm(),
+        'form': form
     })
 
 def adaptive_answer_question(request, attempt_id):
-    start_time = request.session.get('start_time', time())
-    time_taken = time() - start_time
     try:
         question_attempt = QuestionAttempt.objects.get(pk=attempt_id)
     except QuestionAttempt.DoesNotExist:
-        return redirect('get_subtopics_to_review')
+        return redirect('adaptive_questions_page')
 
     if request.method == 'POST':
-        user_answer = request.POST['answer']
-        is_correct = question_attempt.validate_answer(user_answer, question_attempt.correct_answer)
+        form = AnswerForm(request.POST)
+        if form.is_valid():
+            student_answer = form.cleaned_data['answer']
+            question_attempt.student_answer = student_answer
+            # Check if the answer is correct and update progress
+            is_correct = (student_answer == question_attempt.correct_answer)
+            question_attempt.correct = is_correct
+            question_attempt.save()
+            student_progress = StudentSubtopicProgress.objects.get(student_id=request.user, subtopic_name=question_attempt.subtopic_name)
+            student_progress.update_subtopic_progress(is_correct)
 
-        question_attempt.user_answer = user_answer
-        question_attempt.correct = is_correct
+            # Return to the feedback page
+            return redirect('adaptive_questions_feedback', attempt_id=attempt_id)
 
-        question_attempt.time_taken = time_taken
-        question_attempt.save()
+    else:
+        form = AnswerForm()
 
-        feedback = "Correct!" if is_correct else f"Incorrect. The correct answer was {question_attempt.correct_answer}"
-        request.session['feedback'] = feedback
-        request.session['last_question_id'] = question_attempt.pk
+    return render(request, 'adaptive_question_display.html', {
+        'question': question_attempt.filled_question,
+        'question_attempt_id': question_attempt.attempt_id,
+        'form': form,
+    })
 
-        subtopics_to_review = request.session.get('subtopics_to_review', [])
 
-        return redirect('adaptive_feedback')
-    return redirect('attempt_adaptive_questions')
-
-def adaptive_feedback(request):
-    feedback = request.session.get('feedback', '')
-    last_question_id = request.session.get('last_question_id', None)
-
-    if not last_question_id:
-        return redirect('get_subtopics_to_review')
-
-    question_attempt = QuestionAttempt.objects.get(pk=last_question_id)
-
-    user_answer = question_attempt.user_answer
-    correct_answer = question_attempt.correct_answer
-    is_correct = question_attempt.correct
-
-    print("What's going on ?")
-    print(f"Subtopic: {question_attempt.subtopic_name}")
-    print(f"Correct: {is_correct}")
-    print("Time taken: ", question_attempt.time_taken)
-
-    print("list of subtopics to review")
-    print(request.session.get('subtopics_to_review', []))
-
-    subtopic = get_object_or_404(Subtopic, subtopic_name=question_attempt.subtopic_name)
-    print(subtopic)
+def adaptive_questions_feedback(request, attempt_id):
     student = request.user
+    username = student.username
+    student_id = Student.objects.get(username=username)
 
     try:
-        student_progress = StudentSubtopicProgress.objects.get(student_id=student, subtopic_name=subtopic)
-    except StudentSubtopicProgress.DoesNotExist:
-        print("student subtopic progress does not exist ")
-        pass
-    student_progress = StudentSubtopicProgress.objects.get(student_id=student, subtopic_name=subtopic)
-    print(f"Student Progress: {student_progress.subtopic_name}")
-    student_progress.last_reviewed = datetime.now()
-    student_progress.set_ease_factor(is_correct, question_attempt.time_taken)
-    student_progress.set_review_interval()
-    student_progress.save()
+        question_attempt = QuestionAttempt.objects.get(pk=attempt_id)
+    except QuestionAttempt.DoesNotExist:
+        return redirect('adaptive_questions_page')
 
+    is_correct = question_attempt.correct
+    feedback = f"Your answer is {'correct' if is_correct else 'incorrect'}. Keep going!"
+
+    # Handle form submission
     if request.method == 'POST':
-        if 'quit' in request.POST:
-            subtopics_to_review = request.session.get('subtopics_to_review', [])
+        action = request.POST.get('action')
 
-            if len(subtopics_to_review)==0:
-                del request.session['subtopics_to_review']
-                del request.session['current_subtopic_index']
-                del request.session['start_time']
-            print("Completed")
-            print("line 690")
+        if action == 'continue':
+            # Proceed to the next question
+            student_daily_queue = StudentDailyQueue.objects.get(student_id=student_id)
+            daily_queue = json.loads(student_daily_queue.daily_queue)
+
+            # If no questions left in the daily queue, finish
+            if len(daily_queue) == 0:
+                return render(request, 'adaptive_questions_finished.html')
+
+            # Otherwise, redirect to the next question
+            return redirect('attempt_adaptive_question')
+
+        elif action == 'quit':
+            # Redirect to the dashboard or another page
             return redirect('student_dashboard')
 
-        if 'continue' in request.POST:
-            subtopics_to_review = request.session.get('subtopics_to_review', [])
-            current_index = request.session.get('current_subtopic_index', 0)
-
-            if not subtopics_to_review:
-                print("line 698")
-                return redirect('student_dashboard')  # Or show a message like "You have completed today's questions"
-
-            # Get the current subtopic from the session
-            current_subtopic = subtopics_to_review[current_index]
-
-            student = request.user
-            try:
-                subtopic = get_object_or_404(Subtopic, subtopic_name=current_subtopic)
-            except:
-                print("line 708")
-                return redirect('student_dashboard')
-
-            question_manager = QuestionManager(current_subtopic)
-            filled_question, correct_answer = question_manager.get_question()
-
-            new_attempt = QuestionAttempt.objects.create(
-                student_id=student,
-                subtopic_name=subtopic,
-                filled_question=filled_question,
-                correct_answer=correct_answer,
-                question_type='Adaptive'
-            )
-            new_attempt.save()
-
-            start_time = time()
-            request.session['start_time'] = start_time
-
-            subtopics_to_review.pop(0)
-            request.session['subtopics_to_review'] = subtopics_to_review
-
-            return render(request, 'adaptive_question_display.html', {
-                'question': filled_question,
-                'question_attempt_id': new_attempt.attempt_id,
-                'form': AnswerForm(),
-            })
-
-    return render(request, 'feedback.html', {
+    # If no action is posted, just show the feedback page
+    return render(request, 'adaptive_questions_feedback.html', {
         'feedback': feedback,
-        'question': question_attempt.filled_question,
-        'user_answer': user_answer,
-        'correct_answer': correct_answer,
-        'is_correct': is_correct,
+        'continue_button': True
     })
 
 

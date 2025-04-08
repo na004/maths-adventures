@@ -1,0 +1,28 @@
+{% extends 'base_school_admin.html' %}
+
+{% block title %}School Settings{% endblock %}
+
+{% block page_title %}School Settings{% endblock %}
+
+{% block content %}
+    <h3>School Admin Details</h3>
+    <p>First Name: {{ school_admin.first_name }}</p>
+    <p>Last Name: {{ school_admin.last_name }}</p>
+    <p>Email: {{ school_admin.email }}</p>
+
+    <h3>School Details</h3>
+    <form method="POST">
+        {% csrf_token %}
+
+        <label for="id_school_name">School Name:</label>
+        {{ form.school_name }}
+        <br><br>
+
+        <label for="id_postcode">Postcode:</label>
+        {{ form.school_postcode }}
+        <br><br>
+
+        <button type="submit">Save Changes</button>
+    </form>
+{% endblock %}
+

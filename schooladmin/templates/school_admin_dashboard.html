@@ -1,26 +1,27 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>School Admin Dashboard</title>
-</head>
-<body>
-    <h1>School Admin Dashboard</h1>
-    <p>See what all the school's students are doing</p>
+{% extends 'base_school_admin.html' %}
 
-    <h2>Bulk Upload</h2>
-    <ul>
+{% block title %}Admin Dashboard{% endblock %}
+{% block page_title %}School Admin Dashboard{% endblock %}
 
-        <li><a href="{% url 'upload_students' %}">Student Bulk Upload</a></li>
-    </ul>
-
-    <h2>Management Page</h2>
-    <ul>
-        <li><a href="#">Student Management</a></li>
-        <li><a href="#">Teacher Management</a></li>
-        <li><a href="#">Class Management</a></li>
-    </ul>
-</body>
-</html>
+{% block content %}
+    <p>Welcome to your admin dashboard. You can manage accounts and view reports here.</p>
+    <div class="dashboard-boxes">
+        <div class="box">
+            Students
+            <br><br>
+            {{ no_students }}
+        </div>
+        <div class="box">
+            Teachers
+            <br><br>
+            {{ no_teachers }}
+        </div>
+        <div class="box">
+            Classes
+            <br><br>
+            {{ no_classes }}
+        </div>
+    </div>
+{% endblock %}
 
 

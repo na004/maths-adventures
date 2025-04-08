@@ -1,0 +1,38 @@
+{% extends 'base_school_admin.html' %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block page_title %}School Admin Dashboard{% endblock %}
+
+{% block content %}
+    <div class="admin-dashboard">
+        <h1>Manage Parents</h1>
+        <p>View parents.</p>
+
+        <div class="students-container">
+            <h2>Parents</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Parent Name</th>
+                        <th>Email</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for parent in parents %}
+                        <tr>
+                            <td>{{ parent.first_name }} {{ parent.last_name }}</td>
+                            <td>{{ parent.email }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="4">No parents found.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+
+    </div>
+{% endblock %}

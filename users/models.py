@@ -19,10 +19,18 @@ class CustomUser(AbstractUser):
         return self.username
 
 
+class Teacher(CustomUser):
+    #role = "teacher"
+    teacher_id = models.AutoField(primary_key=True)
+    school_id = models.ForeignKey('School', on_delete=models.CASCADE, null = True)
+
+    class Meta:
+        verbose_name = 'Teacher'
+
+
 class Student(CustomUser):
     #role = "student"
     YEAR_GROUP_CHOICES = [
-        ("0", "Reception"),
         ("1", "Year 1"),
         ("2", "Year 2"),
         ("3", "Year 3"),
@@ -41,13 +49,6 @@ class Student(CustomUser):
     class Meta:
         verbose_name = 'Student'
 
-class Teacher(CustomUser):
-    #role = "teacher"
-    teacher_id = models.AutoField(primary_key=True)
-    school_id = models.ForeignKey('School', on_delete=models.CASCADE, null = True)
-
-    class Meta:
-        verbose_name = 'Teacher'
 
 
 class Parent(CustomUser):
@@ -84,7 +85,6 @@ class Admin(CustomUser):
 class SchoolClass(models.Model):
     school_class_id = models.AutoField(primary_key=True)
     class_name = models.CharField(max_length=30)
-    teacher_id = models.ForeignKey('Teacher', on_delete=models.CASCADE)
     school_id = models.ForeignKey('School', on_delete=models.CASCADE, null = True)
 
     def __str__(self):
@@ -92,6 +92,15 @@ class SchoolClass(models.Model):
 
     class Meta:
         verbose_name = 'School Class'
+
+class ClassTeacher(models.Model):
+    class_teacher_id = models.AutoField(primary_key=True)
+    teacher_id = models.ForeignKey('Teacher', on_delete=models.CASCADE, null=True)
+    school_class_id = models.ForeignKey('SchoolClass', on_delete=models.CASCADE, null=True)
+
+    class Meta:
+        verbose_name = 'Class Teacher'
+        unique_together = ('teacher_id', 'school_class_id')
 
 class School(models.Model):
     school_id = models.AutoField(primary_key=True)

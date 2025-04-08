@@ -1,0 +1,27 @@
+{% extends 'base_school_admin.html' %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block page_title %}School Admin Dashboard{% endblock %}
+
+{% block content %}
+    <h2>Add Teacher</h2>
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <label for="id_first_name">First Name:</label>
+      {{ form.first_name }}
+        <br><br>
+      <label for="id_last_name">Last Name:</label>
+      {{ form.last_name }}
+        <br><br>
+      <label for="id_year_group">Email:</label>
+      {{ form.email }}
+        <br><br>
+
+      <button type="submit">Save Changes</button>
+    </form>
+
+
+{% endblock %}

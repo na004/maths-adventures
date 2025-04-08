@@ -1,0 +1,8 @@
+<!-- adaptive_questions_feedback.html -->
+<h2>{{ feedback }}</h2>
+
+<form method="POST">
+  {% csrf_token %}
+  <button type="submit" name="action" value="continue" class="btn btn-primary">Continue</button>
+  <button type="submit" name="action" value="quit" class="btn btn-danger">Quit</button>
+</form>

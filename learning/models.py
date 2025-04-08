@@ -7,7 +7,8 @@ from django.db import models
 from django.contrib.auth import get_user_model
 from django.utils.timezone import now
 from django.utils import timezone
-
+from django.db import models
+import json
 # Create your models here.
 class Topic(models.Model):
     topic_name = models.CharField(max_length=100, primary_key=True)
@@ -86,113 +87,53 @@ class QuizQuestion(models.Model):
     question_number = models.IntegerField()
     attempt_date = models.DateTimeField(auto_now_add=True, null=True, blank=True)
 
+class StudentDailyQueue(models.Model):
+    student_id = models.ForeignKey(Student, on_delete=models.CASCADE)
+    last_queued = models.DateTimeField(null=True)
+    daily_queue = models.JSONField(default=list)
 
-SHORT_TIME_LIMIT = 15
-DAILY_LIMIT = 10
+    def get_daily_queue(self):
+        return json.loads(self.daily_queue)
+
+    def set_daily_queue(self, daily_queue):
+        self.daily_queue = json.dumps(daily_queue)
+        self.save()
+
 
 class StudentSubtopicProgress(models.Model):
-  student_id = models.ForeignKey(get_user_model(), on_delete=models.CASCADE)
-  subtopic_name = models.ForeignKey(Subtopic, on_delete=models.CASCADE)
-  STATUS_CHOICES = [
-      ('new', 'New'),
-      ('learning', 'Learning'),
-      ('review', 'Review'),
-      ('later', 'Later'),
-  ]
-  status = models.CharField(max_length=10, choices=STATUS_CHOICES, default='new')
-  last_reviewed = models.DateTimeField(default=None, null=True, blank=True)
-  next_review = models.DateTimeField(default=None, null=True, blank=True)
-  review_interval = models.IntegerField(default=1)
-  ease_factor = models.FloatField(default=2.5)
-  total_attempts = models.IntegerField(default=0)
-  correct_attempts = models.IntegerField(default=0)
+    student_id = models.ForeignKey(get_user_model(), on_delete=models.CASCADE)
+    subtopic_name = models.ForeignKey(Subtopic, on_delete=models.CASCADE)
+    total_attempts = models.IntegerField(default=0)
+    correct_attempts = models.IntegerField(default=0)
+    last_reviewed = models.DateTimeField(default=None, null=True, blank=True)
+    streak = models.IntegerField(default=0)
 
-  def categorise_subtopic(self):
-      if self.subtopic_name.year_group <= self.student_id.year_group:
-          if self.total_attempts == 0:
-              return 'new'
-          elif  self.next_review <= timezone.now().date():
-              return 'review'
-          else:
-              return 'learning'
-      else:
-          return 'later'
+    def calculate_priority_score(self):
+        subtopic = Subtopic.objects.get(subtopic_name=self.subtopic_name)
+        student = self.student_id
+        student = Student.objects.get(username=student.username)
+        student_year_group = int(student.year_group)
+        year_group = int(subtopic.year_group)
+        rank = subtopic.rank
+        max_rank = Subtopic.objects.filter(year_group=year_group).aggregate(models.Max('rank'))['rank__max']
+        accuracy = (self.correct_attempts / self.total_attempts) if self.total_attempts > 0 else 0
+        time_since_last_review = (timezone.now() - self.last_reviewed).days if self.last_reviewed else 0
+        streak = self.streak
+        priority_score = ((1 - accuracy) * 0.85) + ((35 - time_since_last_review) * 0.3) + (streak * 0.2) + \
+                         ((max_rank - rank) * 0.1) + ((student_year_group - year_group) * 0.3)
+        return priority_score
 
-  def set_ease_factor(self, correct, time):
-      if correct:
-          if time<SHORT_TIME_LIMIT:
-              difficulty = 5
-          else:
-              difficulty = 4
-      else:
-          if time<SHORT_TIME_LIMIT:
-              difficulty = 2
-          else:
-              difficulty = 3
-      self.ease_factor += (0.1 - (5 - difficulty) * (0.08 + (5 - difficulty) * 0.02))
-      max(self.ease_factor, 1.3)
-      self.save()
+    def update_subtopic_progress(self, is_correct):
+        self.total_attempts += 1
+        if is_correct:
+            self.correct_attempts += 1
+            self.streak += 1
+        else:
+            self.streak = 0
+        self.last_reviewed = timezone.now()
+        self.save()
 
-  def set_review_interval(self):
-      self.review_interval = max((self.review_interval*self.ease_factor), 1)
-      self.save()
 
-def get_subtopics_to_review(student):
-      student_progress = StudentSubtopicProgress.objects.filter(student_id=student)
-
-      if not student_progress:
-          subtopics = Subtopic.objects.all()
-          new_progress = []
-          for subtopic in subtopics:
-              student_progress = StudentSubtopicProgress.objects.create(
-                  student_id=student,
-                  subtopic_name=subtopic,
-                  review_interval=1,
-                  ease_factor=2.5,
-                  total_attempts=0,
-                  correct_attempts=0
-              )
-              student_progress.save()
-              new_progress.append(student_progress)
-          for progress in new_progress:
-              progress.status = progress.categorise_subtopic()
-              progress.save()
-          student_progress = StudentSubtopicProgress.objects.filter(student_id=student)
-
-      due_to_review = list(student_progress.filter(next_review__lte=timezone.now()).order_by(
-          'subtopic_name__year_group', 'subtopic_name__rank'))[:DAILY_LIMIT]
-      if len(due_to_review) <= DAILY_LIMIT:
-          new_subtopics = student_progress.filter(status='new').order_by('subtopic_name__year_group',
-                                                                                        'subtopic_name__rank')
-          if new_subtopics:
-              for subtopic in new_subtopics:
-                  if len(due_to_review) <= DAILY_LIMIT:
-                      due_to_review.append(subtopic)
-                  else:
-                      break
-              if len(due_to_review) <= DAILY_LIMIT:
-                  subtopics_to_review = StudentSubtopicProgress.objects.all().order_by('next_review')
-                  for subtopic in subtopics_to_review:
-                      if len(due_to_review) <= DAILY_LIMIT:
-                          due_to_review.append(subtopic)
-                      else:
-                          break
-      else:
-          due_to_review = due_to_review[:DAILY_LIMIT]
-
-      data = [
-          {
-              "subtopic_name": progress.subtopic_name,
-              "year_group": progress.subtopic_name.year_group,
-              "status": progress.status,
-              "last_reviewed": progress.last_reviewed,
-              "next_review": progress.next_review,
-              "review_interval": progress.review_interval,
-              "ease_factor": progress.ease_factor,
-          }
-          for progress in due_to_review
-      ]
-      return data
 
 
 

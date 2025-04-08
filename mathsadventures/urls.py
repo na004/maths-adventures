@@ -12,6 +12,8 @@ from django.contrib.auth import views as auth_views
 urlpatterns = [
     path('admin/', admin.site.urls),
 
+
+
     path('register/', user_views.register_page, name='register'),
     path('reset-password/', auth_views.PasswordResetView.as_view(), name='reset_password'),
     path('reset-password-sent/', auth_views.PasswordResetDoneView.as_view(), name='password_reset_done'),

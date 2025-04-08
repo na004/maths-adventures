@@ -59,7 +59,7 @@
 
 <div class="question-container">
 
-    <form method="POST" action="{% url 'adaptive_answer_question' question_attempt_id %}">
+    <form method="POST" action="{% url 'adaptive_answer_question' attempt_id=question_attempt_id %}">
         <h2>{{ question }}</h2>
         {% csrf_token %}
         <input type="text" name="answer" placeholder="Your Answer" required />

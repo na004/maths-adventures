@@ -1,10 +1,49 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
+{% extends 'base_school_admin.html' %}
 
-</body>
-</html>
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block page_title %}School Admin Dashboard{% endblock %}
+
+{% block content %}
+    <div class="admin-dashboard">
+        <h1>Manage Teachers</h1>
+        <p>View and manage all of your school's teachers in one place.</p>
+
+        <div class="add-student-wrapper">
+            <a href="{% url 'add_teacher' %}" class="add_student_button"> + Add Teacher</a>
+        </div>
+
+        <div class="students-container">
+            <h2>Teachers</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>Email</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for teacher in teachers %}
+                        <tr>
+                            <td>
+                                <a href="{% url 'edit_teacher' teacher.teacher_id %}">Edit</a>
+                                <a href="{% url 'delete_teacher' teacher.teacher_id %}">Delete</a>
+                            </td>
+                            <td>{{ teacher.first_name }}</td>
+                            <td>{{ teacher.last_name }}</td>
+                            <td>{{ teacher.email }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="4">No teachers found.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+
+    </div>
+{% endblock %}

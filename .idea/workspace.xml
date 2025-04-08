@@ -16,6 +16,7 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
+        <option value="CSS File" />
         <option value="Python Script" />
         <option value="HTML File" />
       </list>
@@ -64,6 +65,7 @@
     &quot;git-widget-placeholder&quot;: &quot;main&quot;,
     &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
     &quot;last_opened_file_path&quot;: &quot;C:/Users/nzaza/Downloads/mathsadventures-main/mymathsadvent/schooladmin/templates&quot;,
+    &quot;list.type.of.created.stylesheet&quot;: &quot;CSS&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.standard&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
@@ -213,7 +215,13 @@
       <workItem from="1743752923270" duration="667000" />
       <workItem from="1743839355566" duration="6939000" />
       <workItem from="1743851089863" duration="14000" />
-      <workItem from="1743851133232" duration="2385000" />
+      <workItem from="1743851133232" duration="12957000" />
+      <workItem from="1743872166035" duration="9181000" />
+      <workItem from="1743884863309" duration="591000" />
+      <workItem from="1743885468312" duration="1523000" />
+      <workItem from="1743929023363" duration="13186000" />
+      <workItem from="1744013983076" duration="24260000" />
+      <workItem from="1744103502169" duration="17623000" />
     </task>
     <servers />
   </component>
