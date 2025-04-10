@@ -1,0 +1,10 @@
+<p>Choose class</p>
+<ul>
+    {% for school_class in classes %}
+    <li>
+        <a href="{% url 'view_class_leaderboard' school_class.school_class_id %}">
+            {{ school_class.class_name }}
+        </a>
+    </li>
+    {% endfor %}
+</ul>

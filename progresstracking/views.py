@@ -2,96 +2,133 @@ import numpy as np
 from django.shortcuts import render
 from learning.models import Topic, QuestionAttempt, Subtopic
 import plotly.express as px
-def show_subtopic_progress(request, topic_name):
-    student = request.user
+from django.contrib.auth.decorators import login_required
 
-    topic = Topic.objects.get(topic_name=topic_name)
-    subtopics_per_topic = Subtopic.objects.filter(topic_name=topic.topic_name)
-
-    subtopics = []
-    for i in range(len(subtopics_per_topic)):
-        subtopic = Subtopic.objects.get(subtopic_name=subtopics_per_topic[i].subtopic_name)
-        subtopics.append(subtopic)
-
-    topic_progress = QuestionAttempt.objects.filter(student_id=student, subtopic_name__in=subtopics)
-    print(f"Topic progress {len(topic_progress)}")
-
-    progress_matrix = np.zeros((1, len(subtopics)))
-
-    subtopic_names = [[]]
-    for subtopic in subtopics:
-        subtopic_name = subtopic.subtopic_description
-        subtopic_names[0].append(subtopic_name)
-    print(f"Subtopic names {len(subtopic_names)}")
-
-    for j in range(len(subtopics)):
-        progress = topic_progress.filter(subtopic_name=subtopics[j])
-        correct_attempts = 0
-        total_attempts = len(progress)
-        for i in range(len(progress)):
-            if progress[i].correct:
-                correct_attempts +=1
-        print("Subtopic name: ", subtopics[j])
-        print("Correct attempts: ", correct_attempts)
-        print("Total attempts: ", total_attempts)
-
-        if progress:
-            if total_attempts == 0:
-                percent_correct = 0
-            else:
-                percent_correct = round((correct_attempts / total_attempts * 100))
-            progress_matrix[0][j] = percent_correct
-        else:
-            print("No progress found for subtopic: ", subtopics[j])
-
-    fig = px.imshow(progress_matrix, color_continuous_scale='greens', x=subtopic_names[0], y=[' '])
-    chart = fig.to_html()
-    context = {'chart': chart}
-    return render(request, 'student_progress_heatmap.html', context)
-
-
+#student page
+def progress_page(request):
+    return render(request, 'student_progress_page.html')
 
 def show_topic_progress(request):
     student = request.user
 
-    topics = list(Topic.objects.values_list("topic_name", flat=True))
-    num_topics = len(topics)
-    print("Number of topics:", num_topics)
-    print("Topics:", topics)
-    year_groups = ["Year 1", "Year 2", "Year 3", "Year 4", "Year 5", "Year 6"]
+    topics = list(Topic.objects.exclude(topic_name='OtherTopic').values_list("topic_name", flat=True))
+    year_group_labels = ["Year 1", "Year 2", "Year 3", "Year 4", "Year 5", "Year 6"]
+    year_group_values = [0, 1, 2, 3, 4, 5]
 
-    scores = [[] for y in range(num_topics)]
+    scores = []
 
-    for i in range(len(topics)):
-        for j in range(6):
-            num_questions_attempted = QuestionAttempt.objects.filter(
-                student_id=student, subtopic_name__topic_name=topics[i], subtopic_name__year_group=j
-            ).count()
+    for topic in topics:
+        topic_scores = []
+        for year_group in year_group_values:
+            subtopics = Subtopic.objects.filter(topic_name=topic, year_group=year_group)
 
-            num_questions_correct = QuestionAttempt.objects.filter(
-                student_id=student, subtopic_name__topic_name=topics[i], correct=True, subtopic_name__year_group=j
-            ).count()
+            if not subtopics.exists():
+                topic_scores.append(-1)
+                continue
 
-            if num_questions_attempted == 0:
-                percent_correct = -1
+            attempts = QuestionAttempt.objects.filter(
+                student_id=student,
+                subtopic_name__in=subtopics
+            )
+
+            total = attempts.count()
+            correct = attempts.filter(correct=True).count()
+
+            if total == 0:
+                topic_scores.append(-1)
             else:
-                percent_correct = round((num_questions_correct / num_questions_attempted * 100))
-            scores[i].append(percent_correct)
+                percent_correct = round((correct / total) * 100)
+                topic_scores.append(percent_correct)
 
-    print("Scores:", scores)
+        scores.append(topic_scores)
 
-    fig = px.imshow(scores, color_continuous_scale='RdYlGn', x=year_groups, y=topics)
-    fig.update_layout(
-        title='Student Progress Heatmap',
-        xaxis_title='Year Group',
-        yaxis_title='Topic',
-        xaxis=dict(side="top")
+    fig = px.imshow(
+        scores,
+        x=year_group_labels,
+        y=topics,
+        zmin=-1,
+        zmax=100,
+        color_continuous_scale=[
+            [0.0, "#d3d3d3"],   # -1 (missing) = light grey
+            [0.00001, "red"],   # 0% correct
+            [0.5, "yellow"],    # 50%
+            [1.0, "green"]      # 100%
+        ]
     )
+
+    fig.update_traces(
+        hovertemplate='Year Group: %{x}<br>Topic: %{y}<br>Score: %{z}%',
+        xgap=1,
+        ygap=1,
+        showscale=False
+    )
+
+    fig.update_layout(
+        margin=dict(l=0, r=0, t=0, b=0),
+        paper_bgcolor='white',
+        plot_bgcolor='white',
+        coloraxis_showscale=False,
+        xaxis=dict(
+            side="top",
+            showgrid=False,
+            ticks="",
+            tickfont=dict(size=18, family="Fredoka", color="black")
+        ),
+        yaxis=dict(
+            showgrid=False,
+            ticks="",
+            tickfont=dict(size=18, family="Fredoka", color="black"),
+        )
+    )
+
     chart = fig.to_html()
     context = {'chart': chart}
     return render(request, 'student_progress_heatmap.html', context)
 
+#def show_subtopic_progress(request):
+    #return render(request, 'progress_bar.html')
+
+def show_subtopic_progress(request):
+    student = request.user
+    topic_groups = {}
+
+    topics = Topic.objects.exclude(topic_name='OtherTopic').all()
+    for topic in topics:
+        subtopics = []
+
+        for subtopic in topic.subtopics.all():
+            attempts = QuestionAttempt.objects.filter(student_id=student, subtopic_name=subtopic)
+
+            correct_answers = attempts.filter(correct=True).count()
+            total_answers = attempts.count()
+
+            if total_answers > 0:
+                score = round((correct_answers / total_answers) * 100)
+            else:
+                score = 0
+
+            subtopics.append({
+                'name': subtopic.subtopic_description,
+                'score': score,
+                'year': subtopic.year_group,
+            })
+
+        topic_groups[topic.topic_name] = subtopics
+
+    return render(request, 'student_subtopic_progress.html', {'topic_groups': topic_groups})
+
+
+def get_status(score):
+    """Helper function to return the mastery status based on score."""
+    if score >= 70:
+        return 'Mastered'
+    elif score >= 40:
+        return 'Learning'
+    return 'Not Started'
+
+
 def show_topic_progress_not(request): #def show_subtopics_progress(request):
+    # this is subtopics
     student = request.user
     #topics = list(Topic.objects.values_list("topic_name", flat=True))
     topic = Topic.objects.get(topic_name='Fractions, Decimals and Percentages')  # change to for loop to get all topics later
@@ -166,4 +203,7 @@ def show_topic_progress_not(request): #def show_subtopics_progress(request):
     chart = fig.to_html()
     context = {'chart': chart}
     return render(request, 'student_progress_heatmap.html', context)
+
+#teacher page
+
 

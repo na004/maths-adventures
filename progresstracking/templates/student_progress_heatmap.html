@@ -1,2 +1,9 @@
-
-{{ chart|safe }}
+{% extends 'base_student.html' %}
+{% block content %}
+<div class="heatmap-wrapper" style="max-width: 1000px; margin: auto; padding: 2rem;">
+    <h1 style="text-align: center; font-size: 2rem; margin-bottom: 1.5rem;">Progress by Topic - Overview</h1>
+    <div class="heatmap-box" style="border: 1px solid #ddd; border-radius: 12px; padding: 1rem; background-color: #fefefe; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+        {{ chart|safe }}
+    </div>
+</div>
+{% endblock %}

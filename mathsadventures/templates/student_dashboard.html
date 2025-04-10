@@ -1,3 +1,10 @@
+{% extends 'base_student.html' %}
+
+{% block title %}Student Dashboard{% endblock %}
+{% block page_title %}Student Dashboard{% endblock %}
+
+{% block content %}
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,88 +13,18 @@
     <title>Student Dashboard</title>
     {% load static %}
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-    <style>
-        body {
-            background-image: url("{% static 'images/treasure1.jpg' %}");
-            background-size: cover;
-            background-repeat: no-repeat;
-            font-family: 'Poppins', sans-serif;
-            color: #4a6317;
-            padding: 20px;
-            margin: 0;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-start;
-        }
 
-        h1, h2 {
-            text-align: center;
-        }
-
-        h2 {
-            margin-top: -10px;
-            font-size: 1.5rem;
-            color: #fff;
-        }
-
-        .logout-button {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            background-color: #ff4c4c;
-            color: white;
-            padding: 10px 20px;
-            border-radius: 5px;
-            text-decoration: none;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .logout-button:hover {
-            background-color: #d43f3f;
-        }
-
-        .options {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
-            margin-top: 50px;
-        }
-
-        .options a {
-            background: white;
-            text-align: center;
-            text-decoration: none;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
-            width: 200px;
-            color: #4a6317;
-            font-weight: 600;
-            transition: background 0.3s ease;
-        }
-
-        .options a:hover {
-            background: #f1faee;
-        }
-
-    </style>
 </head>
 <body>
     <h1>Student Dashboard</h1>
-    <h2>Welcome, {{ request.user.first_name }}</h2>
-
-    <a href="{% url 'logout' %}" class="logout-button">Logout</a>
+    <h2>Welcome {{ request.user.first_name }}</h2>
 
     <div class="options">
         <a href="{% url 'generate_question' %}">Try Questions by Topic</a>
         <a href="{% url 'student_view_quizzes' %}">Complete Quizzes</a>
         <a href="{% url 'adaptive_questions_page' %}">Try Targeted Questions</a>
-        <a href="{% url 'show_topic_progress' %}">View progress by topic</a>
     </div>
 </body>
 </html>
 
-
+{% endblock %}

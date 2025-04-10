@@ -16,8 +16,8 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="CSS File" />
         <option value="Python Script" />
+        <option value="CSS File" />
         <option value="HTML File" />
       </list>
     </option>
@@ -86,11 +86,11 @@
       <recent name="C:\Users\nzaza\mydjangoprojects\mathsadventures\templates" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
-      <recent name="C:\Users\nzaza\Downloads\mathsadventures-main\mymathsadvent\schooladmin\templates" />
-      <recent name="C:\Users\nzaza\Downloads\mathsadventures-main\mymathsadvent\mathsadventures\templates" />
-      <recent name="C:\Users\nzaza\mydjangoprojects\mathsadventures\progresstracking\templates" />
-      <recent name="C:\Users\nzaza\mydjangoprojects\mathsadventures\topicquestions" />
-      <recent name="C:\Users\nzaza\mydjangoprojects\mathsadventures\progresstracking" />
+      <recent name="C:\Users\nzaza\OneDrive\Desktop\mymathsadvent\quizzes\templates" />
+      <recent name="C:\Users\nzaza\OneDrive\Desktop\mymathsadvent\static\rewards\avatars\background" />
+      <recent name="C:\Users\nzaza\OneDrive\Desktop\mymathsadvent\static\rewards" />
+      <recent name="C:\Users\nzaza\OneDrive\Desktop\mymathsadvent\rewards\avatars" />
+      <recent name="C:\Users\nzaza\OneDrive\Desktop\mymathsadvent\rewards\templates" />
     </key>
   </component>
   <component name="RunManager" selected="Django Server.mathsadventures">
@@ -221,7 +221,10 @@
       <workItem from="1743885468312" duration="1523000" />
       <workItem from="1743929023363" duration="13186000" />
       <workItem from="1744013983076" duration="24260000" />
-      <workItem from="1744103502169" duration="17623000" />
+      <workItem from="1744103502169" duration="27168000" />
+      <workItem from="1744191914137" duration="17951000" />
+      <workItem from="1744278824574" duration="11952000" />
+      <workItem from="1744322914725" duration="1711000" />
     </task>
     <servers />
   </component>

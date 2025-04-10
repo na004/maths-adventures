@@ -204,6 +204,17 @@ def student_attempt_quiz_question(request, quiz_id, question_number):
             question_attempt.correct = is_correct
             question_attempt.attempt_date = now()
             question_attempt.save()
+
+            student = request.user
+            username = student.username
+            student = Student.objects.get(username=username)
+
+            if is_correct:
+                student.total_points += 5
+            else:
+                student.total_points += 1
+            student.save()
+
             return redirect('student_attempt_quiz_question', quiz_id=quiz.quiz_id, question_number=question_number + 1)
 
     return render(request, 'quiz_question_display.html', {

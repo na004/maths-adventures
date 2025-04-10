@@ -161,16 +161,26 @@ def adaptive_answer_question(request, attempt_id):
     if request.method == 'POST':
         form = AnswerForm(request.POST)
         if form.is_valid():
-            student_answer = form.cleaned_data['answer']
-            question_attempt.student_answer = student_answer
+            user_answer = form.cleaned_data['answer']
+            question_attempt.user_answer = user_answer
             # Check if the answer is correct and update progress
-            is_correct = (student_answer == question_attempt.correct_answer)
+            is_correct = (user_answer == question_attempt.correct_answer)
             question_attempt.correct = is_correct
             question_attempt.save()
+
             student_progress = StudentSubtopicProgress.objects.get(student_id=request.user, subtopic_name=question_attempt.subtopic_name)
             student_progress.update_subtopic_progress(is_correct)
 
-            # Return to the feedback page
+            student = request.user
+            username = student.username
+            student = Student.objects.get(username=username)
+
+            if is_correct:
+                student.total_points += 5
+            else:
+                student.total_points += 1
+            student.save()
+
             return redirect('adaptive_questions_feedback', attempt_id=attempt_id)
 
     else:
@@ -194,32 +204,28 @@ def adaptive_questions_feedback(request, attempt_id):
         return redirect('adaptive_questions_page')
 
     is_correct = question_attempt.correct
-    feedback = f"Your answer is {'correct' if is_correct else 'incorrect'}. Keep going!"
+    user_answer = question_attempt.user_answer  # <- make sure this matches your model
+    correct_answer = question_attempt.correct_answer
+    question_text = question_attempt.filled_question
 
-    # Handle form submission
+    feedback = f"Your answer is {'correct' if is_correct else 'incorrect'}."
+
     if request.method == 'POST':
         action = request.POST.get('action')
-
         if action == 'continue':
-            # Proceed to the next question
             student_daily_queue = StudentDailyQueue.objects.get(student_id=student_id)
             daily_queue = json.loads(student_daily_queue.daily_queue)
-
-            # If no questions left in the daily queue, finish
             if len(daily_queue) == 0:
                 return render(request, 'adaptive_questions_finished.html')
-
-            # Otherwise, redirect to the next question
             return redirect('attempt_adaptive_question')
-
         elif action == 'quit':
-            # Redirect to the dashboard or another page
             return redirect('student_dashboard')
 
-    # If no action is posted, just show the feedback page
     return render(request, 'adaptive_questions_feedback.html', {
         'feedback': feedback,
-        'continue_button': True
+        'question_text': question_text,
+        'user_answer': user_answer,
+        'correct_answer': correct_answer,
+        'is_correct': is_correct,
+        'continue_button': True,
     })
-
-

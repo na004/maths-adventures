@@ -1,8 +1,19 @@
-<!-- adaptive_questions_feedback.html -->
-<h2>{{ feedback }}</h2>
 
-<form method="POST">
-  {% csrf_token %}
-  <button type="submit" name="action" value="continue" class="btn btn-primary">Continue</button>
-  <button type="submit" name="action" value="quit" class="btn btn-danger">Quit</button>
-</form>
+<body style="background: #f1faee; display: flex; justify-content: center; align-items: center; height: 100vh;">
+    <div style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); width: 90%; max-width: 500px;">
+        <h2 style="font-family: 'Poppins', sans-serif; color: #4a6317;">Feedback</h2>
+        <h3 style="font-family: 'Poppins', sans-serif; color:  #6e9422;">Your Question: {{ question_text }}</h3>
+        <h3 style="font-family: 'Poppins', sans-serif; color: {% if is_correct %}#4a6317{% else %}#e63946{% endif %};">Your Answer: {{ user_answer }}</h3><h3 style="font-family: 'Poppins', sans-serif; color: #6e9422;">Correct Answer: {{ correct_answer }}</h3>
+        {% if is_correct %}
+            <h3 style="font-family: 'Poppins', sans-serif; color:  #6e9422;">Correct! Well done!</h3>
+        {% else %}
+            <h3 style="font-family: 'Poppins', sans-serif; color:  #e63946;">Incorrect. Keep trying!</h3>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+              <button type="submit" name="action" value="continue" class="btn btn-primary">Continue</button>
+              <button type="submit" name="action" value="quit" class="btn btn-danger">Quit</button>
+        </form>
+    </div>
+</body>

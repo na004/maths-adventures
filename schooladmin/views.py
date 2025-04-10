@@ -62,38 +62,43 @@ def manage_students(request):
     school_admin = request.user.schooladmin
     school = school_admin.school_id
     students = Student.objects.filter(school_id=school)
+
     if request.method == 'POST' and request.FILES.get('csv_file'):
         csv_file = request.FILES['csv_file']
         decoded_file = csv_file.read().decode('utf-8')
         io_string = io.StringIO(decoded_file)
         reader = csv.DictReader(io_string)
 
-        school_admin = request.user.schooladmin
-        if not hasattr(school_admin, 'schooladmin'):
-            return HttpResponse("Not a valid school admin.", status=403)
-
-        school = school_admin.school_id
         created_students = []
 
         for row in reader:
-            first_name = row['First Name'].strip()
-            last_name = row['Last Name'].strip()
-            class_name = row['Class Name'].strip()
-            year_group = row['Year Group'].strip()
-            parent_emails = [row.get('Parent Email 1', '').strip(), row.get('Parent Email 2', '').strip()]
-            parent_emails = [email for email in parent_emails if email]
+            first_name = row.get('First Name', '').strip()
+            last_name = row.get('Last Name', '').strip()
+            class_name = row.get('Class Name', '').strip()
+            year_group = row.get('Year Group', '').strip()
 
+            # Get parent emails safely
+            parent_email_1 = row.get('Parent Email 1') or ''
+            parent_email_2 = row.get('Parent Email 2') or ''
+            parent_email_1 = parent_email_1.strip()
+            parent_email_2 = parent_email_2.strip()
+
+            parent_emails = [email for email in [parent_email_1, parent_email_2] if email]
+
+            # Find the class (must exist)
             try:
                 school_class = SchoolClass.objects.get(class_name=class_name, school_id=school)
             except SchoolClass.DoesNotExist:
                 return HttpResponse(f"Class '{class_name}' not found in your school.", status=400)
 
-            username = (last_name[:4] + first_name[0]).lower()
-            username = username + str(random.randint(10, 99))
+            # Generate username
+            username = (last_name[:4] + first_name[0]).lower() + str(random.randint(10, 99))
             while CustomUser.objects.filter(username=username).exists():
-                username = username + str(random.randint(1, 9))
+                username += str(random.randint(1, 9))
+
             password = generate_password()
 
+            # Create the student account
             student_user = Student.objects.create_user(
                 username=username,
                 password=password,
@@ -106,15 +111,18 @@ def manage_students(request):
             student_user.last_name = last_name
             student_user.save()
 
+            # Link parent accounts (if any)
             for email in parent_emails:
                 parent_user, created = Parent.objects.get_or_create(
                     email=email,
-                    defaults={'username': email.split('@')[0] + str(random.randint(100, 999)), 'role': 'parent'},
+                    defaults={
+                        'username': email[0] + str(random.randint(100, 999)),
+                        'role': 'parent'
+                    },
                     is_active=True
                 )
 
                 if created:
-                    parent_user.is_active = True
                     parent_user.set_unusable_password()
                     parent_user.save()
 
@@ -125,13 +133,18 @@ def manage_students(request):
 
                     send_mail(
                         subject='Set your password for MathsAdventures',
-                        message=f'Your parent account has been made. Your username is {parent_user.username}.Set your password here: {reset_url}',
+                        message=(
+                            f'Your parent account has been created.\n\n'
+                            f'Username: {parent_user.username}\n'
+                            f'Set your password here: {reset_url}'
+                        ),
                         from_email='REMOVED_EMAIL',
                         recipient_list=[email],
                     )
 
                 ParentStudent.objects.get_or_create(parent_id=parent_user, student_id=student_user)
 
+            # Record for the downloadable CSV
             created_students.append({
                 'first_name': first_name,
                 'last_name': last_name,
@@ -139,6 +152,7 @@ def manage_students(request):
                 'password': password
             })
 
+        # Create CSV response
         response = HttpResponse(content_type='text/csv')
         response['Content-Disposition'] = 'attachment; filename="created_students.csv"'
         writer = csv.writer(response)
@@ -167,6 +181,7 @@ def add_student(request):
 
             student.username = username
             student.set_password(password)
+
             student.save()
 
             parent_emails = [
@@ -178,7 +193,7 @@ def add_student(request):
             for email in parent_emails:
                 parent_user, created = Parent.objects.get_or_create(
                     email=email,
-                    defaults={'username': email.split('@')[0] + str(random.randint(100, 999)), 'role': 'parent'},
+                    defaults={'username': email[0] + str(random.randint(100, 999)), 'role': 'parent'},
                     is_active=True
                 )
 
@@ -207,6 +222,12 @@ def add_student(request):
                     )
 
                 ParentStudent.objects.get_or_create(parent_id=parent_user, student_id=student)
+            response = HttpResponse(content_type='text/csv')
+            response['Content-Disposition'] = 'attachment; filename="created_students.csv"'
+            writer = csv.writer(response)
+            writer.writerow(['Student Name', 'Username', 'Password'])
+            writer.writerow([student.first_name + ' ' + student.last_name, student.username, password])
+            return response
 
     else:
         form = StudentForm()
@@ -234,7 +255,7 @@ def edit_student(request, student_id):
             parent_user, created = Parent.objects.get_or_create(
                 email=email,
                 defaults={
-                    'username': email.split('@')[0] + str(random.randint(100, 999)),
+                    'username': email[0] + str(random.randint(100, 999)),
                     'role': 'parent',
                     'is_active': True
                 }

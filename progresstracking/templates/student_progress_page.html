@@ -1,0 +1,8 @@
+{% extends 'base_student.html' %}
+{% block content %}
+    <h1>Progress</h1>
+    <div class="options">
+        <a href="{% url 'show_topic_progress' %}">Topic Overview</a>
+        <a href="{% url 'show_subtopic_progress' %}">By Subtopic</a>
+    </div>
+{% endblock %}

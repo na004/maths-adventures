@@ -6,6 +6,7 @@ from django.http import JsonResponse
 from time import time
 from topicquestions.generate_questions import QuestionManager
 from django.utils import timezone
+from users.models import Student
 
 def topic_list(request):
     topics = Topic.objects.all()
@@ -120,6 +121,16 @@ def answer_question(request, attempt_id):
         #question_attempt.time_taken = time() - start_time
         question_attempt.time_taken = time_taken
         question_attempt.save()
+
+        student = request.user
+        username = student.username
+        student = Student.objects.get(username=username)
+
+        if is_correct:
+            student.total_points += 5
+        else:
+            student.total_points += 1
+        student.save()
 
         feedback = "Correct!" if is_correct else f"Incorrect. The correct answer was {question_attempt.correct_answer}"
         request.session['feedback'] = feedback

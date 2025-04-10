@@ -29,7 +29,6 @@
         {% for relation in teacher_class_relations %}
             <div>
                 {{ relation.school_class_id.class_name }}
-                <p>Class Teacher ID: {{ relation.class_teacher_id }}</p>
                 <form method="POST" action="{% url 'delete_teacher_class' teacher.teacher_id relation.class_teacher_id %}" style="display:inline;">
                     {% csrf_token %}
                     <button type="submit">Remove Class</button>

@@ -1,0 +1,47 @@
+{% load static %}
+
+<div class="avatar-preview">
+<img src="{% static 'rewards/avatars/animals/wolf.svg' %}" class="avatar-layer animal" alt="Animal">
+<img src="{% static 'rewards/avatars/background/mountains.svg' %}" class="avatar-layer background" alt="Background">
+</div>
+
+<style>
+.avatar-preview {
+  position: relative;
+  width: 100%;
+  max-width: 400px; /* optional, just to limit size */
+  aspect-ratio: 16 / 9;
+  border: 2px solid #000; /* optional, just to visualize the area */
+  overflow: hidden;
+}
+
+  .avatar-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+.background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Important */
+  z-index: 1;
+}
+
+.animal {
+  position: absolute;
+  top: 65%;
+  left: 50%;
+  width: 35%; /* Adjust as needed */
+  height: auto; /* Maintain aspect ratio */
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+</style>
