@@ -8,24 +8,29 @@
     <link rel="stylesheet" href="{% static 'css/student.css' %}">
     <link href="https://fonts.googleapis.com/css2?family=Nunito&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Fredoka&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka&display=swap" rel="stylesheet">
+
 </head>
 
 <body>
-  <div class="student-topbar">
-    <a href="{% url 'student_dashboard' %}" class="back-button">← Back to Dashboard</a>
-    <div class="nav-tabs">
-      <a href="{% url 'progress_page' %}">Progress</a>
-      <a href="{% url 'class_leaderboard' %}">Leaderboard</a>
-      <a href="{% url 'see_avatar' %}">Profile</a>
-      <a href="{% url 'choose_role' %}">Logout</a>
+  <div class="container">
+    <div class="student-topbar">
+      <a href="{% url 'student_dashboard' %}" class="back-button">← Back to Dashboard</a>
+      <div class="nav-tabs">
+        <a href="{% url 'progress_page' %}">Progress</a>
+        <a href="{% url 'class_leaderboard' %}">Leaderboard</a>
+        <a href="{% url 'profile' %}">Profile</a>
+        <a href="{% url 'choose_role' %}">Logout</a>
+      </div>
     </div>
   </div>
 
   <div class="student-wrapper">
-        <div class="main-content">
-        <div class="page-content">
-            {% block content %}{% endblock %}
-        </div>
-  </div>
+    <div class="main-content">
+      <div class="page-content">
+        {% block content %}{% endblock %}
+      </div>
+    </div>
   </div>
 </body>
+

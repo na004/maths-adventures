@@ -1,6 +1,10 @@
-from django.shortcuts import render
+from django.http import JsonResponse
+from django.shortcuts import render, redirect
 from users.models import Student, Teacher, ClassTeacher, SchoolClass
 from django.core.paginator import Paginator
+from .models import AvatarAnimal, AvatarBackground, StudentCurrentAvatar, StudentAnimal, StudentBackground
+from django.shortcuts import get_object_or_404
+
 
 #student page
 def class_leaderboard(request):
@@ -82,5 +86,62 @@ def view_class_leaderboard(request, school_class_id):
         'page_obj': page_obj
     })
 
-def see_avatar(request):
-    return render(request, 'combined_avatar.html')
+def profile_view(request):
+    user = request.user
+    student = Student.objects.get(username=user.username)
+    coins = student.net_points
+    owned_animals = StudentAnimal.objects.filter(student=student).values_list('animal__animal_name', flat=True)
+    owned_backgrounds = StudentBackground.objects.filter(student=student).values_list('background__background_name', flat=True)
+
+    all_animals = AvatarAnimal.objects.all()
+    all_backgrounds = AvatarBackground.objects.all()
+
+    current_avatar = StudentCurrentAvatar.objects.filter(student=student).first()
+
+    if request.method == "POST":
+        item_type = request.POST.get("type")  # 'animal' or 'background'
+        item_name = request.POST.get("name")
+
+        if item_type == "animal":
+            animal = get_object_or_404(AvatarAnimal, animal_name=item_name)
+            if animal.animal_name not in owned_animals and student.net_points >= animal.price:
+                StudentAnimal.objects.create(student=student, animal=animal)
+                student.net_points -= animal.price
+                student.save()
+                StudentCurrentAvatar.objects.update_or_create(
+                    student=student,
+                    defaults={"animal": animal, "background": current_avatar.background if current_avatar else None}
+                )
+            elif animal.animal_name in owned_animals:
+                StudentCurrentAvatar.objects.update_or_create(
+                    student=student,
+                    defaults={"animal": animal, "background": current_avatar.background if current_avatar else None}
+                )
+
+        elif item_type == "background":
+            bg = get_object_or_404(AvatarBackground, background_name=item_name)
+            if bg.background_name not in owned_backgrounds and student.net_points >= bg.price:
+                StudentBackground.objects.create(student=student, background=bg)
+                student.net_points -= bg.price
+                student.save()
+                StudentCurrentAvatar.objects.update_or_create(
+                    student=student,
+                    defaults={"background": bg, "animal": current_avatar.animal if current_avatar else None}
+                )
+            elif bg.background_name in owned_backgrounds:
+                StudentCurrentAvatar.objects.update_or_create(
+                    student=student,
+                    defaults={"background": bg, "animal": current_avatar.animal if current_avatar else None}
+                )
+
+        return redirect('profile')
+
+    return render(request, 'profile.html', {
+        'student': student,
+        'all_animals': all_animals,
+        'all_backgrounds': all_backgrounds,
+        'owned_animals': owned_animals,
+        'owned_backgrounds': owned_backgrounds,
+        'current_avatar': current_avatar,
+        'coins': coins,
+    })

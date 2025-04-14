@@ -49,6 +49,7 @@ def school_admin_login(request):
 def parent_login(request):
     return custom_login(request, 'parent')
 
+###### change login return render
 def custom_login(request, role):
     if request.method == 'POST':
         form = AuthenticationForm(request, data=request.POST)
@@ -57,26 +58,32 @@ def custom_login(request, role):
             password = form.cleaned_data.get('password')
             user = authenticate(username=username, password=password)
 
-            print("Username:", username)
-            print("Password:", password)
-            print("Authenticated User:", user)
-
             if user is not None:
-                login(request, user)
-                print("Authentication successful for user:", username)
-                print("User role:", role)
-                print(role)
+                # 🔐 Role validation based on role string
+                role_valid = (
+                    (role == 'student' and hasattr(user, 'student')) or
+                    (role == 'teacher' and hasattr(user, 'teacher')) or
+                    (role == 'school_admin' and hasattr(user, 'schooladmin')) or
+                    (role == 'parent' and hasattr(user, 'parent'))
+                )
 
-                return redirect(f'{role}_dashboard')
-            else:
-                print("Authentication failed for user:", username)
-                return render(request, 'login1.html', {'form': form, 'error': 'Invalid username or password'})
-        else:
-            print("Form errors:", form.errors)
-            return render(request, 'login1.html', {'form': form, 'error': 'Form is invalid'})
+                if role_valid:
+                    login(request, user)
+                    return redirect(f'{role}_dashboard')
+                else:
+                    return render(request, f'{role}_login.html', {
+                        'form': form,
+                        'error': "You're not allowed to log in from this portal.",
+                    })
+
+        return render(request, f'{role}_login.html', {
+            'form': form,
+            'error': 'Invalid username or password.',
+        })
     else:
         form = AuthenticationForm()
     return render(request, f'{role}_login.html', {'form': form})
+
 
 def register_page(request):
     school_admin_form = CreateSchoolAdminForm()
@@ -89,6 +96,7 @@ def register_page(request):
             school_id = school.school_id
             school_admin = school_admin_form.save(commit=False)
             school_admin.school_id = school
+            school_admin.username = school_admin_form.cleaned_data['email']
             school_admin.save()
 
             messages.success(request, f"Account created for {school_admin.username} with school {school.school_name}")

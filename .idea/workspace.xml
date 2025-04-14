@@ -17,8 +17,8 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="Python Script" />
-        <option value="CSS File" />
         <option value="HTML File" />
+        <option value="CSS File" />
       </list>
     </option>
   </component>
@@ -64,7 +64,7 @@
     &quot;django.template.preview.state&quot;: &quot;SHOW_EDITOR_AND_PREVIEW&quot;,
     &quot;git-widget-placeholder&quot;: &quot;main&quot;,
     &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/nzaza/Downloads/mathsadventures-main/mymathsadvent/schooladmin/templates&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/nzaza/OneDrive/Desktop/mymathsadvent/static/rewards/avatars/background&quot;,
     &quot;list.type.of.created.stylesheet&quot;: &quot;CSS&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.standard&quot;: &quot;true&quot;,
@@ -79,18 +79,18 @@
 }</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\nzaza\OneDrive\Desktop\mymathsadvent\static\rewards\avatars\background" />
+      <recent name="C:\Users\nzaza\OneDrive\Desktop\mymathsadvent\static\rewards\avatars\animals" />
       <recent name="C:\Users\nzaza\Downloads\mathsadventures-main\mymathsadvent\schooladmin\templates" />
       <recent name="C:\Users\nzaza\Downloads\mathsadventures-main\mymathsadvent\users\templates" />
       <recent name="C:\Users\nzaza\mydjangoprojects\mathsadventures\learning\templates" />
-      <recent name="C:\Users\nzaza\mydjangoprojects\mathsadventures\users" />
-      <recent name="C:\Users\nzaza\mydjangoprojects\mathsadventures\templates" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\nzaza\OneDrive\Desktop\mymathsadvent\mathsadventures\templates" />
       <recent name="C:\Users\nzaza\OneDrive\Desktop\mymathsadvent\quizzes\templates" />
       <recent name="C:\Users\nzaza\OneDrive\Desktop\mymathsadvent\static\rewards\avatars\background" />
       <recent name="C:\Users\nzaza\OneDrive\Desktop\mymathsadvent\static\rewards" />
       <recent name="C:\Users\nzaza\OneDrive\Desktop\mymathsadvent\rewards\avatars" />
-      <recent name="C:\Users\nzaza\OneDrive\Desktop\mymathsadvent\rewards\templates" />
     </key>
   </component>
   <component name="RunManager" selected="Django Server.mathsadventures">
@@ -224,7 +224,12 @@
       <workItem from="1744103502169" duration="27168000" />
       <workItem from="1744191914137" duration="17951000" />
       <workItem from="1744278824574" duration="11952000" />
-      <workItem from="1744322914725" duration="1711000" />
+      <workItem from="1744322914725" duration="3480000" />
+      <workItem from="1744363306385" duration="2850000" />
+      <workItem from="1744389148750" duration="6773000" />
+      <workItem from="1744446282685" duration="3059000" />
+      <workItem from="1744533268630" duration="18457000" />
+      <workItem from="1744639138260" duration="13533000" />
     </task>
     <servers />
   </component>

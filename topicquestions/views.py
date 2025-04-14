@@ -128,8 +128,10 @@ def answer_question(request, attempt_id):
 
         if is_correct:
             student.total_points += 5
+            student.net_points += 5
         else:
             student.total_points += 1
+            student.net_points += 1
         student.save()
 
         feedback = "Correct!" if is_correct else f"Incorrect. The correct answer was {question_attempt.correct_answer}"

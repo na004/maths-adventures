@@ -12,7 +12,19 @@ from rewards import views as rewards_views
 
 urlpatterns = [
 
-    path('see_avatar/', rewards_views.see_avatar, name='see_avatar'),
+
+    #path('see_avatar/', rewards_views.see_avatar, name='see_avatar'),
+    #path('avatar_selection/', rewards_views.avatar_selection, name='avatar_selection'),
+    #path('avatar_customisation/', rewards_views.avatar_customisation_view, name='avatar_customisation'),
+    #path('buy_animal/', rewards_views.buy_animal, name='buy_animal'),
+    #path('equip_animal/', rewards_views.equip_animal, name='equip_animal'),
+    #path('buy_background/', rewards_views.buy_background, name='buy_background'),
+    #path('equip_background/', rewards_views.equip_background, name='equip_background'),
+
+    path('profile/', rewards_views.profile_view, name='profile'),
+
+
+
     # Topics and Questions
     path('progress/', progress_views.progress_page, name='progress_page'),
     #path('show_subtopic_progress/', progress_views.show_subtopic_progress, name='show_subtopic_progress'),

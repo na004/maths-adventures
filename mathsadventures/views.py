@@ -38,8 +38,6 @@ def teacher_dashboard(request):
 def parent_dashboard(request):
     return render(request, 'parent_dashboard.html', {'message': 'Welcome to the Parent Dashboard'})
 
-
-
 @login_required
 def redirect_after_login(request):
     # Check the user role (e.g., if you have a 'Student' role field in the user model or groups)

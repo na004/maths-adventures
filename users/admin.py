@@ -1,45 +1,4 @@
-from django.contrib import admin
 
-# Register your models here.
-# users/admin.py
-# users/admin.py
-'''from django.contrib import admin
-from django.contrib.auth.admin import UserAdmin
-from .models import CustomUser, Student, Teacher, Parent, SchoolAdmin, Admin, SchoolClass, School
-
-# Custom admin interface for CustomUser
-class CustomUserAdmin(UserAdmin):
-    model = CustomUser
-    list_display = ['username', 'email', 'is_staff', 'is_active']
-
-admin.site.register(CustomUser, CustomUserAdmin)
-
-# Register the models that inherit from CustomUser
-@admin.register(Student)
-class StudentAdmin(admin.ModelAdmin):
-    list_display = ['username', 'year_group', 'teacher_id']
-
-@admin.register(Teacher)
-class TeacherAdmin(admin.ModelAdmin):
-    list_display = ['username']
-
-@admin.register(Parent)
-class ParentAdmin(admin.ModelAdmin):
-    list_display = ['username', 'student_id']
-
-@admin.register(SchoolAdmin)
-class SchoolAdminAdmin(admin.ModelAdmin):
-    list_display = ['username', 'school_id']
-
-@admin.register(Admin)
-class AdminAdmin(admin.ModelAdmin):
-    list_display = ['username']
-
-# Register other models
-admin.site.register(SchoolClass)
-admin.site.register(School)
-
-'''
 
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
@@ -50,10 +9,10 @@ class StudentAdmin(UserAdmin):
     model = Student
     list_display = ['username', 'year_group']
     add_fieldsets = UserAdmin.add_fieldsets + (
-        ('Student information', {'fields':  ('year_group', 'school_class', 'school_id')}),
+        ('Student information', {'fields':  ('year_group', 'school_class', 'school_id', 'total_points', 'net_points')}),
     )
     fieldsets = UserAdmin.fieldsets + (
-        ('Student information', {'fields':  ('year_group', 'school_class', 'school_id')}),
+        ('Student information', {'fields':  ('year_group', 'school_class', 'school_id', 'total_points', 'net_points')}),
     )
     verbose_name = 'Student'
 
@@ -131,7 +90,6 @@ class AdminAdmin(UserAdmin):
             obj.password = make_password(obj.password)
         super().save_model(request, obj, form, change)
 
-# Register models with their corresponding admin classes
 admin.site.register(CustomUser)
 admin.site.register(Student, StudentAdmin)
 admin.site.register(Teacher, TeacherAdmin)
@@ -140,12 +98,3 @@ admin.site.register(SchoolAdmin, SchoolAdminAdmin)
 admin.site.register(Admin, AdminAdmin)
 admin.site.register(SchoolClass)
 admin.site.register(School)
-
-
-# Register your models here.
-
-
-# Register your models here
-
-
- # Replace with the actual password

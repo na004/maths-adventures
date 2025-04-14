@@ -10,7 +10,7 @@ from django.contrib.auth.forms import UserCreationForm
 class CreateSchoolAdminForm(UserCreationForm):
     class Meta:
         model = SchoolAdmin
-        fields = ['first_name', 'last_name', 'email', 'username', 'password1', 'password2']
+        fields = ['first_name', 'last_name', 'email', 'password1', 'password2']
 
 class CreateSchoolForm(ModelForm):
     class Meta:

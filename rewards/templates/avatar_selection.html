@@ -1,0 +1,35 @@
+<!-- avatar_selection.html -->
+<form method="POST">
+    {% csrf_token %}
+
+    <!-- Animal Selection -->
+    <label for="animal">Select Animal:</label>
+    <select id="animal" name="animal">
+        {% for animal in animals %}
+            <option value="{{ animal.id }}" {% if avatar.animal.id == animal.id %} selected {% endif %}>
+                {{ animal.name }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <!-- Background Selection -->
+    <label for="background">Select Background:</label>
+    <select id="background" name="background">
+        {% for background in backgrounds %}
+            <option value="{{ background.id }}" {% if avatar.background.id == background.id %} selected {% endif %}>
+                {{ background.name }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <button type="submit">Save</button>
+</form>
+
+<h3>Current Avatar:</h3>
+<svg width="200" height="200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <image href="{{ avatar.background.image.url }}" width="200" height="200" />
+
+  <!-- Animal -->
+  <image href="{{ avatar.animal.image.url }}" width="200" height="200" />
+</svg>

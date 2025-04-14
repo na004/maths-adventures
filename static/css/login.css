@@ -1,0 +1,92 @@
+body {
+    font-family: 'Fredoka', sans-serif;
+    background-color: white;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    display: flex;
+    border-radius: 16px;
+    overflow: hidden;
+    margin: 20px ;
+    padding: 20px;
+}
+
+.logo {
+    background-color: #607e22;
+    color: white;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+}
+
+.choose {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex: 1;
+}
+
+.choose, .logo {
+    width: 50%;
+}
+
+h2, h3 {
+    color: #4a6317;
+    margin-bottom: 10px;
+}
+
+h2 {
+    margin-left: 40px;
+    font-size: 30px;
+}
+
+input, select, textarea {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid black;
+    font-size: 16px;
+    width: 100%;
+    margin-bottom: 8px;
+    margin-top: 8px;
+}
+
+button, a.button-link {
+    background-color: #83ac31;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-family: Fredoka, sans-serif;
+    font-size: 16px;
+}
+
+button:hover, a.button-link:hover {
+    background-color: #4a6317;
+}
+
+#messages {
+    color: black;
+}
+
+a {
+    color: #000000;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.back-to-login {
+    margin-left: 40px;
+}

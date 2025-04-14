@@ -7,29 +7,25 @@ from django.contrib.auth.models import AbstractUser
 from django.db import models
 
 class CustomUser(AbstractUser):
-    role = models.CharField(max_length=30, choices=[
-        ("student", "Student"),
-        ("teacher", "Teacher"),
-        ("parent", "Parent"),
-        ("school_admin", "School Admin"),
-        ("admin", "Admin"),
-    ])
-
+    role = models.CharField(max_length=20, blank=True, null=True)
     def __str__(self):
         return self.username
 
 
 class Teacher(CustomUser):
-    #role = "teacher"
+    role = "teacher"
     teacher_id = models.AutoField(primary_key=True)
     school_id = models.ForeignKey('School', on_delete=models.CASCADE, null = True)
+
+    def save(self, *args, **kwargs):
+        self.role = 'teacher'
+        super().save(*args, **kwargs)
 
     class Meta:
         verbose_name = 'Teacher'
 
-
 class Student(CustomUser):
-    #role = "student"
+    role = "student"
     YEAR_GROUP_CHOICES = [
         ("1", "Year 1"),
         ("2", "Year 2"),
@@ -46,14 +42,22 @@ class Student(CustomUser):
     school_class = models.ForeignKey('SchoolClass', on_delete=models.CASCADE)
     school_id = models.ForeignKey('School', on_delete=models.CASCADE, null=True)
 
+    def save(self, *args, **kwargs):
+        self.role = 'student'
+        super().save(*args, **kwargs)
+
     class Meta:
         verbose_name = 'Student'
 
 
 
 class Parent(CustomUser):
-    #role = "parent"
+    role = "parent"
     parent_id = models.AutoField(primary_key=True)
+
+    def save(self, *args, **kwargs):
+        self.role = 'parent'
+        super().save(*args, **kwargs)
 
     class Meta:
         verbose_name = 'Parent'
@@ -68,16 +72,24 @@ class ParentStudent(models.Model):
 
 
 class SchoolAdmin(CustomUser):
-    #role = "school_admin"
+    role = "school_admin"
     school_admin_id = models.AutoField(primary_key=True)
     school_id = models.ForeignKey('School', on_delete=models.CASCADE, null = True)
+
+    def save(self, *args, **kwargs):
+        self.role = 'school_admin'
+        super().save(*args, **kwargs)
 
     class Meta:
         verbose_name = 'School Admin'
 
 class Admin(CustomUser):
-    #role = "admin"
+    role = "admin"
     admin_id = models.AutoField(primary_key=True)
+
+    def save(self, *args, **kwargs):
+        self.role = 'admin'
+        super().save(*args, **kwargs)
 
     class Meta:
         verbose_name = 'Admin'

@@ -1,0 +1,120 @@
+
+
+
+
+
+/* Profile Page Custom Styles */
+
+
+
+
+.container {
+  background-color: #f7f7f7;
+  border-radius: 10px;
+  padding: 30px;
+  margin-top: 30px;
+}
+
+h2 {
+  font-size: 32px;
+  font-weight: bold;
+  color: #4a6317;
+}
+
+.text-success {
+  color: #4a6317 !important;
+}
+
+.avatar-preview {
+  max-width: 200px;
+  margin: 20px auto;
+  border-radius: 12px;
+  border: 3px solid #4a6317;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.avatar-preview img {
+  max-width: 100%;
+  border-radius: 12px;
+}
+
+.custom-nav-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.custom-nav-tabs .tab-btn {
+  background-color: #ffffff;
+  border: 2px solid #4a6317;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  padding: 10px 20px;
+  transition: background-color 0.3s;
+}
+
+.custom-nav-tabs .tab-btn:hover {
+  background-color: #e6ecd8;
+}
+
+.custom-nav-tabs .tab-btn.active {
+  background-color: #4a6317;
+  color: white;
+}
+
+.card {
+  border-radius: 12px;
+  border: 2px solid #4a6317;
+  background-color: white;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.card img {
+  height: 60px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.card button {
+  font-size: 14px;
+  padding: 5px 10px;
+}
+
+.card .btn-primary {
+  background-color: #4a6317;
+  border-color: #4a6317;
+}
+
+.card .btn-success {
+  background-color: #83ac31;
+  border-color: #83ac31;
+}
+
+.card .btn-primary:hover {
+  background-color: #3a5702;
+}
+
+.card .btn-success:hover {
+  background-color: #4a6317;
+}
+
+.tab-pane {
+  padding: 20px 0;
+}
+
+.card .btn {
+  width: 100%;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+/* Add spacing between form and button */
+.card form {
+  margin-top: 10px;
+}
+
+.card .btn-sm {
+  font-size: 12px;
+}

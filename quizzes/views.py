@@ -211,8 +211,10 @@ def student_attempt_quiz_question(request, quiz_id, question_number):
 
             if is_correct:
                 student.total_points += 5
+                student.net_points += 5
             else:
                 student.total_points += 1
+                student.net_points += 1
             student.save()
 
             return redirect('student_attempt_quiz_question', quiz_id=quiz.quiz_id, question_number=question_number + 1)

@@ -177,8 +177,10 @@ def adaptive_answer_question(request, attempt_id):
 
             if is_correct:
                 student.total_points += 5
+                student.net_points += 5
             else:
                 student.total_points += 1
+                student.net_points += 1
             student.save()
 
             return redirect('adaptive_questions_feedback', attempt_id=attempt_id)

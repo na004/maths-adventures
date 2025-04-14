@@ -1,14 +1,23 @@
+{% load static %}
+{% load crispy_forms_tags %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Choose role</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
 </head>
 <body>
-    <h2>Select Your Role</h2>
-    <a href="{% url 'student_login' %}">I'm a student</a>
-    <a href="{% url 'teacher_login' %}">I'm a teacher</a>
-    <a href="{% url 'school_admin_login' %}">I'm an administrator</a>
-    <a href="{% url 'parent_login' %}">I'm a parent</a>
+    <div class="container">
+        <div class="logo">MathsAdventures</div>
+        <div class="choose">
+            <h2>Select your role to login</h2>
+            <a href="{% url 'student_login' %}" class="button-link">I'm a student</a>
+            <a href="{% url 'teacher_login' %}" class="button-link">I'm a teacher</a>
+            <a href="{% url 'school_admin_login' %}" class="button-link">I'm an administrator</a>
+            <a href="{% url 'parent_login' %}" class="button-link">I'm a parent</a>
+        </div>
+    </div>
 </body>
 </html>
