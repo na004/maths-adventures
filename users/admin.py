@@ -1,9 +1,7 @@
-
-
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 from django.contrib.auth.hashers import make_password
-from .models import CustomUser, Student, Teacher, Parent, SchoolAdmin, Admin, SchoolClass, School
+from .models import CustomUser, Student, Teacher, Parent, SchoolAdmin, SchoolClass, School
 
 class StudentAdmin(UserAdmin):
     model = Student
@@ -16,12 +14,11 @@ class StudentAdmin(UserAdmin):
     )
     verbose_name = 'Student'
 
-    # Override save_model to hash the password before saving
     def save_model(self, request, obj, form, change):
         if not change:
-            obj.set_password(obj.password)  # Hash the password
-        elif obj.password and not obj.password.startswith('pbkdf2_sha256$'):  # Check if the password is plain text
-            obj.password = make_password(obj.password)  # Hash the password
+            obj.set_password(obj.password)
+        elif obj.password and not obj.password.startswith('pbkdf2_sha256$'):
+            obj.password = make_password(obj.password)
         super().save_model(request, obj, form, change)
 
 class TeacherAdmin(UserAdmin):
@@ -35,7 +32,6 @@ class TeacherAdmin(UserAdmin):
     )
     verbose_name = 'Teacher'
 
-    # Override save_model to hash the password before saving
     def save_model(self, request, obj, form, change):
         if obj.password and not obj.password.startswith('pbkdf2_sha256$'):
             obj.password = make_password(obj.password)
@@ -45,12 +41,8 @@ class ParentAdmin(UserAdmin):
     model = Parent
     list_display = ['username']
 
-    add_fieldsets = UserAdmin.add_fieldsets #+ (
-        #('Parent information', {'fields': ('parent_id',)}),
-    #)
-    fieldsets = UserAdmin.fieldsets #+ (
-        #('Parent information', {'fields': ('parent_id',)}),
-    #)
+    add_fieldsets = UserAdmin.add_fieldsets
+    fieldsets = UserAdmin.fieldsets
     verbose_name = 'Parent'
 
     def save_model(self, request, obj, form, change):
@@ -74,27 +66,10 @@ class SchoolAdminAdmin(UserAdmin):
             obj.password = make_password(obj.password)
         super().save_model(request, obj, form, change)
 
-class AdminAdmin(UserAdmin):
-    model = Admin
-    list_display = ['username', 'admin_id']
-    add_fieldsets = UserAdmin.add_fieldsets + (
-        ('Admin information', {'fields': ('admin_id',)}),
-    )
-    fieldsets = UserAdmin.fieldsets + (
-        ('Admin information', {'fields': ('admin_id',)}),
-    )
-    verbose_name = 'Admin'
-
-    def save_model(self, request, obj, form, change):
-        if obj.password and not obj.password.startswith('pbkdf2_sha256$'):
-            obj.password = make_password(obj.password)
-        super().save_model(request, obj, form, change)
-
 admin.site.register(CustomUser)
 admin.site.register(Student, StudentAdmin)
 admin.site.register(Teacher, TeacherAdmin)
 admin.site.register(Parent, ParentAdmin)
 admin.site.register(SchoolAdmin, SchoolAdminAdmin)
-admin.site.register(Admin, AdminAdmin)
 admin.site.register(SchoolClass)
 admin.site.register(School)

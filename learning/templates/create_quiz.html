@@ -1,7 +1,15 @@
-<h2>Create Quiz </h2>
+{% extends 'base_teacher.html' %}
+{% load static %}
 
-<form method="POST" action="{% url 'create_quiz' %}">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Submit</button>
-</form>
+{% block title %}Teacher Dashboard{% endblock %}
+
+{% block content %}
+<h1>Create Quiz</h1>
+<div class="quiz-form-box">
+    <form method="POST" action="{% url 'create_quiz' %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="submit-button">Submit</button>
+    </form>
+</div>
+{% endblock %}

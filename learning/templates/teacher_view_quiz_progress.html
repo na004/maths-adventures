@@ -1,28 +1,65 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Quiz Progress</title>
-</head>
-<body>
-    <h1>Quiz Progress for {{ quiz.quiz_name }}</h1>
-    <p>Total Questions: {{ total_questions }}</p>
-    <table>
+{% extends 'base_teacher.html' %}
+{% load static %}
+
+{% block title %}Class Quiz Progress{% endblock %}
+
+{% block content %}
+<div class="leaderboard">
+    <h1>Quiz - Class Progress</h1>
+    <p><strong>Quiz:</strong> {{ quiz.quiz_name }}</p>
+    <p><strong>Due date:</strong> {{ quiz.due_date }}</p>
+    <p><strong>Class:</strong> {{ quiz.school_class }}</p>
+    <p><strong>Average score:</strong> {{ average_score }}</p>
+
+    <table class="table">
         <thead>
             <tr>
                 <th>Student</th>
-                <th>Completed Questions</th>
-                <th>Correct Questions</th>
+                <th>Finished?</th>
+                <th>On time?</th>
+                <th>Score</th>
+                <th>View details</th>
             </tr>
         </thead>
         <tbody>
             {% for progress in student_progress %}
             <tr>
-                <td>{{ progress.student }}</td>
-                <td>{{ progress.completed_questions }}</td>
-                <td>{{ progress.correct_answers }}</td>
+                <td>{{ progress.name }}</td>
+                <td>
+                    {% if progress.finished %}
+                        <span style="color: #83ac31;">✔</span>
+                    {% else %}
+                        <span style="color: #da1528;">✘</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if quiz.due_date < now.date %}
+                        {% if progress.finished %}
+                            <span style="color: #da1528;">✘</span>
+                        {% else %}
+                            <span style="color: #83ac31;">✔</span>
+                        {% endif %}
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+                <td>
+                    {% if progress.finished %}
+                        {{ progress.score }}
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+                <td>
+                    {% if progress.finished %}
+                        <a href="{% url 'teacher_view_student_quiz_progress' quiz_id=quiz.quiz_id student_id=progress.student_id %}">View Answers</a>
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
             </tr>
             {% endfor %}
         </tbody>
     </table>
-</body>
-</html>
+</div>
+{% endblock %}

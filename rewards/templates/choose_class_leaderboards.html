@@ -1,10 +1,26 @@
-<p>Choose class</p>
-<ul>
-    {% for school_class in classes %}
-    <li>
-        <a href="{% url 'view_class_leaderboard' school_class.school_class_id %}">
-            {{ school_class.class_name }}
-        </a>
-    </li>
-    {% endfor %}
-</ul>
+
+{% extends 'base_teacher.html' %}
+{% load static %}
+
+{% block title %}View Class Progress{% endblock %}
+
+{% block content %}
+<h1>Class Leaderboards</h1>
+<div class="classes-wrapper">
+    <div class="dashboard-boxes">
+        <div class="dashboard-box">
+            <h2>Your Classes</h2>
+            <div class="class-list">
+                {% for school_class in classes %}
+                    <a class="class-item" href="{% url 'view_class_leaderboard' school_class.school_class_id %}">
+                        {{ school_class.class_name }}
+                    </a>
+                {% empty %}
+                    <p>No classes found.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

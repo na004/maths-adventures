@@ -4,7 +4,7 @@
 {% block title %}Student Progress{% endblock %}
 
 {% block content %}
-<div class="leaderboard">  {# This class gives us the clean white box look #}
+<div class="leaderboard">
     <h1>Student Progress</h1>
     {% for topic_name, subtopics in topic_groups.items %}
         <details class="mb-4 border border-dark rounded-3 p-3 bg-light">
@@ -14,7 +14,7 @@
             <div class="mt-3">
                 {% for subtopic in subtopics %}
                     <div class="mb-3">
-                        <p class="mb-1">{{ subtopic.name }} (Year {{ subtopic.year }}): {{ subtopic.score }}%</p>
+                        <p class="mb-1">{{ subtopic.name }} (Year {{ subtopic.year }})</p>
                         <div class="progress">
                             <div class="progress-bar"
                                  role="progressbar"

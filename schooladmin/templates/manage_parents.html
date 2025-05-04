@@ -16,6 +16,7 @@
                     <tr>
                         <th>Parent Name</th>
                         <th>Email</th>
+                        <th></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -23,6 +24,9 @@
                         <tr>
                             <td>{{ parent.first_name }} {{ parent.last_name }}</td>
                             <td>{{ parent.email }}</td>
+                            <td>
+                                <a href="{% url 'view_parent' parent.parent_id %}">View</a>
+                            </td>
                         </tr>
                     {% empty %}
                         <tr>

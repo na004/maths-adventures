@@ -1,16 +1,3 @@
-/*
-.student-topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: #4a6317;
-    padding: 5px 8px;
-    border: 2px solid #000000;
-    box-sizing: border-box;
-    font-family: 'Fredoka', sans-serif;
-    border-radius: 10px;
-    margin: 10px 20px;
-}*/
 
 .student-topbar {
     display: flex;
@@ -21,12 +8,12 @@
     border: 2px solid #000000;
     font-family: 'Fredoka', sans-serif;
     border-radius: 12px;
-    margin: 20px auto;
+    margin: 10px auto;
     max-width: 1200px;
 }
 
 .progress-bar {
-  background-color: #4a6317; /* darker green fill */
+  background-color: #4a6317;
 }
 
 
@@ -74,22 +61,7 @@
     background-color: #E6ECD8FF;
 }
 
-/*
-body {
-background-color: #a9c374;
-    background-color: #83ac31;
-    background-size: cover;
-    background-repeat: no-repeat;
-    font-family: 'Fredoka', sans-serif;
-    color: #4a6317;
-    padding-top: 10px;
-    margin: 0;
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-}
-*/
+
 body {
   background-color: #83ac31;
   background-size: cover;
@@ -149,15 +121,15 @@ h2 {
   height: 30px;
   border-radius: 15px;
   display: flex;
-  align-items: center;  /* Center the text vertically */
-  justify-content: center; /* Center the text horizontally */
-  color: white; /* Make the text white */
+  align-items: center;
+  justify-content: center;
+  color: white;
   font-weight: bold;
 }
 
 .progress {
-  background-color: #f1f1f1; /* Light grey background */
-  border-radius: 15px; /* Round the corners of the container */
+  background-color: #f1f1f1;
+  border-radius: 15px;
 }
 
 .progress-bar-container {
@@ -194,9 +166,9 @@ h2 {
 }
 
 .table {
-    width: 70%;
+    width: 90%;
     margin: 10px;
-    font-size: 24px;
+    font-size: 20px;
 }
 
 .table th {
@@ -206,6 +178,23 @@ h2 {
     padding: 10px 0;
 }
 
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+tr:hover {
+    background-color: #f1f1f1;
+
+}
+
+.result-correct {
+    color: #83ac31;
+}
+
+.result-incorrect {
+    color: #da1528;
+}
 
 .progress-summary{
     width: 90%;
@@ -225,7 +214,6 @@ h3 {
   color: #000000;
 }
 
-/* Avatar Preview */
 .avatar-preview {
   position: relative;
   width: 100%;
@@ -259,7 +247,6 @@ h3 {
   pointer-events: none;
 }
 
-/* Nav Tabs */
 .nav-tabs .nav-link {
   color: #4a6317;
   font-weight: 500;
@@ -270,7 +257,6 @@ h3 {
   color: #ffffff;
 }
 
-/* Buttons */
 .btn-primary {
   background-color: #4a6317;
   border-color: #4a6317;
@@ -291,7 +277,6 @@ h3 {
   border-color: #4a6317;
 }
 
-/* Cards */
 .card {
   border-radius: 12px;
   border: 2px solid #000000;
@@ -306,4 +291,261 @@ h3 {
 button.btn-sm {
   font-size: 0.8rem;
   border-radius: 20px;
+}
+
+form {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 18px;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 500px;
+    width: 100%;
+}
+
+label {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    display: inline-block;
+}
+
+select {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 18px;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+#yearFilters {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 18px;
+    margin-top: 20px;
+    text-align: center;
+}
+
+#yearFilters h3 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+#yearFilters button {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 18px;
+    background: #638819;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 15px;
+    margin: 5px;
+    cursor: pointer;
+}
+
+#yearFilters button:hover {
+    background: #4a6317;
+}
+
+#subtopics {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 18px;
+    margin-top: 20px;
+
+}
+
+#subtopics label {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 18px;
+    display: block;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    background: #f1f1f1;
+}
+
+#subtopics label:hover {
+    background: #e1e1e1;
+}
+
+button[type="submit"] {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 18px;
+    width: 100%;
+    background: #6e9422;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button[type="submit"]:hover {
+    background: #4a6317;
+}
+
+.center-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 80vh;
+}
+
+.quiz-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    max-width: 800px;
+}
+
+.quiz-item {
+    background: white;
+    margin-bottom: 15px;
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.quiz-item:hover {
+    background: #ecf4ec;
+}
+
+.quiz-item strong {
+    font-size: 1.2rem;
+    color:  #6e9422;
+}
+
+.quiz-item span {
+    color: #4a6317;
+    font-size: 0.9rem;
+}
+
+.quiz-item button {
+    background-color:  #6e9422;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.quiz-item button:hover {
+    background-color: #4a6317;
+}
+
+.no-quizzes {
+    text-align: center;
+    font-size: 1.2rem;
+    color: black;
+    margin-top: 20px;
+}
+
+.dashboard-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    text-decoration: none;
+    color: white;
+    background-color: #1d3557;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.dashboard-btn:hover {
+    background-color: #6e9422;
+}
+
+.quiz-item a {
+    text-decoration: none;
+    color: #6e9422;
+    font-weight: bold;
+    margin-top: 10px;
+    display: block;
+}
+
+.quiz-item a:hover {
+    color: #4a6317;
+}
+
+.start-quiz-button {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 18px;
+    width: 100%;
+    background: #6e9422;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 5px;
+    margin: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    display: block;
+}
+
+.start-quiz-button:hover {
+    background: #4a6317;
+}
+
+.quiz-item form {
+    margin: 0;
+    padding: 0;
+}
+
+
+.quiz-container {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    margin: 30px auto;
+}
+
+.quiz-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.question-info {
+    font-size: 16px;
+    color: #4a6317;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.question-text {
+    font-size: 22px;
+    color: #83ac31;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.quiz-container button[type="submit"] {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 16px;
+    background: #83ac31;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    width: 100%;
+}
+
+.quiz-container button[type="submit"]:hover {
+    background: #4a6317;
 }

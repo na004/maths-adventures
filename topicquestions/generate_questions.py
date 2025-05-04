@@ -5,12 +5,9 @@ from fractions import Fraction
 
 class QuestionManager:
     def __init__(self, subtopic):
-        print(f"Initializing QuestionManager {subtopic}")  # Debugging
         self.subtopic = subtopic
 
     def get_question(self):
-        print(f"Subtopic: {self.subtopic}")  # Debugging print
-
         if self.subtopic == "NumeralsToWords":
             question, correct_answer = numerals_and_words()
 
@@ -197,12 +194,6 @@ class QuestionManager:
         else:
             raise ValueError("Invalid topic")
         return question, correct_answer
-
-    def validate_answer(self, user_answer, correct_answer):
-        try:
-            return float(user_answer) == float(correct_answer)
-        except ValueError:#if string
-            return str(user_answer).strip().lower() == str(correct_answer).strip().lower()
 
 
 def numerals_and_words():
@@ -690,9 +681,9 @@ def decimal_division():
     return question, correct_answer
 
 def fraction_of_number():
-    fractions = [(1, 2), (1, 4), (1, 3), (3, 4)]
+    fractions = [(1, 2), (1, 4), (1, 3)]
     fraction = random.choice(fractions)
-    num = random.randint(1, 50) * fraction[1]
+    num = random.randint(1, 10) * fraction[1]
     question = f"What is {fraction[0]}/{fraction[1]} of {num}?"
     correct_answer = (fraction[0] * num) // fraction[1]
     return question, correct_answer

@@ -1,24 +1,78 @@
+html {
+  background-color: #83ac31;
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+    font-family: 'Fredoka', sans-serif;
+}
 
 
+.student-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #4a6317;
+  padding: 5px 15px;
+  border: 2px solid #000000;
+  font-family: 'Fredoka', sans-serif;
+  border-radius: 12px;
+  margin: 10px auto;
+  max-width: 1200px;
+}
 
+.back-button {
+  font-weight: bold;
+  font-size: 18px;
+  text-decoration: none;
+  color: #000;
+  border: 2px solid #000;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background-color: #ffffff;
+}
 
+.back-button:hover {
+  background-color: #e3efe3;
+}
 
-/* Profile Page Custom Styles */
+.nav-tabs {
+  display: flex;
+  gap: 20px;
+}
 
+.nav-tabs a {
+  font-weight: bold;
+  font-size: 18px;
+  text-decoration: none;
+  color: #000;
+  border: 2px solid #000;
+  padding: 12px 12px;
+  background-color: #ffffff;
+  display: inline-block;
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
 
-
-
-.container {
-  background-color: #f7f7f7;
-  border-radius: 10px;
-  padding: 30px;
-  margin-top: 30px;
+.nav-tabs a:hover {
+  background-color: #E6ECD8FF;
 }
 
 h2 {
-  font-size: 32px;
+  font-size: 36px;
   font-weight: bold;
   color: #4a6317;
+  text-align: center;
+}
+
+p {
+    font-size: 18px;
+    color: black;
+    text-align: center;
 }
 
 .text-success {
@@ -26,95 +80,165 @@ h2 {
 }
 
 .avatar-preview {
-  max-width: 200px;
-  margin: 20px auto;
-  border-radius: 12px;
-  border: 3px solid #4a6317;
-  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 16 / 9;
+  border: 2px solid #000;
+  overflow: hidden;
+  margin: 0 auto 30px;
 }
 
-.avatar-preview img {
-  max-width: 100%;
-  border-radius: 12px;
+.avatar-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
 }
 
-.custom-nav-tabs {
-  display: flex;
-  justify-content: center;
-  gap: 15px;
-  margin-top: 20px;
+.background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
 }
 
-.custom-nav-tabs .tab-btn {
-  background-color: #ffffff;
-  border: 2px solid #4a6317;
-  border-radius: 8px;
-  font-size: 16px;
+.animal {
+  position: absolute;
+  top: 65%;
+  left: 50%;
+  width: 35%;
+  height: auto;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.nav-tabs .nav-link {
+  color: #4a6317;
   font-weight: bold;
+  background-color: #ffffff;
+  border: none;
+  border-radius: 12px 12px 0 0;
+  margin: 0 10px;
   padding: 10px 20px;
-  transition: background-color 0.3s;
+  justify-content: center;
 }
 
-.custom-nav-tabs .tab-btn:hover {
-  background-color: #e6ecd8;
-}
-
-.custom-nav-tabs .tab-btn.active {
+.nav-tabs .nav-link.active {
   background-color: #4a6317;
-  color: white;
+  color: #ffffff;
+}
+
+.nav-tabs .nav-link:hover {
+  background-color: #E6ECD8FF;
+  color: black;
+}
+
+.tab-content {
+  background-color: #ffffff;
+  padding: 20px 10px;
+  border-radius: 0 0 12px 12px;
+  border-top: 2px solid #4a6317;
 }
 
 .card {
-  border-radius: 12px;
-  border: 2px solid #4a6317;
+  border-radius: 16px;
+  border: 2px solid black;
   background-color: white;
-  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+  width: 120px;
+}
+
+.card:hover {
+  transform: translateY(-4px);
 }
 
 .card img {
   height: 60px;
   object-fit: contain;
   border-radius: 8px;
+  margin-bottom: 10px;
 }
 
-.card button {
-  font-size: 14px;
-  padding: 5px 10px;
+.card form {
+  margin-top: 10px;
+}
+
+.card .btn {
+  width: 100%;
+  border-radius: 10px;
+  font-size: 13px;
+  padding: 6px 10px;
 }
 
 .card .btn-primary {
   background-color: #4a6317;
   border-color: #4a6317;
+  color: white;
+}
+
+.card .btn-primary:hover {
+  background-color: #3a5702;
+  border-color: #3a5702;
 }
 
 .card .btn-success {
   background-color: #83ac31;
   border-color: #83ac31;
-}
-
-.card .btn-primary:hover {
-  background-color: #3a5702;
+  color: white;
 }
 
 .card .btn-success:hover {
   background-color: #4a6317;
+  border-color: #4a6317;
 }
 
-.tab-pane {
-  padding: 20px 0;
+.student-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
 }
 
-.card .btn {
-  width: 100%;
-  border-radius: 8px;
-  font-weight: bold;
+.font-wrapper {
+  font-family: 'Fredoka', sans-serif;
+  background-color: #83ac31;
+  min-height: 100vh;
+  padding-bottom: 50px;
 }
 
-/* Add spacing between form and button */
-.card form {
-  margin-top: 10px;
+#avatarTabs {
+  display: flex;
+  justify-content: center;
 }
 
-.card .btn-sm {
-  font-size: 12px;
+.animals-tab-pane {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.animals-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.backgrounds-tab-pane {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.backgrounds-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
 }

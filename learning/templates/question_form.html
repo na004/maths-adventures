@@ -1,147 +1,49 @@
-<!-- choose subtopics for questions  -->
 {% extends 'base_student.html' %}
 
-{% block title %}Student Dashboard{% endblock %}
-{% block page_title %}Student Dashboard{% endblock %}
+{% block title %}Select Questions{% endblock %}
 
 {% block content %}
+<div class="center-wrapper">
+<h1>Select Questions</h1>
+<form method="POST" action="{% url 'generate_question' %}">
+    {% csrf_token %}
+    <div class="subtopic-box">
+    <label for="topicSelect">Choose a Topic:</label>
+    <select id="topicSelect" onchange="updateSubtopics()">
+        <option value="" disabled selected>Select a topic</option>
+        <option value="Rounding">Rounding</option>
+        <option value="Roman Numerals">Roman Numerals</option>
+        <option value="Addition and Subtraction">Addition and Subtraction</option>
+        <option value="Multiplication and Division">Multiplication and Division</option>
+        <option value="Fractions, Decimals and Percentages">Fractions, Decimals and Percentages</option>
+    </select>
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Select Subtopics</title>
-        <link href="https://fonts.googleapis.com/css2?family=Fredoka&display=swap" rel="stylesheet"><style>
-        body {
-            font-family: 'Fredoka', sans-serif;
-            font-size: 18px;
-            margin: 0;
-            padding: 0;
-            background:#83ac31;
-            color: #4a6317;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-direction: column;
-            min-height: 100vh;
-        }
+    <div id="yearFilters" style="display: none;">
+        <h3>Filter Subtopics by Year:</h3>
+        <button type="button" onclick="filterByYear(1)">Year 1</button>
+        <button type="button" onclick="filterByYear(2)">Year 2</button>
+        <button type="button" onclick="filterByYear(3)">Year 3</button>
+        <button type="button" onclick="filterByYear(4)">Year 4</button>
+        <button type="button" onclick="filterByYear(5)">Year 5</button>
+        <button type="button" onclick="filterByYear(6)">Year 6</button>
+    </div>
 
-        h1 {
-            font-family: 'Fredoka', sans-serif;
-            font-size: 30px;
-            text-align: center;
-            color: #ffffff;
-            margin-bottom: 20px;
-        }
+    <h3>Subtopics:</h3>
+    <div id="subtopics"></div>
 
-        h3{
-            font-family: 'Fredoka', sans-serif;
-            font-size: 18px;
-        }
+    <button type="submit">Submit</button>
+    </div>
+</form>
+</div>
+{% endblock %}
 
-        form {
-            font-family: 'Fredoka', sans-serif;
-            font-size: 18px;
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            max-width: 500px;
-            width: 100%;
-        }
+{% block extra_scripts %}
+<script>
+    function updateSubtopics() {
+        const topic = document.getElementById("topicSelect").value;
+        const subtopicDiv = document.getElementById("subtopics");
 
-        label {
-            font-family: 'Fredoka', sans-serif;
-            font-size: 18px;
-            font-weight: 600;
-            margin-bottom: 10px;
-            display: inline-block;
-        }
-
-        select {
-            font-family: 'Fredoka', sans-serif;
-            font-size: 18px;
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            margin-bottom: 20px;
-        }
-
-        #yearFilters {
-            font-family: 'Fredoka', sans-serif;
-            font-size: 18px;
-            margin-top: 20px;
-            text-align: center;
-        }
-
-        #yearFilters h3 {
-            font-family: 'Fredoka', sans-serif;
-            font-size: 18px;
-            margin-bottom: 10px;
-        }
-
-        #yearFilters button {
-            font-family: 'Fredoka', sans-serif;
-            font-size: 18px;
-            background: #638819;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            padding: 10px 15px;
-            margin: 5px;
-            cursor: pointer;
-        }
-
-        #yearFilters button:hover {
-            background: #4a6317;
-        }
-
-        #subtopics {
-            font-family: 'Fredoka', sans-serif;
-            font-size: 18px;
-            margin-top: 20px;
-
-        }
-
-        #subtopics label {
-            font-family: 'Fredoka', sans-serif;
-            font-size: 18px;
-            display: block;
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            margin-bottom: 10px;
-            background: #f1f1f1;
-        }
-
-        #subtopics label:hover {
-            background: #e1e1e1;
-        }
-
-        button[type="submit"] {
-            font-family: 'Fredoka', sans-serif;
-            font-size: 18px;
-            width: 100%;
-            background: #6e9422;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            padding: 15px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        button[type="submit"]:hover {
-            background: #4a6317;
-        }
-    </style>
-    <script>
-        function updateSubtopics() {
-            const topic = document.getElementById("topicSelect").value;
-            const subtopicDiv = document.getElementById("subtopics");
-
-            const subtopicsData = {
+        const subtopicsData = {
               "Rounding": [
                 {
                   "name": "RoundTo10",
@@ -564,72 +466,36 @@
               ]
             }
 
-            subtopicDiv.innerHTML = "";
+        subtopicDiv.innerHTML = "";
 
-            if (topic in subtopicsData) {
-                subtopicsData[topic].forEach(subtopic => {
-                    const checkbox = document.createElement("input");
-                    checkbox.type = "checkbox";
-                    checkbox.name = "subtopics";
-                    checkbox.value = subtopic.name;
-                    checkbox.dataset.year = subtopic.year;
+        if (topic in subtopicsData) {
+            subtopicsData[topic].forEach(subtopic => {
+                const checkbox = document.createElement("input");
+                checkbox.type = "checkbox";
+                checkbox.name = "subtopics";
+                checkbox.value = subtopic.name;
+                checkbox.dataset.year = subtopic.year;
 
-                    const label = document.createElement("label");
-                    label.textContent = `${subtopic.subtopic_description} (Year ${subtopic.year})`;
-                    label.prepend(checkbox);
+                const label = document.createElement("label");
+                label.textContent = `${subtopic.subtopic_description} (Year ${subtopic.year})`;
+                label.prepend(checkbox);
+                label.style.display = 'block';
+                label.style.marginBottom = '10px';
 
-                    subtopicDiv.appendChild(label);
-                });
-
-                document.getElementById("yearFilters").style.display = "block";
-            } else {
-                document.getElementById("yearFilters").style.display = "none";
-            }
-        }
-
-        function filterByYear(year) {
-            const checkboxes = document.querySelectorAll("#subtopics input[type='checkbox']");
-            checkboxes.forEach(checkbox => {
-                if (parseInt(checkbox.dataset.year) === year) {
-                    checkbox.checked = true;
-                }
+                subtopicDiv.appendChild(label);
             });
+
+            document.getElementById("yearFilters").style.display = "block";
+        } else {
+            document.getElementById("yearFilters").style.display = "none";
         }
-    </script>
-</head>
-<body>
-    <h1>Select Questions</h1>
-    <form method="POST" action="{% url 'generate_question' %}">
-        {% csrf_token %}
-        <label for="topicSelect">Choose a Topic:</label>
-        <select id="topicSelect" onchange="updateSubtopics()">
-            <option value="" disabled selected>Select a topic</option>
-            <option value="Rounding">Rounding</option>
-            <option value="Roman Numerals">Roman Numerals</option>
-            <option value="Addition and Subtraction">Addition and Subtraction</option>
-            <option value="Multiplication and Division">Multiplication and Division</option>
-            <option value="Fractions, Decimals and Percentages">Fractions, Decimals and Percentages</option>
-        </select>
+    }
 
-        <div id="yearFilters" style="display: none;">
-            <h3>Filter Subtopics by Year:</h3>
-            <button type="button" onclick="filterByYear(1)">Year 1</button>
-            <button type="button" onclick="filterByYear(2)">Year 2</button>
-            <button type="button" onclick="filterByYear(3)">Year 3</button>
-            <button type="button" onclick="filterByYear(4)">Year 4</button>
-            <button type="button" onclick="filterByYear(5)">Year 5</button>
-            <button type="button" onclick="filterByYear(6)">Year 6</button>
-        </div>
-
-        <h3>Subtopics:</h3>
-        <div id="subtopics">
-
-        </div>
-
-
-        <button type="submit">Submit</button>
-    </form>
-</body>
-</html>
-
+    function filterByYear(year) {
+        const checkboxes = document.querySelectorAll("#subtopics input[type='checkbox']");
+        checkboxes.forEach(checkbox => {
+            checkbox.checked = parseInt(checkbox.dataset.year) === year;
+        });
+    }
+</script>
 {% endblock %}

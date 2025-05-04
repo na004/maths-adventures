@@ -1,0 +1,49 @@
+{% extends 'base_teacher.html' %}
+{% load static %}
+
+{% block title %}Student Quiz Progress{% endblock %}
+
+{% block content %}
+<div class="leaderboard">
+    <h1>Student Quiz Progress</h1>
+    <p><strong>Name: </strong>{{ quiz.quiz_name }}</p>
+    <p><strong>Due date: </strong>{{ quiz.due_date }}</p>
+    <p><strong>Class: </strong>{{ quiz.school_class }}</p>
+    <p><strong>Student: </strong>{{ student.first_name }}</p>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Question No.</th>
+                <th>Correct?</th>
+                <th>Question</th>
+                <th>Student answer</th>
+                <th>Correct answer</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for prog in student_progress %}
+            <tr>
+                <td>{{ prog.question_number }}</td>
+                <td>
+                    {% if prog.is_correct %}
+                        <span style="color: #83ac31;">✔</span>
+                    {% else %}
+                        <span style="color: #da1528;">✘</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {{ prog.filled_question }}
+                </td>
+                <td>
+                    {{ prog.user_answer }}
+                </td>
+                <td>
+                    {{ prog.correct_answer }}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

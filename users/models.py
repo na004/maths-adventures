@@ -39,17 +39,14 @@ class Student(CustomUser):
     year_group = models.CharField(max_length=1, choices=YEAR_GROUP_CHOICES)
     total_points = models.IntegerField(default=0)
     net_points = models.IntegerField(default=0)
-    school_class = models.ForeignKey('SchoolClass', on_delete=models.CASCADE)
-    school_id = models.ForeignKey('School', on_delete=models.CASCADE, null=True)
-
+    school_class = models.ForeignKey('SchoolClass', on_delete=models.PROTECT)
+    school_id = models.ForeignKey('School', on_delete=models.CASCADE)
     def save(self, *args, **kwargs):
         self.role = 'student'
         super().save(*args, **kwargs)
 
     class Meta:
         verbose_name = 'Student'
-
-
 
 class Parent(CustomUser):
     role = "parent"
@@ -83,17 +80,6 @@ class SchoolAdmin(CustomUser):
     class Meta:
         verbose_name = 'School Admin'
 
-class Admin(CustomUser):
-    role = "admin"
-    admin_id = models.AutoField(primary_key=True)
-
-    def save(self, *args, **kwargs):
-        self.role = 'admin'
-        super().save(*args, **kwargs)
-
-    class Meta:
-        verbose_name = 'Admin'
-
 class SchoolClass(models.Model):
     school_class_id = models.AutoField(primary_key=True)
     class_name = models.CharField(max_length=30)
@@ -108,7 +94,7 @@ class SchoolClass(models.Model):
 class ClassTeacher(models.Model):
     class_teacher_id = models.AutoField(primary_key=True)
     teacher_id = models.ForeignKey('Teacher', on_delete=models.CASCADE, null=True)
-    school_class_id = models.ForeignKey('SchoolClass', on_delete=models.CASCADE, null=True)
+    school_class_id = models.ForeignKey('SchoolClass', on_delete=models.CASCADE, null=True, blank=True)
 
     class Meta:
         verbose_name = 'Class Teacher'

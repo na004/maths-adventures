@@ -1,0 +1,53 @@
+{% extends 'base_parent.html' %}
+{% load static %}
+
+{% block title %}{{ student.first_name }}'s Progress{% endblock %}
+{% block page_title %}{{ student.first_name }}'s Progress{% endblock %}
+{% block content %}
+<div class="dashboard-boxes">
+  <div class="dashboard-box">
+    <h2>Progress</h2>
+    <p><strong>{{ student.first_name }}</strong></p>
+    <p>Year {{ student.year_group }} &nbsp; | &nbsp; Class: {{ student.school_class.class_name }}</p>
+
+    <div class="progress-section">
+      <h3>Student Strengths</h3>
+      {% if best_subtopics %}
+        {% for subtopic in best_subtopics %}
+          <div class="subtopic-entry strength">
+            <p>{{ subtopic.subtopic_description }} (Year {{ subtopic.year_group }})</p>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p>No data yet</p>
+      {% endif %}
+    </div>
+
+    <div class="progress-section">
+      <h3 style=" color: #da1528">Areas to Work On</h3>
+      {% if worst_subtopics %}
+        {% for subtopic in worst_subtopics %}
+          <div class="subtopic-entry weakness">
+            <p>{{ subtopic.subtopic_description }} (Year {{ subtopic.year_group }})</p>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p>No data yet</p>
+      {% endif %}
+    </div>
+
+
+    <p class="progress-text">Choose how you'd like to view {{ student.first_name }}'s progress:</p>
+    <div class="student-list">
+      <div class="student-item">
+        <span>Topics Overview</span>
+        <a class="view-button" href="{% url 'parent_topic_progress' student.id %}">View Heatmap</a>
+      </div>
+      <div class="student-item">
+        <span>By Subtopic</span>
+        <a class="view-button" href="{% url 'parent_subtopic_progress' student.id %}">View Progress</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

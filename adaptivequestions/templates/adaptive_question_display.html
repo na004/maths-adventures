@@ -1,6 +1,90 @@
-<h3>{{ question }}</h3>
-<form method="POST">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Submit</button>
-</form>
+
+<!-- used to display a question and accept an answer from the user -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Question</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka&display=swap" rel="stylesheet"><style>
+
+        body {
+            background: #83ac31;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .question-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+        }
+
+        h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 25px;
+            color: #4a6317;
+        }
+
+
+        .question-text {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 25px;
+            color: #83ac31;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 18px;
+            width: 100%;
+            padding: 5px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 15px;
+            background: #83ac31;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #4a6317;
+        }
+        p {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 18px;
+            color: #4a6317;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="question-container">
+
+    <form method="POST" action="{% url 'adaptive_answer_question' question_attempt_id %}">
+        <h2 >Question:</h2>
+        <h2 class="question-text">{{ question }}</h2>
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Submit Answer</button>
+    </form>
+
+</div>
+
+</body>
+</html>
+

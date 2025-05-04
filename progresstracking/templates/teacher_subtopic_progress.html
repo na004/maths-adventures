@@ -1,0 +1,32 @@
+{% extends 'base_teacher.html' %}
+{% load static %}
+
+{% block title %}Teacher View Progress{% endblock %}
+
+{% block content %}
+<div class="leaderboard">
+    <h1>{{ school_class.class_name }} : Class Progress</h1>
+    {% for topic_name, subtopics in topic_groups.items %}
+        <details>
+            <summary class="progress-summary">
+                {{ topic_name }}
+            </summary>
+            <div class="mt-3">
+                {% for subtopic in subtopics %}
+                    <div class="mb-3">
+                        <p class="mb-1">{{ subtopic.name }} (Year {{ subtopic.year }})</p>
+                        <div class="progress">
+                            <div class="progress-bar"
+                                 role="progressbar"
+                                 style="width: {{ subtopic.score }}%; background-color: #83ac31;"
+                                 aria-valuenow="{{ subtopic.score }}" aria-valuemin="0" aria-valuemax="100">
+                                {{ subtopic.score }}%
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </details>
+    {% endfor %}
+</div>
+{% endblock %}

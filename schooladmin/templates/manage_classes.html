@@ -27,7 +27,7 @@
                     {% for school_class in classes %}
                         <tr>
                             <td>
-                                <a href="{% url 'edit_class' school_class.school_class_id %}">Edit</a>
+                                <a href="{% url 'edit_class' school_class.school_class_id %}">View/Edit</a>
                                 <a href="{% url 'delete_class' school_class.school_class_id %}">Delete</a>
                             </td>
                             <td>{{ school_class.class_name }}</td>

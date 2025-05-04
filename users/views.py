@@ -1,37 +1,8 @@
 
-
-from django.shortcuts import render
-
-# Create your views here.
-from django.shortcuts import render, redirect
-from django.contrib.auth import authenticate, login
-from django.contrib import messages
-
-# Create your views here.
 from django.contrib.auth import authenticate, login
 from django.shortcuts import render, redirect
 from django.contrib.auth.forms import AuthenticationForm
-from users.models import Student
-from django.contrib.auth.forms import UserCreationForm
-from django.urls import reverse_lazy
-from django.views.generic import CreateView
-from django.views.generic.base import View
-
-from . import forms
 from .forms import  CreateSchoolAdminForm, CreateSchoolForm
-
-from csv import DictReader
-from io import TextIOWrapper
-
-
-from django.template.loader import get_template
-from django.core.mail import EmailMultiAlternatives
-from .models import SchoolAdmin, School
-
-from django.urls import reverse_lazy
-from django.contrib.auth.views import PasswordResetView
-from django.contrib.messages.views import SuccessMessageMixin
-
 from django.contrib import messages
 
 def choose_role(request):
@@ -49,7 +20,6 @@ def school_admin_login(request):
 def parent_login(request):
     return custom_login(request, 'parent')
 
-###### change login return render
 def custom_login(request, role):
     if request.method == 'POST':
         form = AuthenticationForm(request, data=request.POST)
@@ -59,7 +29,7 @@ def custom_login(request, role):
             user = authenticate(username=username, password=password)
 
             if user is not None:
-                # 🔐 Role validation based on role string
+                # Role validation based on role string
                 role_valid = (
                     (role == 'student' and hasattr(user, 'student')) or
                     (role == 'teacher' and hasattr(user, 'teacher')) or
@@ -83,7 +53,6 @@ def custom_login(request, role):
     else:
         form = AuthenticationForm()
     return render(request, f'{role}_login.html', {'form': form})
-
 
 def register_page(request):
     school_admin_form = CreateSchoolAdminForm()

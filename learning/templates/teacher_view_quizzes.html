@@ -1,19 +1,56 @@
-<h1>Assigned quizzes</h1>
-{% if quizzes %}
-    <ul>
-        {% for quiz in quizzes %}
-            <li>
-                <ul style="list-style-type: none;">
-                    <strong>{{ quiz.quiz_name }}</strong> (Due: {{ quiz.due_date }})<br>
-                    <a href="{% url 'teacher_view_quiz_progress' quiz_id=quiz.quiz_id %}">
-                    View Progress
-                    </a>
-                </ul>
-            </li>
-        {% endfor %}
-    </ul>
-{% else %}
-    <p>You have not created any quizzes yet.</p>
-{% endif %}
+{% extends 'base_teacher.html' %}
+{% load static %}
 
+{% block title %}Teacher Dashboard{% endblock %}
 
+{% block content %}
+
+<h1>Quizzes</h1>
+<h2>Current Quizzes</h2>
+<div class="dashboard-boxes">
+    <div class="dashboard-box">
+        {% if current_quizzes %}
+            <ul class="quiz-list">
+                {% for quiz in current_quizzes %}
+                    <li class="quiz-item">
+                        <div class="quiz-title"><strong>{{ quiz.quiz_name }}</strong></div>
+                        <div class="quiz-meta">Due: {{ quiz.due_date }}</div>
+                        <div class="quiz-links">
+                            <a href="{% url 'teacher_view_quiz_progress' quiz_id=quiz.quiz_id %}">View Progress</a>
+                            <a href="{% url 'teacher_delete_quiz' quiz_id=quiz.quiz_id %}">Delete Quiz</a>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <div class="no-quizzes">
+                <p>No current quizzes assigned.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<h2>Past Quizzes</h2>
+<div class="dashboard-boxes">
+    <div class="dashboard-box">
+        {% if past_quizzes %}
+            <ul class="quiz-list">
+                {% for quiz in past_quizzes %}
+                    <li class="quiz-item">
+                        <div class="quiz-title"><strong>{{ quiz.quiz_name }}</strong></div>
+                        <div class="quiz-meta">Due: {{ quiz.due_date }}</div>
+                        <div class="quiz-links">
+                            <a href="{% url 'teacher_view_quiz_progress' quiz_id=quiz.quiz_id %}">View Progress</a>
+                            <a href="{% url 'teacher_delete_quiz' quiz_id=quiz.quiz_id %}">Delete Quiz</a>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <div class="no-quizzes">
+                <p>No past quizzes assigned.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

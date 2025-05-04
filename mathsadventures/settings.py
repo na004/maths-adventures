@@ -47,7 +47,6 @@ INSTALLED_APPS = [
     'quizzes',
     'adaptivequestions',
     'progresstracking',
-    'classrooms',
     'rewards',
     'schooladmin'
 ]

@@ -4,98 +4,100 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profile</title>
-    <link rel="stylesheet" href="{% static 'css/student.css' %}">
+    <link rel="stylesheet" href="{% static 'css/profile.css' %}">
     <link href="https://fonts.googleapis.com/css2?family=Nunito&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Fredoka&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 
 <body>
-  <div class="container">
-    <div class="student-topbar">
-      <a href="{% url 'student_dashboard' %}" class="back-button">← Back to Dashboard</a>
-      <div class="nav-tabs">
-        <a href="{% url 'progress_page' %}">Progress</a>
-        <a href="{% url 'class_leaderboard' %}">Leaderboard</a>
-        <a href="{% url 'profile' %}">Profile</a>
-        <a href="{% url 'choose_role' %}">Logout</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="student-wrapper">
-    <div class="main-content">
-      <div class="page-content">
-        <h2 class="mb-4 text-center">Profile</h2>
-        <p class="text-center fs-5 mb-4 text-success" style="color: #4a6317;">
-          You have <strong>{{ coins }}</strong> points left to spend!
-        </p>
-
-        <div class="avatar-preview mx-auto mb-4">
-          {% if current_avatar %}
-            <img src="{{ current_avatar.background.background_image.url }}" class="avatar-layer background" alt="Background">
-            <img src="{{ current_avatar.animal.animal_image.url }}" class="avatar-layer animal" alt="Animal">
-          {% else %}
-            <img src="{% static 'rewards/avatars/background/default.svg' %}" class="avatar-layer background" alt="Background">
-            <img src="{% static 'rewards/avatars/animals/default.svg' %}" class="avatar-layer animal" alt="Animal">
-          {% endif %}
+    <div class="font-wrapper">
+        <div class="container">
+            <div class="student-topbar">
+              <a href="{% url 'student_dashboard' %}" class="back-button">← Back to Dashboard</a>
+              <div class="nav-tabs">
+                <a href="{% url 'progress_page' %}">Progress</a>
+                <a href="{% url 'class_leaderboard' %}">Leaderboard</a>
+                <a href="{% url 'profile' %}">Profile</a>
+                <a href="{% url 'choose_role' %}">Logout</a>
+              </div>
+            </div>
         </div>
 
-        <!-- Tab Nav -->
-        <ul class="nav nav-tabs justify-content-center" id="avatarTabs" role="tablist">
-          <li class="nav-item" role="presentation">
-            <button class="nav-link active" id="animals-tab" data-bs-toggle="tab" data-bs-target="#animals" type="button" role="tab">Animals</button>
-          </li>
-          <li class="nav-item" role="presentation">
-            <button class="nav-link" id="backgrounds-tab" data-bs-toggle="tab" data-bs-target="#backgrounds" type="button" role="tab">Backgrounds</button>
-          </li>
-        </ul>
+        <div class="student-wrapper">
+          <div class="main-content">
+            <div class="page-content">
+              <h2>Profile</h2>
+              <p>
+                You have <strong>{{ coins }}</strong> points left to spend!
+              </p>
 
-        <!-- Tab Content -->
-        <div class="tab-content mt-3">
-          <!-- Animal Tab -->
-          <div class="tab-pane fade show active" id="animals" role="tabpanel">
-            <div class="d-flex flex-wrap gap-3 justify-content-center">
-              {% for animal in all_animals %}
-                <div class="card text-center p-2" style="width: 100px;">
-                  <img src="{{ animal.animal_image.url }}" class="card-img-top" style="height: 50px; object-fit: contain;">
-                  <form method="POST">
-                    {% csrf_token %}
-                    <input type="hidden" name="type" value="animal">
-                    <input type="hidden" name="name" value="{{ animal.animal_name }}">
-                    <button type="submit" class="btn btn-sm {% if animal.animal_name in owned_animals %}btn-success{% else %}btn-primary{% endif %}">
-                      {% if animal.animal_name in owned_animals %}Use{% else %}Buy ({{ animal.price }}){% endif %}
-                    </button>
-                  </form>
-                </div>
-              {% endfor %}
-            </div>
-          </div>
+              <div class="avatar-preview">
+                {% if current_avatar %}
+                  <img src="{{ current_avatar.background.background_image.url }}" class="avatar-layer background" alt="Background">
+                  <img src="{{ current_avatar.animal.animal_image.url }}" class="avatar-layer animal" alt="Animal">
+                {% else %}
+                  <img src="{% static 'rewards/avatars/background/default.svg' %}" class="avatar-layer background" alt="Background">
+                  <img src="{% static 'rewards/avatars/animals/default.svg' %}" class="avatar-layer animal" alt="Animal">
+                {% endif %}
+              </div>
 
-          <!-- Background Tab -->
-          <div class="tab-pane fade" id="backgrounds" role="tabpanel">
-            <div class="d-flex flex-wrap gap-3 justify-content-center">
-              {% for bg in all_backgrounds %}
-                <div class="card text-center p-2" style="width: 100px;">
-                  <img src="{{ bg.background_image.url }}" class="card-img-top" style="height: 50px; object-fit: cover;">
-                  <form method="POST">
-                    {% csrf_token %}
-                    <input type="hidden" name="type" value="background">
-                    <input type="hidden" name="name" value="{{ bg.background_name }}">
-                    <button type="submit" class="btn btn-sm {% if bg.background_name in owned_backgrounds %}btn-success{% else %}btn-primary{% endif %}">
-                      {% if bg.background_name in owned_backgrounds %}Use{% else %}Buy ({{ bg.price }}){% endif %}
-                    </button>
-                  </form>
+              <ul class="nav nav-tabs" id="avatarTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link active" id="animals-tab" data-bs-toggle="tab" data-bs-target="#animals" type="button" role="tab">Animals</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="backgrounds-tab" data-bs-toggle="tab" data-bs-target="#backgrounds" type="button" role="tab">Backgrounds</button>
+                </li>
+              </ul>
+
+              <div class="tab-content mt-3">
+                <div class="tab-pane fade show active animals-tab-pane" id="animals" role="tabpanel">
+                   <div class="animals-container">
+                    {% for animal in all_animals %}
+                      <div class="card text-center p-2" style="width: 100px;">
+                        <img src="{{ animal.animal_image.url }}" class="card-img-top" style="height: 50px; object-fit: contain;">
+                        <form method="POST">
+                          {% csrf_token %}
+                          <input type="hidden" name="type" value="animal">
+                          <input type="hidden" name="name" value="{{ animal.animal_name }}">
+                          <button type="submit" class="btn btn-sm {% if animal.animal_name in owned_animals %}btn-success{% else %}btn-primary{% endif %}">
+                            {% if animal.animal_name in owned_animals %}Use{% else %}Buy ({{ animal.price }}){% endif %}
+                          </button>
+                        </form>
+                      </div>
+                    {% endfor %}
+                  </div>
                 </div>
-              {% endfor %}
+
+                <div class="tab-pane fade backgrounds-tab-pane" id="backgrounds" role="tabpanel">
+                   <div class="backgrounds-container">
+                    {% for bg in all_backgrounds %}
+                      <div class="card text-center p-2" style="width: 100px;">
+                        <img src="{{ bg.background_image.url }}" class="card-img-top" style="height: 50px; object-fit: cover;">
+                        <form method="POST">
+                          {% csrf_token %}
+                          <input type="hidden" name="type" value="background">
+                          <input type="hidden" name="name" value="{{ bg.background_name }}">
+                          <button type="submit" class="btn btn-sm {% if bg.background_name in owned_backgrounds %}btn-success{% else %}btn-primary{% endif %}">
+                            {% if bg.background_name in owned_backgrounds %}Use{% else %}Buy ({{ bg.price }}){% endif %}
+                          </button>
+                        </form>
+                      </div>
+                    {% endfor %}
+                  </div>
+                </div>
+              </div>
+
             </div>
           </div>
         </div>
-      </div>
-    </div>
-  </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    </div>
 </body>
 </html>
+

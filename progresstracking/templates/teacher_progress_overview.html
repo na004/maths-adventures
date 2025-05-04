@@ -1,0 +1,27 @@
+
+{% extends 'base_teacher.html' %}
+{% load static %}
+
+{% block title %}View Class Progress{% endblock %}
+
+{% block content %}
+<h1>View Class Progress</h1>
+<div class="classes-wrapper">
+    <div class="dashboard-boxes">
+        <div class="dashboard-box">
+            <h2>Your Classes</h2>
+            <div class="class-list">
+                {% for school_class in classes %}
+                    <a class="class-item" href="{% url 'teacher_progress_page' school_class.school_class_id %}">
+                        {{ school_class.class_name }}
+                    </a>
+                {% empty %}
+                    <p>No classes found.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+

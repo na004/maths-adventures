@@ -1,0 +1,21 @@
+{% extends 'base_teacher.html' %}
+{% load static %}
+
+{% block title %}View Class Progress{% endblock %}
+
+{% block content %}
+
+    <h1>Class Progress - {{ school_class.class_name }}</h1>
+    <div class="classes-wrapper">
+        <div class="dashboard-boxes">
+            <div class="dashboard-box">
+                <h2>Progress Options</h2>
+                    <div class="class-list">
+                        <a class="class-item" href="{% url 'teacher_topic_progress' school_class.school_class_id %}">Topic Overview</a>
+                        <a class="class-item" href="{% url 'teacher_subtopic_progress' school_class.school_class_id %}">By Subtopic</a>
+                    </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}

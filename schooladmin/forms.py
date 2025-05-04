@@ -1,5 +1,5 @@
 from django.forms import ModelForm, Form, FileField
-from users.models import Teacher, Student, SchoolClass, School, SchoolAdmin
+from users.models import Teacher, Student, SchoolClass, School, SchoolAdmin, Parent
 from django import forms
 
 
@@ -10,6 +10,11 @@ class StudentForm(forms.ModelForm):
     class Meta:
         model = Student
         fields = ['username', 'first_name', 'last_name', 'year_group', 'school_class']
+
+class ParentForm(forms.ModelForm):
+    class Meta:
+        model = Parent
+        fields = ['first_name', 'last_name']
 
 class AddStudentForm(forms.ModelForm):
     parent_email_1 = forms.EmailField(required=False)

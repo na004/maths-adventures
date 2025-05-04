@@ -1,9 +1,0 @@
-
-<h2>Solve the question:</h2>
-<p>{{ question }}</p>
-<form method="POST">
-    {% csrf_token %}
-    <label for="answer">Your Answer:</label>
-    <input type="number" id="answer" name="answer" required>
-    <button type="submit">Submit</button>
-</form>

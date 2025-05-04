@@ -1,0 +1,12 @@
+{% extends 'base_parent.html' %}
+
+{% block title %}Parent view topic progress{% endblock %}
+
+{% block content %}
+<div class="heatmap-wrapper" >
+    <h1 >{{ student.first_name }} Progress by Topic - Overview</h1>
+    <div class="heatmap-box" >
+        {{ chart|safe }}
+    </div>
+</div>
+{% endblock %}

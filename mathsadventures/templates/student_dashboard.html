@@ -5,7 +5,7 @@
 
 {% block content %}
 <h1>Student Dashboard</h1>
-<h2>Welcome {{ request.user.first_name }}.</h2>
+<h2 style="color: white">Welcome {{ request.user.first_name }}</h2>
 
 <div class="options">
     <a href="{% url 'generate_question' %}">Try Questions by Topic</a>

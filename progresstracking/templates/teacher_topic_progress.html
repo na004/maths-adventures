@@ -1,0 +1,9 @@
+{% extends 'base_teacher.html' %}
+{% block content %}
+<div class="heatmap-wrapper" >
+    <h1>Class {{ school_class.class_name }} : Progress by Topic - Overview</h1>
+    <div class="heatmap-box">
+        {{ chart|safe }}
+    </div>
+</div>
+{% endblock %}

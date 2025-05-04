@@ -1,0 +1,18 @@
+{% extends 'base_teacher.html' %}
+{% load static %}
+
+{% block title %}Teacher Dashboard{% endblock %}
+
+{% block content %}
+<h1>Quizzes Overview</h1>
+
+<div class="quiz-box-wrapper">
+    <div class="dashboard-box">
+        <h2>Quiz Actions</h2>
+        <div class="quiz-actions">
+            <a href="{% url 'create_quiz' %}"> Create a Quiz</a>
+            <a href="{% url 'teacher_view_quizzes' %}"> View Quizzes</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

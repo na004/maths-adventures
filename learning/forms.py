@@ -1,14 +1,11 @@
 # forms.py
+
 from django import forms
 from .models import Topic
 from users.models import SchoolClass
-TOPICS = [
-    ('Addition', 'Addition'),
-    ('Subtraction', 'Subtraction'),
-    ('Division', 'Division'),
-    ('Multiplication', 'Multiplication')
-    # Add more topics
-]
+from django.forms.widgets import DateInput
+from datetime import datetime, date
+
 YEAR = [
     (1, 'Year 1'),
     (2, 'Year 2'),
@@ -17,11 +14,7 @@ YEAR = [
     (5, 'Year 5'),
     (6, 'Year 6')
 ]
-DIFFICULTIES = [
-    (1, 'Easy'),
-    (1, 'Medium'),
-    (3, 'Hard')
-]
+
 
 SUBTOPICS = [
     ('NumeralsToWords', 'Write numbers as words'),
@@ -113,23 +106,23 @@ class QuestionForm(forms.Form):
     subtopics = forms.MultipleChoiceField(choices=SUBTOPICS, required=True, widget=forms.CheckboxSelectMultiple)
 
 class AnswerForm(forms.Form):
-    answer = forms.CharField(label="Your Answer", max_length=200, required=True)
+    answer = forms.CharField(label="Your Answer", max_length=200, required=True,
+                             widget=forms.TextInput(attrs={'autofocus': 'autofocus'}))
 
-#task assignment
 class QuizForm(forms.Form):
     quiz_name = forms.CharField(label="Quiz Name", max_length=100, required=True)
-    '''
-    def __init__(self, *args, **kwargs):
-        teacher_id = kwargs.pop('teacher_id', None)
-        super(QuizForm, self).__init__(*args, **kwargs)
-        if teacher_id:
-            self.fields['school_class'].queryset = SchoolClass.objects.filter(teacher_id=teacher_id)
     school_class = forms.ModelChoiceField(queryset=SchoolClass.objects.none(), label="School Class", required=True)
-    '''
-    school_class = forms.ModelChoiceField(queryset=SchoolClass.objects.all(), label="School Class", required=True)
-    teacher = forms.CharField(label="Teacher", max_length=100, required=True)
-    due_date = forms.DateField(label="Due Date", required=True)
+    due_date = forms.DateField(
+        label="Due Date",
+        widget=DateInput(attrs={'type': 'date', 'min': date.today()}),
+        required=True,
+    )
 
+    def __init__(self, *args, **kwargs):
+        school_classes = kwargs.pop('school_classes', None)
+        super().__init__(*args, **kwargs)
+        if school_classes is not None:
+            self.fields['school_class'].queryset = school_classes
 
 class QuizQuestionForm(forms.Form):
     subtopics = forms.MultipleChoiceField(choices=SUBTOPICS, required=True, widget=forms.CheckboxSelectMultiple)

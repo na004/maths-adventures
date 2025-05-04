@@ -11,13 +11,54 @@ import json
 
 import heapq
 from django.utils import timezone
+from mathsadventures.decorators import student_user
+from django.contrib.auth.decorators import login_required
 
-def calculate_daily_limit(student_id):
+from fractions import Fraction
+
+def validate_answer(user_answer, correct_answer):
+    try:
+        user_value = float(Fraction(str(user_answer).strip()))
+        correct_value = float(Fraction(str(correct_answer).strip()))
+        return user_value == correct_value
+    except (ValueError, ZeroDivisionError):
+        return str(user_answer).strip().lower() == str(correct_answer).strip().lower()
+
+
+def check_lower_subtopics(subtopic):# check if lower subtopics are mastered to at least 70%
+    lower_mastered = True
+    #lower year group subtopics
+    lower_subtopics1 = Subtopic.objects.filter(
+        topic_name=subtopic.topic_name,
+        year_group__lt=subtopic.year_group,
+    )
+    # lower rank subtopics within year group
+    lower_subtopics2 = Subtopic.objects.filter(
+        topic_name=subtopic.topic_name,
+        year_group=subtopic.year_group,
+        rank__lt=subtopic.rank,
+    )
+    lower_subtopics = lower_subtopics1 | lower_subtopics2
+    for subtopic in lower_subtopics:
+        student_subtopic_progress = StudentSubtopicProgress.objects.get(
+            student_id=subtopic.student_id,
+            subtopic_name=subtopic,
+        )
+        accuracy = student_subtopic_progress.calculate_accuracy()
+        if accuracy < 0.7:
+            lower_mastered = False
+            break
+    return lower_mastered
+
+LOWER_LIMIT = 15
+UPPER_LIMIT = 25
+
+def calculate_daily_limit(student_id):#max queue size
     year_group = int(student_id.year_group)
     if 1 <= year_group <= 3:
-        return 15
+        return LOWER_LIMIT
     elif 4 <= year_group <= 6:
-        return 25
+        return UPPER_LIMIT
 
 def check_subtopics_progress_exists(student_id):
     try:
@@ -27,10 +68,8 @@ def check_subtopics_progress_exists(student_id):
         return False
 
 def create_subtopic_progress(student_id):
-    print("6")
     subtopics = Subtopic.objects.exclude(subtopic_name="OtherSubtopic")
     for subtopic in subtopics:
-        print("7")
         student_progress = StudentSubtopicProgress.objects.create(
             student_id=student_id,
             subtopic_name=subtopic,
@@ -46,94 +85,92 @@ def create_daily_queue(student_id):
         subtopic_name__subtopic_name="OtherSubtopic")
 
     if not subtopics.exists():
-        print("Creating subtopic progress for the student")
         create_subtopic_progress(student_id)
         subtopics = StudentSubtopicProgress.objects.filter(student_id=student_id).exclude(
             subtopic_name__subtopic_name="OtherSubtopic")
 
-    print(subtopics)
-    print("3")
     subtopics_queue = []
     for subtopic in subtopics:
-        print("4")
-        priority_score = subtopic.calculate_priority_score()
-        print(f"Subtopic: {subtopic.subtopic_name}, Priority Score: {priority_score}")
+        if check_lower_subtopics:
+            priority_score = subtopic.calculate_priority_score()
+        else:
+            priority_score = -1
         subtopic_name = subtopic.subtopic_name.subtopic_name
         heapq.heappush(subtopics_queue, (priority_score, subtopic_name))
 
     daily_limit = calculate_daily_limit(student_id)
     top_subtopics = heapq.nlargest(daily_limit, subtopics_queue, key=lambda x: x[0])
 
-    daily_queue = [subtopic for _, subtopic in top_subtopics]
-    print("5")
+    daily_queue = []
+    for score, subtopic in top_subtopics:
+        if score <= 0:
+            continue
+        repeats = min(int(score // 4) + 1, 6) #max times same subtopic appears
+        daily_queue.extend([subtopic] * repeats)
+        print(f"{subtopic}: score={score:.2f}, repeats={repeats}")
 
+    random.shuffle(daily_queue)
+    daily_queue = daily_queue[:daily_limit]
     return daily_queue
 
+@login_required
+@student_user
 def adaptive_questions_page(request):
     student = request.user
     username = student.username
     student_id = Student.objects.get(username=username)
 
     try:
-        print("Student daily queue found")
         student_daily_queue = StudentDailyQueue.objects.get(student_id=student_id)
     except StudentDailyQueue.DoesNotExist:
-        print("Creating new student daily queue")
         student_daily_queue = StudentDailyQueue.objects.create(
             student_id=student_id,
-            daily_queue=json.dumps([]),  # Initialize as an empty JSON array
-            last_queued=None  # Ensure last_queued is set correctly
+            daily_queue=json.dumps([]),
+            last_queued=None
         )
         student_daily_queue.save()
 
-    # Check if the queue is ready for today
     if student_daily_queue.last_queued is None or student_daily_queue.last_queued.date() < date.today():
-        print("Creating new daily queue")
         student_daily_queue.last_queued = timezone.now()
 
-        # Generate the daily queue (a list of subtopics or questions)
         daily_queue = create_daily_queue(student_id)
-        student_daily_queue.daily_queue = json.dumps(daily_queue)  # Serialize the list to JSON
+        student_daily_queue.daily_queue = json.dumps(daily_queue)
         student_daily_queue.save()
     else:
         print("Using existing daily queue")
-        daily_queue = json.loads(student_daily_queue.daily_queue)  # Deserialize the JSON data into a Python object
+        daily_queue = json.loads(student_daily_queue.daily_queue)
 
-    # If no questions are left for the day, show the "finished" page
-    print(daily_queue)
     if len(daily_queue) == 0:
-        print("No questions left for today")
         return render(request, 'adaptive_questions_finished.html')
     else:
-        print("Questions available for today")
-        # Otherwise, display the start button
         return render(request, 'adaptive_questions_page.html', {'start_button': True})
+
+
+@login_required
+@student_user
 def adaptive_questions_finished(request):
     return render(request, 'adaptive_questions_finished.html')
 
+@login_required
+@student_user
 def attempt_adaptive_question(request):
     student = request.user
     username = student.username
     student_id = Student.objects.get(username=username)
 
-    # Get the student's daily queue
     student_daily_queue = StudentDailyQueue.objects.get(student_id=student_id)
-    daily_queue = student_daily_queue.get_daily_queue()
+    daily_queue = json.loads(student_daily_queue.daily_queue)
 
-    # If there are no questions left, redirect to the finished page
     if len(daily_queue) == 0:
         return redirect('adaptive_questions_finished')
 
-    # Get the next subtopic to question the student on
     subtopic_name = daily_queue[0]
     subtopic = Subtopic.objects.get(subtopic_name=subtopic_name)
 
-    # Get a question from the QuestionManager
     question_manager = QuestionManager(subtopic_name)
     filled_question, correct_answer = question_manager.get_question()
     form = AnswerForm()
 
-    # Save the question attempt in the database
     question_attempt = QuestionAttempt.objects.create(
         student_id=student,
         subtopic_name=subtopic,
@@ -142,16 +179,14 @@ def attempt_adaptive_question(request):
     )
     question_attempt.save()
 
-    # Update the queue by removing the completed question
-    daily_queue = daily_queue[1:]
-    student_daily_queue.set_daily_queue(daily_queue)
-
     return render(request, 'adaptive_question_display.html', {
         'question': filled_question,
         'question_attempt_id': question_attempt.attempt_id,
         'form': form
     })
 
+@login_required
+@student_user
 def adaptive_answer_question(request, attempt_id):
     try:
         question_attempt = QuestionAttempt.objects.get(pk=attempt_id)
@@ -160,20 +195,24 @@ def adaptive_answer_question(request, attempt_id):
 
     if request.method == 'POST':
         form = AnswerForm(request.POST)
+
         if form.is_valid():
             user_answer = form.cleaned_data['answer']
             question_attempt.user_answer = user_answer
-            # Check if the answer is correct and update progress
-            is_correct = (user_answer == question_attempt.correct_answer)
+            correct_answer = question_attempt.correct_answer
+
+            is_correct = validate_answer(user_answer, correct_answer)
             question_attempt.correct = is_correct
             question_attempt.save()
 
-            student_progress = StudentSubtopicProgress.objects.get(student_id=request.user, subtopic_name=question_attempt.subtopic_name)
+            student_progress = StudentSubtopicProgress.objects.get(
+                student_id=request.user,
+                subtopic_name=question_attempt.subtopic_name
+            )
             student_progress.update_subtopic_progress(is_correct)
 
             student = request.user
-            username = student.username
-            student = Student.objects.get(username=username)
+            student = Student.objects.get(username=student.username)
 
             if is_correct:
                 student.total_points += 5
@@ -184,7 +223,6 @@ def adaptive_answer_question(request, attempt_id):
             student.save()
 
             return redirect('adaptive_questions_feedback', attempt_id=attempt_id)
-
     else:
         form = AnswerForm()
 
@@ -195,6 +233,8 @@ def adaptive_answer_question(request, attempt_id):
     })
 
 
+@login_required
+@student_user
 def adaptive_questions_feedback(request, attempt_id):
     student = request.user
     username = student.username
@@ -206,7 +246,7 @@ def adaptive_questions_feedback(request, attempt_id):
         return redirect('adaptive_questions_page')
 
     is_correct = question_attempt.correct
-    user_answer = question_attempt.user_answer  # <- make sure this matches your model
+    user_answer = question_attempt.user_answer
     correct_answer = question_attempt.correct_answer
     question_text = question_attempt.filled_question
 
@@ -217,9 +257,17 @@ def adaptive_questions_feedback(request, attempt_id):
         if action == 'continue':
             student_daily_queue = StudentDailyQueue.objects.get(student_id=student_id)
             daily_queue = json.loads(student_daily_queue.daily_queue)
+
+            if daily_queue:
+                daily_queue = daily_queue[1:]
+                student_daily_queue.daily_queue = json.dumps(daily_queue)
+                student_daily_queue.save()
+
             if len(daily_queue) == 0:
                 return render(request, 'adaptive_questions_finished.html')
+
             return redirect('attempt_adaptive_question')
+
         elif action == 'quit':
             return redirect('student_dashboard')
 

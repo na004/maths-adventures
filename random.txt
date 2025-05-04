@@ -1,176 +1,314 @@
-import numpy as np
-from django.shortcuts import render
-from learning.models import Topic, QuestionAttempt, Subtopic
-import plotly.express as px
+profile.html
+{% load static %}
 
-def progress_page(request):
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <link rel="stylesheet" href="{% static 'css/profile.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
 
-    return None
+<body>
+    <div class="font-wrapper">
+        <div class="container">
+            <div class="student-topbar">
+              <a href="{% url 'student_dashboard' %}" class="back-button">← Back to Dashboard</a>
+              <div class="nav-tabs">
+                <a href="{% url 'progress_page' %}">Progress</a>
+                <a href="{% url 'class_leaderboard' %}">Leaderboard</a>
+                <a href="{% url 'profile' %}">Profile</a>
+                <a href="{% url 'choose_role' %}">Logout</a>
+              </div>
+            </div>
+        </div>
 
-def show_subtopic_progress(request, topic_name):
-    student = request.user
+        <div class="student-wrapper">
+          <div class="main-content">
+            <div class="page-content">
+              <h2 class="mb-4 text-center">Profile</h2>
+              <p class="text-center fs-5 mb-4 text-success" style="color: #4a6317;">
+                You have <strong>{{ coins }}</strong> points left to spend!
+              </p>
 
-    topic = Topic.objects.get(topic_name=topic_name)
-    subtopics_per_topic = Subtopic.objects.filter(topic_name=topic.topic_name)
+              <div class="avatar-preview mx-auto mb-4">
+                {% if current_avatar %}
+                  <img src="{{ current_avatar.background.background_image.url }}" class="avatar-layer background" alt="Background">
+                  <img src="{{ current_avatar.animal.animal_image.url }}" class="avatar-layer animal" alt="Animal">
+                {% else %}
+                  <img src="{% static 'rewards/avatars/background/default.svg' %}" class="avatar-layer background" alt="Background">
+                  <img src="{% static 'rewards/avatars/animals/default.svg' %}" class="avatar-layer animal" alt="Animal">
+                {% endif %}
+              </div>
 
-    subtopics = []
-    for i in range(len(subtopics_per_topic)):
-        subtopic = Subtopic.objects.get(subtopic_name=subtopics_per_topic[i].subtopic_name)
-        subtopics.append(subtopic)
+              <!-- Tab Nav -->
+              <ul class="nav nav-tabs justify-content-center" id="avatarTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link active" id="animals-tab" data-bs-toggle="tab" data-bs-target="#animals" type="button" role="tab">Animals</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="backgrounds-tab" data-bs-toggle="tab" data-bs-target="#backgrounds" type="button" role="tab">Backgrounds</button>
+                </li>
+              </ul>
 
-    topic_progress = QuestionAttempt.objects.filter(student_id=student, subtopic_name__in=subtopics)
-    print(f"Topic progress {len(topic_progress)}")
+              <!-- Tab Content -->
+              <div class="tab-content mt-3">
+                <!-- Animal Tab -->
+                <div class="tab-pane fade show active" id="animals" role="tabpanel">
+                  <div class="d-flex flex-wrap gap-3 justify-content-center">
+                    {% for animal in all_animals %}
+                      <div class="card text-center p-2" style="width: 100px;">
+                        <img src="{{ animal.animal_image.url }}" class="card-img-top" style="height: 50px; object-fit: contain;">
+                        <form method="POST">
+                          {% csrf_token %}
+                          <input type="hidden" name="type" value="animal">
+                          <input type="hidden" name="name" value="{{ animal.animal_name }}">
+                          <button type="submit" class="btn btn-sm {% if animal.animal_name in owned_animals %}btn-success{% else %}btn-primary{% endif %}">
+                            {% if animal.animal_name in owned_animals %}Use{% else %}Buy ({{ animal.price }}){% endif %}
+                          </button>
+                        </form>
+                      </div>
+                    {% endfor %}
+                  </div>
+                </div>
 
-    progress_matrix = np.zeros((1, len(subtopics)))
+                <!-- Background Tab -->
+                <div class="tab-pane fade" id="backgrounds" role="tabpanel">
+                  <div class="d-flex flex-wrap gap-3 justify-content-center">
+                    {% for bg in all_backgrounds %}
+                      <div class="card text-center p-2" style="width: 100px;">
+                        <img src="{{ bg.background_image.url }}" class="card-img-top" style="height: 50px; object-fit: cover;">
+                        <form method="POST">
+                          {% csrf_token %}
+                          <input type="hidden" name="type" value="background">
+                          <input type="hidden" name="name" value="{{ bg.background_name }}">
+                          <button type="submit" class="btn btn-sm {% if bg.background_name in owned_backgrounds %}btn-success{% else %}btn-primary{% endif %}">
+                            {% if bg.background_name in owned_backgrounds %}Use{% else %}Buy ({{ bg.price }}){% endif %}
+                          </button>
+                        </form>
+                      </div>
+                    {% endfor %}
+                  </div>
+                </div>
+              </div>
 
-    subtopic_names = [[]]
-    for subtopic in subtopics:
-        subtopic_name = subtopic.subtopic_description
-        subtopic_names[0].append(subtopic_name)
-    print(f"Subtopic names {len(subtopic_names)}")
-
-    for j in range(len(subtopics)):
-        progress = topic_progress.filter(subtopic_name=subtopics[j])
-        correct_attempts = 0
-        total_attempts = len(progress)
-        for i in range(len(progress)):
-            if progress[i].correct:
-                correct_attempts +=1
-        print("Subtopic name: ", subtopics[j])
-        print("Correct attempts: ", correct_attempts)
-        print("Total attempts: ", total_attempts)
-
-        if progress:
-            if total_attempts == 0:
-                percent_correct = 0
-            else:
-                percent_correct = round((correct_attempts / total_attempts * 100))
-            progress_matrix[0][j] = percent_correct
-        else:
-            print("No progress found for subtopic: ", subtopics[j])
-
-    fig = px.imshow(progress_matrix, color_continuous_scale='greens', x=subtopic_names[0], y=[' '])
-    chart = fig.to_html()
-    context = {'chart': chart}
-    return render(request, 'student_progress_heatmap.html', context)
-
-
-
-def show_topic_progress(request): #working weirdly
-    student = request.user
-
-    topics = list(Topic.objects.values_list("topic_name", flat=True))
-    num_topics = len(topics)
-    print("Number of topics:", num_topics)
-    print("Topics:", topics)
-    year_groups = ["Year 1", "Year 2", "Year 3", "Year 4", "Year 5", "Year 6"]
-
-    scores = [[] for y in range(num_topics)]
-
-    for i in range(len(topics)):
-        for j in range(6):
-            num_questions_attempted = QuestionAttempt.objects.filter(
-                student_id=student, subtopic_name__topic_name=topics[i], subtopic_name__year_group=j
-            ).count()
-
-            num_questions_correct = QuestionAttempt.objects.filter(
-                student_id=student, subtopic_name__topic_name=topics[i], correct=True, subtopic_name__year_group=j
-            ).count()
-
-            if num_questions_attempted == 0:
-                percent_correct = -1
-            else:
-                percent_correct = round((num_questions_correct / num_questions_attempted * 100))
-            scores[i].append(percent_correct)
-
-    print("Scores:", scores)
-
-    fig = px.imshow(scores, color_continuous_scale='RdYlGn', x=year_groups, y=topics)
-    fig.update_layout(
-        title='Student Progress Heatmap',
-        xaxis_title='Year Group',
-        yaxis_title='Topic',
-        xaxis=dict(side="top")
-    )
-    chart = fig.to_html()
-    context = {'chart': chart}
-    return render(request, 'student_progress_heatmap.html', context)
+            </div>
+          </div>
+        </div>
 
 
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    </div>
+</body>
+</html>
 
-def show_topic_progress_not(request): #def show_subtopics_progress(request):
-    student = request.user
-    #topics = list(Topic.objects.values_list("topic_name", flat=True))
-    topic = Topic.objects.get(topic_name='Fractions, Decimals and Percentages')  # change to for loop to get all topics later
-    subtopics = list(Subtopic.objects.filter(topic_name=topic).values_list("subtopic_name", flat=True))
-    subtopic_year_groups = list(Subtopic.objects.filter(topic_name=topic).values_list("year_group", flat=True))
-    num_subtopics = len(subtopics)
-    year_groups = ["Year 1", "Year 2", "Year 3", "Year 4", "Year 5", "Year 6"]
 
-    subtopics_count = [0 for y in range(6)]
-    for i in range(6):
-        for j in range(num_subtopics):
-            if subtopic_year_groups[j] == i+1:
-                subtopics_count[i] = 1 + subtopics_count[i]
-    max_subtopics = max(subtopics_count)
 
-    subtopics_per_year = [[" "] * max_subtopics for i in range(6)]
-    scores = [[0] * max_subtopics for i in range(6)]
-    text_annotations = [[""] * max_subtopics for _ in range(6)]
+profile.css
 
-    count = 0
-    for i in range(6):
-        for j in range(max_subtopics):
-            if j < subtopics_count[i]:
-                subtopic = Subtopic.objects.get(subtopic_name=subtopics[count])
-                num_questions_attempted = QuestionAttempt.objects.filter(
-                    student_id=student, subtopic_name=subtopic
-                ).count()
+/* Base Styles */
+body {
+  font-family: 'Fredoka', sans-serif;
+  background-color: #4a6317;
+  margin: 0;
+  padding: 0;
+}
 
-                num_questions_correct = QuestionAttempt.objects.filter(
-                    student_id=student, subtopic_name=subtopic, correct=True
-                ).count()
+/* Topbar Navigation */
+.student-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #4a6317;
+  padding: 5px 15px;
+  border: 2px solid #000000;
+  font-family: 'Fredoka', sans-serif;
+  border-radius: 12px;
+  margin: 20px auto;
+  max-width: 1200px;
+}
 
-                if num_questions_attempted == 0:
-                    percent_correct = 0.25
-                else:
-                    percent_correct = round((num_questions_correct / num_questions_attempted * 100))
-                scores[i][j] = (50+(percent_correct/2))/100
-                subtopics_per_year[i][j] = subtopic.subtopic_description
-                count += 1
-                text_annotations[i][j] = f"{subtopic.subtopic_name}"
-            else:
-                scores[i][j] = 0
-                subtopics_per_year[i][j] = " "
-                text_annotations[i][j] = " "
+.back-button {
+  font-weight: bold;
+  font-size: 18px;
+  text-decoration: none;
+  color: #000;
+  border: 2px solid #000;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background-color: #ffffff;
+}
 
-    print("Subtopics per year:", subtopics_per_year)
-    print("Scores:", scores)
+.back-button:hover {
+  background-color: #e6ecd8;
+}
 
-    colour_scale = [
-        [0, "#D3D3D3"],  # dark grey (-2)
-        [0.25, "#808080"],  # light grey (-1)
-        [0.50, "red"],
-        [0.75, "yellow"],
-        [1.00, "green"]
-    ]
+.nav-tabs {
+  display: flex;
+  gap: 20px;
+}
 
-    fig = px.imshow(scores,
-                    color_continuous_scale=colour_scale,
-                    labels=dict(x="Subtopics", y="Year Group", color="Score (%)"),
-                    y=year_groups,
-                    text_auto=True
-                    )
+.nav-tabs a {
+  font-weight: bold;
+  font-size: 18px;
+  text-decoration: none;
+  color: #000;
+  border: 2px solid #000;
+  padding: 12px 12px;
+  background-color: #ffffff;
+  display: inline-block;
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
 
-    fig.update_traces(text=text_annotations, texttemplate="%{text}", hoverinfo="text")
+.nav-tabs a:hover {
+  background-color: #E6ECD8FF;
+}
 
-    fig.update_layout(
-        title='Student Subtopic Progress Heatmap',
-        xaxis_title='Year Group',
-        yaxis_title='Subtopic',
-        xaxis=dict(side="top")
-    )
-    chart = fig.to_html()
-    context = {'chart': chart}
-    return render(request, 'student_progress_heatmap.html', context)
+/* Page Header */
+h2 {
+  font-size: 36px;
+  font-weight: bold;
+  color: #4a6317;
+}
 
+.text-success {
+  color: #4a6317 !important;
+}
+
+/* Avatar Display */
+.avatar-preview {
+  position: relative;
+  width: 100%;
+  max-width: 400px; /* optional, just to limit size */
+  aspect-ratio: 16 / 9;
+  border: 2px solid #000; /* optional, just to visualize the area */
+  overflow: hidden;
+}
+
+.avatar-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Important */
+  z-index: 1;
+}
+
+.animal {
+  position: absolute;
+  top: 65%;
+  left: 50%;
+  width: 35%; /* Adjust as needed */
+  height: auto; /* Maintain aspect ratio */
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Tab Nav */
+.nav-tabs .nav-link {
+  font-weight: bold;
+  color: #4a6317;
+  background-color: #eaf0dc;
+  border: none;
+  border-radius: 12px 12px 0 0;
+  margin: 0 10px;
+  padding: 10px 20px;
+}
+
+.nav-tabs .nav-link.active {
+  background-color: #4a6317;
+  color: #ffffff;
+}
+
+.nav-tabs .nav-link:hover {
+  background-color: #c7db9f;
+}
+
+/* Tab Content Layout */
+.tab-content {
+  background-color: #fff;
+  padding: 20px 10px;
+  border-radius: 0 0 12px 12px;
+  border-top: 2px solid #4a6317;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Card Styles */
+.card {
+  border-radius: 16px;
+  border: 2px solid #e0e7d1;
+  background-color: white;
+  width: 120px;
+  box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.card img {
+  height: 60px;
+  object-fit: contain;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.card form {
+  margin-top: 10px;
+}
+
+.card .btn {
+  width: 100%;
+  border-radius: 10px;
+  font-size: 13px;
+  padding: 6px 10px;
+  transition: all 0.3s ease;
+}
+
+.card .btn-primary {
+  background-color: #4a6317;
+  border-color: #4a6317;
+  color: white;
+}
+
+.card .btn-primary:hover {
+  background-color: #3a5702;
+  border-color: #3a5702;
+}
+
+.card .btn-success {
+  background-color: #83ac31;
+  border-color: #83ac31;
+  color: white;
+}
+
+.card .btn-success:hover {
+  background-color: #4a6317;
+  border-color: #4a6317;
+}
+
+.student-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.font-wrapper{
+    font-family: 'Fredoka', sans-serif;
+}

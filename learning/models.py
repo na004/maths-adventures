@@ -1,15 +1,12 @@
-from django.db import models
 
-
-# Create your models here.
 from users.models import Student
-from django.db import models
 from django.contrib.auth import get_user_model
 from django.utils.timezone import now
 from django.utils import timezone
 from django.db import models
 import json
-# Create your models here.
+from fractions import Fraction
+
 class Topic(models.Model):
     topic_name = models.CharField(max_length=100, primary_key=True)
 
@@ -57,11 +54,6 @@ class QuestionAttempt(models.Model):
     def __str__(self):
         return f'{self.student_id} - {self.filled_question}'
 
-    def validate_answer(self, user_answer, correct_answer):
-        try:
-            return float(user_answer) == float(correct_answer)
-        except ValueError:#if string
-            return str(user_answer).strip().lower() == str(correct_answer).strip().lower()
 
 #task assignment
 
@@ -108,19 +100,25 @@ class StudentSubtopicProgress(models.Model):
     last_reviewed = models.DateTimeField(default=None, null=True, blank=True)
     streak = models.IntegerField(default=0)
 
+    def calculate_accuracy(self):
+        if self.total_attempts > 0:
+            return self.correct_attempts / self.total_attempts
+        return 0
+
     def calculate_priority_score(self):
-        subtopic = Subtopic.objects.get(subtopic_name=self.subtopic_name)
-        student = self.student_id
-        student = Student.objects.get(username=student.username)
+        subtopic = self.subtopic_name
+        student_user = self.student_id
+        student = Student.objects.get(username=student_user.username)
         student_year_group = int(student.year_group)
         year_group = int(subtopic.year_group)
         rank = subtopic.rank
         max_rank = Subtopic.objects.filter(year_group=year_group).aggregate(models.Max('rank'))['rank__max']
-        accuracy = (self.correct_attempts / self.total_attempts) if self.total_attempts > 0 else 0
+        accuracy = self.calculate_accuracy()
         time_since_last_review = (timezone.now() - self.last_reviewed).days if self.last_reviewed else 0
         streak = self.streak
-        priority_score = ((1 - accuracy) * 0.85) + ((35 - time_since_last_review) * 0.3) + (streak * 0.2) + \
-                         ((max_rank - rank) * 0.1) + ((student_year_group - year_group) * 0.3)
+        priority_score = ((1 - accuracy) * 3.5) + ((35 - time_since_last_review) * 0.2) - \
+                         (streak * 0.2) + ((max_rank - rank) * 0.15) + \
+                         ((student_year_group - year_group) * 0.3)
         return priority_score
 
     def update_subtopic_progress(self, is_correct):

@@ -3,7 +3,6 @@
 import csv
 import io
 
-import messages
 from django.shortcuts import render, redirect
 from django.http import HttpResponse
 from django.contrib.auth.tokens import default_token_generator
@@ -14,20 +13,19 @@ from users.models import CustomUser, Student, Parent, SchoolClass, School, Class
 from wonderwords import RandomWord
 import random
 from .forms import StudentForm, AddStudentForm, AddTeacherForm, AddClassForm, SchoolSettingsForm
-from django.contrib import messages
+from rewards.models import AvatarAnimal, AvatarBackground, StudentCurrentAvatar, StudentAnimal, StudentBackground
+from django.contrib.auth.decorators import login_required
+from mathsadventures.decorators import school_admin_user
 
+
+@login_required
+@school_admin_user
 def school_admin_dashboard(request):
     school_admin = request.user.schooladmin
-    if not hasattr(school_admin, 'schooladmin'):
-        return HttpResponse("Not a valid school admin.", status=403)
     school = school_admin.school_id
     no_students = Student.objects.filter(school_id=school).count()
     no_teachers = Teacher.objects.filter(school_id=school).count()
     no_classes = SchoolClass.objects.filter(school_id=school).count()
-
-    print(f"Number of students: {no_students}")
-    print(f"Number of teachers: {no_teachers}")
-    print(f"Number of classes: {no_classes}")
 
     context = {
         'no_students': no_students,
@@ -55,121 +53,122 @@ def generate_password():
         except Exception:
             continue
 
-def upload_students(request):
-    return None
-
+@login_required
+@school_admin_user
 def manage_students(request):
     school_admin = request.user.schooladmin
     school = school_admin.school_id
     students = Student.objects.filter(school_id=school)
 
     if request.method == 'POST' and request.FILES.get('csv_file'):
-        csv_file = request.FILES['csv_file']
-        decoded_file = csv_file.read().decode('utf-8')
-        io_string = io.StringIO(decoded_file)
-        reader = csv.DictReader(io_string)
+        try:
+            csv_file = request.FILES['csv_file']
+            decoded_file = csv_file.read().decode('utf-8')
+            io_string = io.StringIO(decoded_file)
+            reader = csv.DictReader(io_string)
 
-        created_students = []
+            created_students = []
 
-        for row in reader:
-            first_name = row.get('First Name', '').strip()
-            last_name = row.get('Last Name', '').strip()
-            class_name = row.get('Class Name', '').strip()
-            year_group = row.get('Year Group', '').strip()
+            for row in reader:
+                first_name = row.get('First Name', '').strip()
+                last_name = row.get('Last Name', '').strip()
+                class_name = row.get('Class Name', '').strip()
+                year_group = row.get('Year Group', '').strip()
 
-            # Get parent emails safely
-            parent_email_1 = row.get('Parent Email 1') or ''
-            parent_email_2 = row.get('Parent Email 2') or ''
-            parent_email_1 = parent_email_1.strip()
-            parent_email_2 = parent_email_2.strip()
+                #get parent emails which can be empty
+                parent_email_1 = row.get('Parent Email 1') or ''
+                parent_email_2 = row.get('Parent Email 2') or ''
+                parent_email_1 = parent_email_1.strip()
+                parent_email_2 = parent_email_2.strip()
 
-            parent_emails = [email for email in [parent_email_1, parent_email_2] if email]
+                parent_emails = [email for email in [parent_email_1, parent_email_2] if email]
 
-            # Find the class (must exist)
-            try:
-                school_class = SchoolClass.objects.get(class_name=class_name, school_id=school)
-            except SchoolClass.DoesNotExist:
-                return HttpResponse(f"Class '{class_name}' not found in your school.", status=400)
+                #check class exists otherwise return error
+                try:
+                    school_class = SchoolClass.objects.get(class_name=class_name, school_id=school)
+                except SchoolClass.DoesNotExist:
+                    return HttpResponse(f"Class '{class_name}' not found in your school.", status=400)
 
-            # Generate username
-            username = (last_name[:4] + first_name[0]).lower() + str(random.randint(10, 99))
-            while CustomUser.objects.filter(username=username).exists():
-                username += str(random.randint(1, 9))
+                #ensure unique username
+                username = (last_name[:4] + first_name[0]).lower() + str(random.randint(10, 99))
+                while CustomUser.objects.filter(username=username).exists():
+                    username += str(random.randint(1, 9))
 
-            password = generate_password()
+                password = generate_password()
 
-            # Create the student account
-            student_user = Student.objects.create_user(
-                username=username,
-                password=password,
-                role='student',
-                year_group=year_group,
-                school_class=school_class,
-                school_id=school
-            )
-            student_user.first_name = first_name
-            student_user.last_name = last_name
-            student_user.save()
-
-            # Link parent accounts (if any)
-            for email in parent_emails:
-                parent_user, created = Parent.objects.get_or_create(
-                    email=email,
-                    defaults={
-                        'username': email[0] + str(random.randint(100, 999)),
-                        'role': 'parent'
-                    },
-                    is_active=True
+                student_user = Student.objects.create_user(
+                    username=username,
+                    password=password,
+                    role='student',
+                    year_group=year_group,
+                    school_class=school_class,
+                    school_id=school
                 )
+                student_user.first_name = first_name
+                student_user.last_name = last_name
+                student_user.save()
 
-                if created:
-                    parent_user.set_unusable_password()
-                    parent_user.save()
+                set_default_student_avatar(student_user.student_id)
 
-                    user_to_reset = CustomUser.objects.get(username=parent_user.username)
-                    uid = urlsafe_base64_encode(force_bytes(user_to_reset.pk))
-                    token = default_token_generator.make_token(user_to_reset)
-                    reset_url = f"{request.scheme}://{request.get_host()}/reset/{uid}/{token}/"
-
-                    send_mail(
-                        subject='Set your password for MathsAdventures',
-                        message=(
-                            f'Your parent account has been created.\n\n'
-                            f'Username: {parent_user.username}\n'
-                            f'Set your password here: {reset_url}'
-                        ),
-                        from_email='REMOVED_EMAIL',
-                        recipient_list=[email],
+                #create parent users or send new connection email
+                for email in parent_emails:
+                    parent_user, created = Parent.objects.get_or_create(
+                        email=email,
+                        defaults={
+                            'username': email,
+                            'role': 'parent',
+                            'is_active': True
+                        }
                     )
 
-                ParentStudent.objects.get_or_create(parent_id=parent_user, student_id=student_user)
+                    if created:
+                        parent_user.username = email
+                        parent_user.role = 'parent'
+                        parent_user.email = email
+                        parent_user.set_unusable_password()
+                        parent_user.is_active = True
+                        parent_user.save()
 
-            # Record for the downloadable CSV
-            created_students.append({
-                'first_name': first_name,
-                'last_name': last_name,
-                'username': username,
-                'password': password
-            })
+                        user_to_reset = CustomUser.objects.get(username=parent_user.username)
+                        uid = urlsafe_base64_encode(force_bytes(user_to_reset.pk))
+                        token = default_token_generator.make_token(user_to_reset)
+                        reset_url = f"{request.scheme}://{request.get_host()}/reset/{uid}/{token}/"
 
-        # Create CSV response
-        response = HttpResponse(content_type='text/csv')
-        response['Content-Disposition'] = 'attachment; filename="created_students.csv"'
-        writer = csv.writer(response)
-        writer.writerow(['Student Name', 'Username', 'Password'])
-        for s in created_students:
-            writer.writerow([s['first_name'], s['last_name'], s['username'], s['password']])
-        return response
+                        send_mail(
+                            'Set your password for MathsAdventures',
+                            f'Your parent account has been created. Your username is {parent_user.username} Set your password here: {reset_url}',
+                            'REMOVED_EMAIL',
+                            [parent_user.email],
+                        )
+
+                    ParentStudent.objects.get_or_create(parent_id=parent_user, student_id=student_user)
+
+                created_students.append({
+                    'first_name': first_name,
+                    'last_name': last_name,
+                    'username': username,
+                    'password': password
+                })
+
+            #csv file download with username and passwords
+            response = HttpResponse(content_type='text/csv')
+            response['Content-Disposition'] = 'attachment; filename="created_students.csv"'
+            writer = csv.writer(response)
+            writer.writerow(['Student Name', 'Username', 'Password'])
+            for student in created_students:
+                writer.writerow([student['first_name'], student['last_name'], student['username'], student['password']])
+            return response
+        except:
+            return HttpResponse("Invalid CSV file format.", status=400)
 
     return render(request, 'manage_students.html', {'students': students})
 
-
+@login_required
+@school_admin_user
 def add_student(request):
     if request.method == 'POST':
-        print("POST request received")
         form = AddStudentForm(request.POST)
         if form.is_valid():
-            print("Form is valid")
             student = form.save(commit=False)
             student.school_id = request.user.schooladmin.school_id
 
@@ -184,44 +183,55 @@ def add_student(request):
 
             student.save()
 
+            set_default_student_avatar(student.student_id)
+
             parent_emails = [
                 request.POST.get('parent_email_1'),
                 request.POST.get('parent_email_2')
             ]
             parent_emails = [email for email in parent_emails if email]
 
+            # Create parent users or send new connection email
             for email in parent_emails:
                 parent_user, created = Parent.objects.get_or_create(
                     email=email,
-                    defaults={'username': email[0] + str(random.randint(100, 999)), 'role': 'parent'},
-                    is_active=True
+                    defaults={
+                        'username': email,
+                        'role': 'parent',
+                        'is_active': True
+                    }
                 )
 
                 if created:
-                    parent_user.is_active = True
+                    parent_user.username = email
+                    parent_user.role = 'parent'
+                    parent_user.email = email
                     parent_user.set_unusable_password()
+                    parent_user.is_active = True
                     parent_user.save()
 
+                    # Send reset password email
                     user_to_reset = CustomUser.objects.get(username=parent_user.username)
                     uid = urlsafe_base64_encode(force_bytes(user_to_reset.pk))
                     token = default_token_generator.make_token(user_to_reset)
                     reset_url = f"{request.scheme}://{request.get_host()}/reset/{uid}/{token}/"
 
                     send_mail(
-                        subject='Set your password for MathsAdventures',
-                        message=f'Your parent account has been made. Your username is {parent_user.username}. Set your password here: {reset_url}',
-                        from_email='REMOVED_EMAIL',
-                        recipient_list=[email],
+                        'Set your password for MathsAdventures',
+                        f'Your parent account has been created. Your username is {parent_user.username} Set your password here: {reset_url}',
+                        'REMOVED_EMAIL',
+                        [parent_user.email],
                     )
                 else:
                     send_mail(
-                        subject='You’ve been linked to a student on MathsAdventures',
-                        message='You’ve been added as a parent to a student. You can now log in and track their progress.',
-                        from_email='REMOVED_EMAIL',
-                        recipient_list=[email],
+                        'You’ve been linked to a student on MathsAdventures',
+                        'You’ve been added as a parent to a student. You can now log in and track their progress.',
+                        'REMOVED_EMAIL',
+                        [email],
                     )
 
                 ParentStudent.objects.get_or_create(parent_id=parent_user, student_id=student)
+            #csv file download with username and passwords
             response = HttpResponse(content_type='text/csv')
             response['Content-Disposition'] = 'attachment; filename="created_students.csv"'
             writer = csv.writer(response)
@@ -234,6 +244,8 @@ def add_student(request):
 
     return render(request, 'add_student.html', {'form': form})
 
+@login_required
+@school_admin_user
 def edit_student(request, student_id):
     try:
         student = Student.objects.get(student_id=student_id)
@@ -255,34 +267,39 @@ def edit_student(request, student_id):
             parent_user, created = Parent.objects.get_or_create(
                 email=email,
                 defaults={
-                    'username': email[0] + str(random.randint(100, 999)),
+                    'username': email,
                     'role': 'parent',
                     'is_active': True
                 }
             )
 
             if created:
+                parent_user.username = email
+                parent_user.role = 'parent'
+                parent_user.email = email
                 parent_user.set_unusable_password()
+                parent_user.is_active = True
                 parent_user.save()
 
                 # Send reset password email
-                uid = urlsafe_base64_encode(force_bytes(parent_user.pk))
-                token = default_token_generator.make_token(parent_user)
+                user_to_reset = CustomUser.objects.get(username=parent_user.username)
+                uid = urlsafe_base64_encode(force_bytes(user_to_reset.pk))
+                token = default_token_generator.make_token(user_to_reset)
                 reset_url = f"{request.scheme}://{request.get_host()}/reset/{uid}/{token}/"
 
                 send_mail(
-                    subject='Set your password for MathsAdventures',
-                    message=f'Your parent account has been created. Username: {parent_user.username}\nSet your password here: {reset_url}',
-                    from_email='REMOVED_EMAIL',
-                    recipient_list=[email],
+                    'Set your password for MathsAdventures',
+                    f'Your parent account has been created. Your username is {parent_user.username} Set your password here: {reset_url}',
+                    'REMOVED_EMAIL',
+                    [parent_user.email],
                 )
             else:
                 # Parent already exists, send notification email
                 send_mail(
-                    subject='You’ve been linked to your child on MathsAdventures',
-                    message=f'You have been linked to a student account on MathsAdventures.',
-                    from_email='REMOVED_EMAIL',
-                    recipient_list=[email],
+                    'You’ve been linked to a new child on MathsAdventures',
+                    f'You have been linked to a new student account on MathsAdventures. Login to view progress',
+                    'REMOVED_EMAIL',
+                    [email],
                 )
 
             # Create ParentStudent link if not already exists
@@ -293,13 +310,18 @@ def edit_student(request, student_id):
         form = StudentForm(instance=student)
 
     parent_student_relations = ParentStudent.objects.filter(student_id=student).select_related('parent_id')
+    remaining_parent_slots = max(0, 2 - parent_student_relations.count())
+
     return render(request, 'edit_student.html', {
-          'form': form,
-          'student': student,
-          'parent_student_relations': parent_student_relations,
-          'edit_student': True,
+        'form': form,
+        'student': student,
+        'parent_student_relations': parent_student_relations,
+        'remaining_parent_slots': remaining_parent_slots,
+        'edit_student': True,
     })
 
+@login_required
+@school_admin_user
 def delete_student(request, student_id):
     try:
         student = Student.objects.get(student_id=student_id)
@@ -308,6 +330,17 @@ def delete_student(request, student_id):
     except Student.DoesNotExist:
         return HttpResponse("Student not found.", status=404)
 
+def set_default_student_avatar(student_id):
+    student = Student.objects.get(student_id=student_id)
+    animal = AvatarAnimal.objects.get(animal_name="Lion")
+    background = AvatarBackground.objects.get(background_name="Forest")
+
+    student_animal = StudentAnimal.objects.create(student=student, animal=animal)
+    student_background = StudentBackground.objects.create(student=student, background=background)
+    student_current_avatar = StudentCurrentAvatar.objects.create(student=student, animal=animal, background=background)
+
+@login_required
+@school_admin_user
 def reset_student_password(request, student_id):
     try:
         student = Student.objects.get(student_id=student_id)
@@ -324,8 +357,9 @@ def reset_student_password(request, student_id):
     except Student.DoesNotExist:
         return HttpResponse("Student not found.", status=404)
 
-def add_student_parent(request, student_id):
-    return None
+
+@login_required
+@school_admin_user
 def delete_student_parent(request, student_id, parent_student_id):
     if request.method == 'POST':
         try:
@@ -339,12 +373,16 @@ def delete_student_parent(request, student_id, parent_student_id):
 
     return redirect('edit_student', student_id=student_id)
 
+@login_required
+@school_admin_user
 def manage_teachers(request):
     school_admin = request.user.schooladmin
     school = school_admin.school_id
     teachers = Teacher.objects.filter(school_id=school)
     return render(request, 'manage_teachers.html', {'teachers': teachers})
 
+@login_required
+@school_admin_user
 def add_teacher(request):
     if request.method == 'POST':
         print("POST request received")
@@ -371,10 +409,10 @@ def add_teacher(request):
             reset_url = f"{request.scheme}://{request.get_host()}/reset/{uid}/{token}/"
 
             send_mail(
-                subject='Set your password for MathsAdventures',
-                message=f'Your teacher account has been created. Your username is {teacher.username} Set your password here: {reset_url}',
-                from_email='REMOVED_EMAIL',
-                recipient_list=[teacher.email],
+                'Set your password for MathsAdventures',
+                f'Your teacher account has been created. Your username is {teacher.username} Set your password here: {reset_url}',
+                'REMOVED_EMAIL',
+                [teacher.email],
             )
             return redirect('manage_teachers')
 
@@ -383,7 +421,8 @@ def add_teacher(request):
 
     return render(request, 'add_teacher.html', {'form': form})
 
-
+@login_required
+@school_admin_user
 def edit_teacher(request, teacher_id):
     try:
         teacher = Teacher.objects.get(teacher_id=teacher_id)
@@ -420,6 +459,8 @@ def edit_teacher(request, teacher_id):
         'available_classes': available_classes,
     })
 
+@login_required
+@school_admin_user
 def delete_teacher(request, teacher_id):
     try:
         teacher = Teacher.objects.get(teacher_id=teacher_id)
@@ -428,6 +469,8 @@ def delete_teacher(request, teacher_id):
     except Teacher.DoesNotExist:
         return HttpResponse("Teacher not found.", status=404)
 
+@login_required
+@school_admin_user
 def delete_teacher_class(request, teacher_id, class_teacher_id):
     try:
         class_teacher = ClassTeacher.objects.get(teacher_id=teacher_id, class_teacher_id=class_teacher_id)
@@ -436,16 +479,19 @@ def delete_teacher_class(request, teacher_id, class_teacher_id):
     except ClassTeacher.DoesNotExist:
         return HttpResponse("Class teacher assignment not found.", status=404)
 
+@login_required
+@school_admin_user
 def manage_classes(request):
     classes = SchoolClass.objects.filter(school_id=request.user.schooladmin.school_id)
     return render(request, 'manage_classes.html', {'classes': classes})
 
+@login_required
+@school_admin_user
 def add_class(request):
+
     if request.method == 'POST':
-        print("POST request received")
         form = AddClassForm(request.POST)
         if form.is_valid():
-            print("Form is valid")
             school_class = form.save(commit=False)
             school_admin = request.user.schooladmin
             school = school_admin.school_id
@@ -459,11 +505,15 @@ def add_class(request):
 
     return render(request, 'add_class.html', {'form': form})
 
+@login_required
+@school_admin_user
 def edit_class(request, class_id):
     try:
         school_class = SchoolClass.objects.get(school_class_id=class_id)
     except SchoolClass.DoesNotExist:
-        return HttpResponse("Student not found.", status=404)
+        return HttpResponse("Class not found.", status=404)
+
+    students = Student.objects.filter(school_class=school_class)
 
     if request.method == 'POST':
         form = AddClassForm(request.POST, instance=school_class)
@@ -476,8 +526,11 @@ def edit_class(request, class_id):
     return render(request, 'edit_class.html', {
         'form': form,
         'school_class': school_class,
+        'students': students,
     })
 
+@login_required
+@school_admin_user
 def delete_class(request, class_id):
     try:
         school_class = SchoolClass.objects.get(school_class_id=class_id)
@@ -486,6 +539,8 @@ def delete_class(request, class_id):
     except SchoolClass.DoesNotExist:
         return HttpResponse("Class not found.", status=404)
 
+@login_required
+@school_admin_user
 def manage_parents(request):
     students_in_school = Student.objects.filter(school_id=request.user.schooladmin.school_id)
     parents = Parent.objects.filter(
@@ -494,9 +549,22 @@ def manage_parents(request):
 
     return render(request, 'manage_parents.html', {'parents': parents})
 
-def add_parent(request):
-    return None
+@login_required
+@school_admin_user
+def view_parent(request, parent_id):
+    student_parents_relations = ParentStudent.objects.filter(parent_id=parent_id)
+    parent = Parent.objects.get(parent_id=parent_id)
+    students = []
+    for relation in student_parents_relations:
+        student = Student.objects.get(student_id=relation.student_id_id)
+        students.append(student)
+    return render(request, 'view_parent.html',
+                  {'students': students,
+                   'parent': parent})
 
+
+@login_required
+@school_admin_user
 def school_admin_settings(request):
     school_admin = request.user
     school = school_admin.schooladmin.school_id
@@ -519,5 +587,7 @@ def school_admin_settings(request):
         'school_admin': school_admin,
     })
 
+@login_required
+@school_admin_user
 def logout_view(request):
     return redirect('school_admin_login')

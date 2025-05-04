@@ -17,5 +17,29 @@
       <button type="submit">Save Changes</button>
     </form>
 
+            <div class="students-container">
+            <h2>Students</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                        <tr>
+                            <td>{{ student.first_name }}</td>
+                            <td>{{ student.last_name }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="4">No classes found.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
 
 {% endblock %}

@@ -1,11 +1,26 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Parent Dashboard</title>
-</head>
-<body>
-    <h1>{{ message }}</h1>
-    <p>Check on your child's progress.</p>
-</body>
-</html>
+{% extends 'base_parent.html' %}
+{% load static %}
+
+{% block title %}Parent Dashboard{% endblock %}
+
+{% block content %}
+<h1>Parent Dashboard</h1>
+
+<div class="dashboard-boxes">
+  <div class="dashboard-box">
+    <h2>Connected Students</h2>
+    {% if students %}
+      <div class="student-list">
+        {% for student in students %}
+          <div class="student-item">
+            <p>{{ student.first_name }} {{ student.last_name }}</p>
+            <a href="{% url 'parent_progress_page' student.id %}" class="view-button">View Progress</a>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p>No students linked.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

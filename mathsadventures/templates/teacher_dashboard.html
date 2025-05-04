@@ -1,20 +1,38 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Teacher Dashboard</title>
-</head>
-<body>
-    <h1>{{ message }}</h1>
-    <p>See what your students are doing.</p>
-    <div>
-        <h3>Choose what to do:</h3>
-        <ul style="list-style-type: none;">
-            <li><a href="{% url 'create_quiz' %}">Create a quiz</a></li>
-            <li><a href="{% url 'teacher_view_quizzes' %}">View quizzes</a></li>
-            <li><a href="{% url 'choose_class_leaderboards' %}">View class leaderboards</a></li>
-            <p>Some more stuff</p>
-        </ul>
+{% extends 'base_teacher.html' %}
+{% load static %}
+
+{% block title %}Teacher Dashboard{% endblock %}
+
+{% block content %}
+<h1>Teacher Dashboard</h1>
+
+<div class="dashboard-boxes">
+    <div class="dashboard-box">
+        <h2>Your Classes</h2>
+        <div class="class-list">
+            {% for class in classes %}
+                <div class="class-item">{{ class.class_name }}</div>
+            {% empty %}
+                <p>No classes found.</p>
+            {% endfor %}
+        </div>
     </div>
-</body>
-</html>
+
+    <div class="dashboard-box">
+        <h2>Your Top Students</h2>
+        <div class="student-list">
+            {% for student in top_students %}
+                <div class="student-item">
+                    <span class="student-rank">#{{ forloop.counter }}</span>
+                    {{ student.first_name }} {{ student.last_name }}
+                    <div class="student-questions">Questions : {{ student.questions_done }}</div>
+                </div>
+            {% empty %}
+                <p>No recent student activity.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+

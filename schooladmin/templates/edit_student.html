@@ -54,12 +54,22 @@
         <h3>Add Parent(s) by Email</h3>
         <form method="POST">
             {% csrf_token %}
-            <label for="parent_email_1">Parent Email 1:</label>
-            <input type="email" name="parent_email_1" id="parent_email_1">
-            <br><br>
-            <label for="parent_email_2">Parent Email 2:</label>
-            <input type="email" name="parent_email_2" id="parent_email_2">
-            <br><br>
+            <div>
+                {% if remaining_parent_slots == 2 %}
+                    <label for="parent_email_1">Parent Email 1:</label>
+                    <input type="email" name="parent_email_1" id="parent_email_1">
+                    <br><br>
+                    <label for="parent_email_2">Parent Email 2:</label>
+                    <input type="email" name="parent_email_2" id="parent_email_2">
+                    <br><br>
+                {% elif remaining_parent_slots == 1 %}
+                    <label for="parent_email_1">Parent Email 1:</label>
+                    <input type="email" name="parent_email_1" id="parent_email_1">
+                    <br><br>
+                {% else %}
+                    <p>No remaining parent slots available.</p>
+                {% endif %}
+            </div>
             <button type="submit">Add Parent(s)</button>
         </form>
 

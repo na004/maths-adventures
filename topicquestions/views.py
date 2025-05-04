@@ -2,43 +2,22 @@
 from learning.forms import QuestionForm, AnswerForm
 from learning.models import Topic, Subtopic, QuestionAttempt
 from django.shortcuts import render, redirect
-from django.http import JsonResponse
-from time import time
 from topicquestions.generate_questions import QuestionManager
 from django.utils import timezone
 from users.models import Student
+from django.contrib.auth.decorators import login_required
+from mathsadventures.decorators import student_user
+from adaptivequestions.views import validate_answer
 
-def topic_list(request):
-    topics = Topic.objects.all()
-    return render(request, 'list.html', {'topics': topics})
-
-def get_topics_and_subtopics(request):
-    # Fetch all topics and their subtopics from the database
-    topics = Topic.objects.prefetch_related('subtopics').all()  # This should work now
-    data = {
-        topic.topic_name: [
-            {
-                "name": subtopic.subtopic_name,
-                "subtopic_description": subtopic.subtopic_description,
-                "year": subtopic.year_group
-            }
-            for subtopic in topic.subtopics.all()  # Make sure to use 'subtopics' here
-        ]
-        for topic in topics
-    }
-    return JsonResponse(data)
-
+@login_required
+@student_user
 def generate_question(request):
-    print(f"Request Method: {request.method}")
     if request.method == 'POST':
         form = QuestionForm(request.POST)
-        print("Form received")
         if form.is_valid():
-            # Ensure that the subtopics_queue is properly initialized
             if "subtopics_queue" not in request.session or len(request.session['subtopics_queue']) == 0:
                 subtopics = form.cleaned_data['subtopics']
                 if not subtopics:
-                    print("No subtopics selected")
                     return redirect('student_dashboard')
 
                 request.session['subtopics_queue'] = subtopics
@@ -47,28 +26,19 @@ def generate_question(request):
             subtopics_queue = request.session.get('subtopics_queue', [])
             current_index = request.session.get('current_index', 0)
 
-            # Check if the subtopics_queue is empty
             if not subtopics_queue:
-                print("Subtopics queue is empty")
                 return redirect('student_dashboard')
 
-            # Check if current_index is within range of the subtopics queue
             if current_index >= len(subtopics_queue):
-                # Reset if index is out of bounds
                 del request.session['subtopics_queue']
                 del request.session['current_index']
-                return redirect('student_dashboard')  # Or handle this differently, like showing a completion page
+                return redirect('student_dashboard')
 
-            # Get the current subtopic from the queue
             current_subtopic = subtopics_queue[current_index]
-
-            # Assuming you have a function that handles question generation
             question_manager = QuestionManager(current_subtopic)
             filled_question, correct_answer = question_manager.get_question()
 
             student = request.user
-
-            # Handle subtopic creation and question attempt
             subtopic = Subtopic.objects.get(subtopic_name=current_subtopic)
             question_attempt = QuestionAttempt.objects.create(
                 student_id=student,
@@ -82,29 +52,25 @@ def generate_question(request):
 
             next_index = current_index + 1
             if next_index >= len(subtopics_queue):
-                next_index = 0  # Optional: Loop back to the first subtopic
+                next_index = 0
 
             request.session['current_index'] = next_index
 
-            start_time = time()
-            request.session['start_time'] = start_time
-
-            # Render the question page
             return render(request, 'question_display.html', {
                 'question': filled_question,
                 'question_attempt_id': question_attempt.attempt_id,
                 'form': AnswerForm(),
             })
         else:
-            print("Form is invalid. Errors:", form.errors)  # Debugging output
+            print("Form is invalid. Errors:", form.errors)
     else:
         form = QuestionForm()
 
     return render(request, 'question_form.html', {'form': form})
 
+@login_required
+@student_user
 def answer_question(request, attempt_id):
-    start_time = request.session.get('start_time', time())
-    time_taken = time() - start_time
     try:
         question_attempt = QuestionAttempt.objects.get(pk=attempt_id)
     except QuestionAttempt.DoesNotExist:
@@ -113,13 +79,11 @@ def answer_question(request, attempt_id):
     if request.method == 'POST':
         user_answer = request.POST['answer']
 
-        is_correct = question_attempt.validate_answer(user_answer, question_attempt.correct_answer)
+        is_correct = validate_answer(user_answer, question_attempt.correct_answer)
 
         question_attempt.user_answer = user_answer
         question_attempt.correct = is_correct
 
-        #question_attempt.time_taken = time() - start_time
-        question_attempt.time_taken = time_taken
         question_attempt.save()
 
         student = request.user
@@ -141,6 +105,8 @@ def answer_question(request, attempt_id):
 
     return redirect('generate_question')
 
+@login_required
+@student_user
 def feedback(request):
     feedback = request.session.get('feedback', '')
     last_question_id = request.session.get('last_question_id', None)
@@ -160,7 +126,6 @@ def feedback(request):
         if 'quit' in request.POST:
             del request.session['subtopics_queue']
             del request.session['current_index']
-            del request.session['start_time']
             return redirect('student_dashboard')
 
         if 'continue' in request.POST:
@@ -171,7 +136,6 @@ def feedback(request):
                 return redirect('question_form')
 
             current_subtopic = subtopics_queue[current_index]
-            print(f"Continuing with subtopic: {current_subtopic}")
 
             subtopic = Subtopic.objects.get(subtopic_name=current_subtopic)
 
@@ -203,6 +167,8 @@ def feedback(request):
         'is_correct': is_correct,
     })
 
+@login_required
+@student_user
 def question_form(request):
     if request.method == 'POST':
         form = QuestionForm(request.POST)
@@ -212,10 +178,3 @@ def question_form(request):
         form = QuestionForm()
 
     return render(request, 'question_form.html', {'form': form})
-
-def validate_answer(self, user_answer, correct_answer):
-    try:
-        return float(user_answer) == float(correct_answer)
-    except ValueError:#if string
-        return str(user_answer).strip().lower() == str(correct_answer).strip().lower()
-
