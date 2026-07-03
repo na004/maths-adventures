@@ -1,0 +1,15 @@
+asgiref==3.11.1
+crispy-bootstrap5==2026.3
+Django==6.0.6
+django-crispy-forms==2.6
+docopt==0.6.2
+narwhals==2.23.0
+num2words==0.5.14
+numpy==2.5.0
+packaging==26.2
+plotly==6.8.0
+python-dotenv==1.2.2
+roman==5.2
+sqlparse==0.5.5
+tzdata==2026.2
+wonderwords==3.0.1
